@@ -44,7 +44,7 @@ COND_SPEC = """{"rootCauses": [{"id": "forName", "at": "call", "owner": "java.la
  "symptoms": {"match": ["receiverClass"]}}
 """
 
-SPECS = {'good_spec.json': '{"pattern_class": "reflection_indirect_instantiation",\n "rootCauses": [{"id": "forName", "at": "call", "owner": "java.lang.Class", "name": "forName", "tag": "return"}],\n "symptoms": {"match": ["receiverClass"]}}\n', 'testy_spec.json': '{"rootCauses": [{"id": "x", "at": "call", "owner": "com.example.App", "name": "main", "tag": "return"}]}\n', 'bad_spec.json': '{"rootCauses": [{"id": "x", "at": "call", "owner": "java.lang.Class", "name": "forName", "tag": "returns"}], "extra": 1}\n'}
+SPECS = {'good_spec.json': '{"rootCauses": [{"id": "forName", "at": "call", "owner": "java.lang.Class", "name": "forName", "tag": "return"}],\n "symptoms": {"match": ["receiverClass"]}}\n', 'testy_spec.json': '{"rootCauses": [{"id": "x", "at": "call", "owner": "com.example.App", "name": "main", "tag": "return"}]}\n', 'bad_spec.json': '{"rootCauses": [{"id": "x", "at": "call", "owner": "java.lang.Class", "name": "forName", "tag": "returns"}], "extra": 1}\n'}
 
 
 def build_fixtures(root: Path) -> None:
