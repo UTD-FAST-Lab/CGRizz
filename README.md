@@ -198,7 +198,7 @@ The `annotated_sa_tool/` of every successful boundary carries one probe. Merging
 the deployment-phase tool used for RQ3. [scripts/rebuttal/warning_tool_evaluation/](scripts/rebuttal/warning_tool_evaluation/)
 has the merge scripts we used (`build_check/extract.py`, `merge.py`), with the list of hunks
 kept and dropped. It also has the scripts that run the merged tool on new programs
-(`run_full_warning_<tool>.sh`).
+(`run_full_warning_<tool>.sh`). Our merged tools are in the Zenodo results (`tools/`).
 
 ### Adding another static analysis tool
 
@@ -237,12 +237,17 @@ RQ3. The exact configs are in [configs/paper/](configs/paper/):
 Use these files as they are. Their program order, which decides group representatives,
 came from an earlier exploratory run and can't be regenerated from the boundaries alone.
 
-There are three levels, from cheapest to most complete.
+There are two levels.
 
 ### Level A: rebuild the tables from our results (minutes, no API cost)
 
+Our results are on Zenodo (`cgrizz_results.zip`, about 1 GB unpacked). For every tool and
+benchmark they hold each analysed boundary's report, test cases, oracles, logs and grouping
+report, plus the three warning-instrumented tools. They don't hold the call graphs or
+boundaries; Level B regenerates those.
+
 ```bash
-python replicate.py download --results --only results_   # Zenodo -> data/paper_results/
+python replicate.py download --results          # Zenodo -> data/paper_results/
 python replicate.py tables                      # all paper scripts
 python replicate.py tables --only RQ1_table.py
 ```
@@ -255,26 +260,51 @@ python replicate.py tables --only RQ1_table.py
 | [runtime_analysis.py](scripts/paper/runtime_analysis.py) | RQ1 cost: wall-clock time per boundary |
 | [RQ3.py](scripts/paper/RQ3.py) | RQ3: generalization of root-cause groups: 5-fold cross-validation over programs, and CATS → real-world coverage |
 
-Our results also include every boundary's report, test cases, oracle and annotation.
-Annotated tool copies are stored as diffs against the pinned tool. To get the
-directories back (about 1.3 GB each):
+The tables count the NJR and xcorpus programs the paper reports. The Soot results also
+contain 7 other NJR programs and 2 other xcorpus programs (checkstyle, commons-collections):
+Soot ran on them too, and their representatives grouped boundaries of the reported
+programs, which the tables count as grouped.
 
-```bash
-python replicate.py setup --tools-only           # pristine WALA/Soot/OPAL in tools/
-python replicate.py restore-tools                # every <dir>.<tool>.diff -> <dir>/
-```
+`data/paper_results/tools/{wala,opal,soot}/` are the deployment-phase tools of RQ3: the
+pinned tool with the `[UNSOUNDNESS]` warnings of every successful representative merged in,
+duplicates removed, and compile-checked. `FULL_WARNING_README.md` and
+`FULL_WARNING_MANIFEST.json` in each list the merged warnings.
 
 The material for RQ2 (tool developer support) and RQ4 (refactoring) is in
 [scripts/artifact/](scripts/artifact/): the bug reports sent to the WALA, Soot and OPAL
 maintainers, the manual analysis of groups, and the RQ4 case studies. The evaluations added
 in the rebuttal (grouping correctness, feedback stability, warning coverage on the hold-out
-programs) are in [scripts/rebuttal/](scripts/rebuttal/README.md).
+programs) are in [scripts/rebuttal/](scripts/rebuttal/README.md), with their samples,
+verdicts, reviews and coverage tables.
 
-### Level B: rerun CGRizz on our inputs
+### Level B: regenerate the inputs and rerun CGRizz
+
+**1. Benchmarks, call graphs and boundaries.**
 
 ```bash
-python replicate.py download --inputs           # programs/ + input_data/ exactly as we used them
-python replicate.py setup --build-images        # pinned tools/, Docker images
+python replicate.py download                    # CATS + xcorpus (git), NJR-1 (Zenodo, 2.6 GB)
+python replicate.py callgraphs --bench cats     # likewise njr, xcorpus (hours to days; Docker)
+python replicate.py setup --build-images        # pinned tools/, programs/boundaries for configs/paper/*, Docker images
+```
+
+Benchmarks: [CATS](https://github.com/UTD-FAST-Lab/CATS-Microbenchmark) (repackaged from
+[Judge, ISSTA'19](https://doi.org/10.1145/3293882.3330555)),
+[NJR-1](https://zenodo.org/records/8015477), and
+[xcorpus](https://github.com/UTD-FAST-Lab/xcorpus_recall_benchmark).
+Commits and checksums are pinned in [replication/settings.py](replication/settings.py).
+
+We generated the boundaries between April and October 2026, while our JCG fork was still
+changing, and the version matters: later commits changed how `CompareCGs` matches call sites.
+By default, `callgraphs` builds the commit that produced each (benchmark, tool) set in the
+paper (`JCG_PAPER_COMMITS` in [replication/settings.py](replication/settings.py), one Docker
+image per commit). Regenerating CATS `CFNE1` for WALA this way reproduces our
+`boundaries.json` byte for byte; with the branch head it gives 142 of the 150 boundaries.
+Dynamic call graphs come from running the program, so programs with nondeterministic
+behaviour (threads, time, I/O) can differ in a few edges.
+
+**2. Run CGRizz.**
+
+```bash
 python replicate.py run --config configs/paper/pipeline_config_cats_WALA_0-CFA.json \
                          --output-dir results/results_wala_cats
 python replicate.py tables --results results
@@ -313,47 +343,6 @@ on average (median 29; 103 hours in total for the 176 successful boundaries, see
 For RQ3, run each tool on its `_8_holdout` config, merge the warnings of the training runs,
 and run the merged tool on the hold-out programs. See
 [scripts/rebuttal/warning_tool_evaluation](scripts/rebuttal/README.md#rq3-warning-tool-on-the-hold-out-programs).
-
-### Level C: regenerate the inputs from the benchmarks
-
-```bash
-python replicate.py download                    # CATS + xcorpus (git), NJR-1 (Zenodo, 2.6 GB)
-python replicate.py callgraphs --bench cats     # likewise njr, xcorpus (hours to days; Docker)
-python replicate.py setup                       # copies programs/boundaries for configs/paper/*
-```
-
-Benchmarks: [CATS](https://github.com/UTD-FAST-Lab/CATS-Microbenchmark) (repackaged from
-[Judge, ISSTA'19](https://doi.org/10.1145/3293882.3330555)),
-[NJR-1](https://zenodo.org/records/8015477), and xcorpus (UTD-FAST-Lab/xcorpus_recall_benchmark).
-Commits and checksums are pinned in [replication/settings.py](replication/settings.py).
-
-We generated the boundaries between April and October 2026, while our JCG fork was still
-changing, and the version matters: later commits changed how `CompareCGs` matches call sites.
-By default, `callgraphs` builds the commit that produced each (benchmark, tool) set in the
-paper (`JCG_PAPER_COMMITS` in [replication/settings.py](replication/settings.py), one Docker
-image per commit). Regenerating CATS `CFNE1` for WALA this way reproduces the archived
-`boundaries.json` byte for byte; with the branch head it gives 142 of the 150 boundaries.
-Dynamic call graphs come from running the program, so programs with nondeterministic
-behaviour (threads, time, I/O) can differ in a few edges. Level B uses the exact inputs.
-
-### For the authors: publishing the Zenodo record
-
-`download --inputs` and `download --results` fetch the files of one Zenodo record
-(`ZENODO_RECORD` in [replication/settings.py](replication/settings.py)). To build its files:
-
-```bash
-OUT=/path/to/zenodo_upload; RES=/path/to/agentic_cg_unsoundness_icse27
-# inputs: from a fresh `setup` (not a workspace the agents have written into)
-python replicate.py setup && python replicate.py package inputs --out $OUT/cgrizz_inputs.tar.gz
-# results: one archive per directory; tool copies are stored as diffs against tools/
-for d in results_{wala,opal,soot}_{cats,njr,xcorpus} rebuttal failure_analysis failed_regrouping; do
-  python replicate.py package results --src $RES --include $d --out $OUT/$d.tar.gz
-done
-```
-
-Upload the files to the record (a new version of an existing record gets a new record id),
-then set `ZENODO_RECORD`. The full `results_<tool>_<bench>/` directories are needed: the
-curated `paper_results/` subset gives a different RQ1 table.
 
 ## Repository layout
 

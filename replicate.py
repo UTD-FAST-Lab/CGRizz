@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CGRizz replication driver.
 
-  download     fetch benchmarks (CATS, NJR-1, xcorpus), or the archived paper inputs/results
+  download     fetch benchmarks (CATS, NJR-1, xcorpus), or the paper's results from Zenodo
   callgraphs   static + dynamic call graphs and boundaries with JCG (Docker)
   configs      pipeline configs from the boundaries
   setup        fill tools/, programs/, input_data/ for a set of configs
@@ -38,11 +38,8 @@ def _programs(args):
 
 def cmd_download(args):
     from replication import download
-    if args.inputs:
-        download.inputs()
     if args.results:
-        download.results(args.only)
-    if args.inputs or args.results:
+        download.results()
         if not args.bench:
             return
     for b in args.bench or list(download.BENCHMARK_FETCHERS):
@@ -129,20 +126,6 @@ def cmd_tables(args):
     sys.exit(rc)
 
 
-def cmd_package(args):
-    from replication import archive
-    if args.what == "inputs":
-        config_files = args.config or sorted(settings.PAPER_CONFIGS.glob("*.json"))
-        archive.package_inputs(config_files, Path(args.out))
-    else:
-        archive.package_results(Path(args.src), Path(args.out), args.include)
-
-
-def cmd_restore_tools(args):
-    from replication import archive
-    archive.restore_tools(Path(args.root or settings.RESULTS))
-
-
 def cmd_check(args):
     from replication import workspace
     sys.exit(0 if workspace.check_prerequisites() else 1)
@@ -157,13 +140,10 @@ def main():
         p.add_argument("--program", action="append", help="only this program (repeatable)")
         p.add_argument("--programs-file", help="only the programs listed in this file, one per line")
 
-    p = sub.add_parser("download", help="fetch benchmarks / archived inputs / archived results")
+    p = sub.add_parser("download", help="fetch benchmarks / the paper's results")
     p.add_argument("--bench", action="append", choices=["cats", "njr", "xcorpus"],
                    help="benchmark to fetch (repeatable; default: all)")
-    p.add_argument("--inputs", action="store_true", help="archived paper inputs (programs/, input_data/) from Zenodo")
-    p.add_argument("--results", action="store_true", help="archived paper results from Zenodo (into data/paper_results)")
-    p.add_argument("--only", action="append", metavar="PREFIX",
-                   help="with --results: only archives whose name starts with this, e.g. results_ (repeatable)")
+    p.add_argument("--results", action="store_true", help="the paper's results from Zenodo (into data/paper_results)")
     p.set_defaults(func=cmd_download)
 
     p = sub.add_parser("callgraphs", help="generate call graphs and boundaries with JCG")
@@ -213,18 +193,6 @@ def main():
     p.add_argument("--results", help="results root with results_<tool>_<bench>/ (default data/paper_results)")
     p.add_argument("--only", action="append", choices=[s[0] for s in PAPER_SCRIPTS])
     p.set_defaults(func=cmd_tables)
-
-    p = sub.add_parser("package", help="(authors) build the Zenodo archives")
-    p.add_argument("what", choices=["inputs", "results"])
-    p.add_argument("--out", required=True, help="output .tar.gz")
-    p.add_argument("--config", action="append", help="inputs: configs to include (default: configs/paper/*.json)")
-    p.add_argument("--src", help="results: results root to read")
-    p.add_argument("--include", nargs="+", help="results: sub-directories of --src to include")
-    p.set_defaults(func=cmd_package)
-
-    p = sub.add_parser("restore-tools", help="turn <dir>.<tool>.diff files in a results root back into tool copies")
-    p.add_argument("--root", help="default: data/paper_results")
-    p.set_defaults(func=cmd_restore_tools)
 
     p = sub.add_parser("check", help="check prerequisites")
     p.set_defaults(func=cmd_check)

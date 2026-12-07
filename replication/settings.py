@@ -68,13 +68,14 @@ STATIC_TIMEOUT = "350m"
 DYNAMIC_TIMEOUT = "60m"
 JVM_MEMORY = "400G"   # -Xmx passed to sbt inside the container, as in the paper runs
 
-# ── Zenodo record with the paper's inputs and results (fill in once published) ─
-# Files in the record:
-#   cgrizz_inputs.tar.gz          programs/ + input_data/ exactly as used in the paper
-#   results_<tool>_<bench>.tar.gz one per tool and benchmark (the RQ1-RQ3 tables read these)
-#   rebuttal.tar.gz, failure_analysis.tar.gz, failed_regrouping.tar.gz
-# Built with `replicate.py package` (see README, "For the authors: publishing the Zenodo record").
-ZENODO_RECORD = os.environ.get("CGRIZZ_ZENODO_RECORD", "")
-INPUTS_ARCHIVE = "cgrizz_inputs.tar.gz"
+# ── Zenodo record with the paper's results (fill in once published) ──────────
+# Files in the record (see its README.md):
+#   cgrizz_results.zip  paper_results/: per-boundary reports, test cases, oracles and
+#                       grouping reports for every tool and benchmark, plus the three
+#                       build-checked warning tools (tools/)
+#   cgrizz_source.zip   this repository at the paper's version
+ZENODO_RECORD = os.environ.get("CGRIZZ_ZENODO_RECORD", "")   # concept record id: the latest version is used
+RESULTS_ARCHIVE = "cgrizz_results.zip"
+RESULTS_ARCHIVE_ROOT = "paper_results"   # top-level folder inside the zip
 
 ARXIV = "https://arxiv.org/abs/2611.29745"

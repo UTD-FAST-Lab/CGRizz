@@ -1,7 +1,7 @@
 """Shared locations for the rebuttal experiments (RQ3 hold-out, grouping and feedback evaluations).
 
 Code and small inputs (run lists, samples, verdicts, reviews) live in this directory.
-Pipeline outputs of the reruns are large and live in the results archive:
+Pipeline outputs of the reruns are large and not published; a rerun writes them to:
 
     $CGRIZZ_RESULTS/rebuttal/<experiment>/...      (default data/paper_results/rebuttal)
 

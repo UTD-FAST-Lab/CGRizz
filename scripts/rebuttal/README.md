@@ -1,11 +1,12 @@
 # Rebuttal experiments
 
-Three evaluations added after the first submission. Code, run lists, samples, verdicts and
-write-ups are here. The pipeline outputs of the reruns are large and come with the results
-archive (`python replicate.py download --results`), under
-`data/paper_results/rebuttal/<experiment>/` (`$CGRIZZ_RESULTS/rebuttal/...`).
-[paths.py](paths.py) holds the shared locations. Run lists recorded absolute paths from our
-machine (`/20TB/...`), and `paths.remap` points them at `$CGRIZZ_RESULTS`.
+Three evaluations added after the first submission. Code, run lists, samples, verdicts,
+reviews and write-ups are here, and they are the record of these experiments. The pipeline
+outputs of the reruns are not published (about 200 GB, mostly copies of the annotated
+tools). A rerun writes them to `$CGRIZZ_RESULTS/rebuttal/<experiment>/` (default
+`data/paper_results/rebuttal/`), where the scripts below read them. [paths.py](paths.py)
+holds the shared locations. Run lists recorded absolute paths from our machine
+(`/20TB/...`), and `paths.remap` points them at `$CGRIZZ_RESULTS`.
 
 Every rerun calls `CGRizz/pipeline_orchestrator.py`, so it needs the workspace from
 `python replicate.py setup` and a Python with `claude-agent-sdk`.
@@ -26,8 +27,9 @@ and each new root cause is judged against the representative's.
 
 Verdicts are in `<tool>/verdicts.csv`, and the manual review is in `review/<tool>/*.md`.
 `report.py` keeps reviewed pages unless given `--force`, which would discard the
-reviewers' notes. `build_population.py`, `make_sample.py`, `report.py` and `realm_results.py`
-regenerate the committed files byte for byte from the archived results.
+reviewers' notes. With the Zenodo results (`replicate.py download --results`),
+`build_population.py`, `make_sample.py` and `realm_results.py` regenerate the committed
+files byte for byte. `report.py` also needs the rerun outputs.
 
 ## Feedback evaluation: are revised reports stable?
 
@@ -54,8 +56,8 @@ flag the unsoundness of programs CGRizz has never seen?
    duplicates listed in the script and in `extra_drops.json`, and writes
    `FULL_WARNING_MANIFEST.json`. WALA was merged the same way, but only its manifest was kept.
    `<TOOL>/full_warning_<tool>_tool/FULL_WARNING_README.md` explains each merge and its
-   compile check. The merged tools are in the results archive as
-   `full_warning_<tool>_tool.<tool>.diff`; `python replicate.py restore-tools` rebuilds them.
+   compile check. The merged tools, with these two files, are in the Zenodo results under
+   `tools/{wala,opal,soot}/`.
 3. **Run the merged tool** on the 8 programs: `<TOOL>/new_results/full_warning_<tool>/run_full_warning_<tool>.sh`
    (Docker image `jcg_image_annotation`, built by `replicate.py setup --build-images`).
 4. **Coverage.** `<TOOL>/new_results/full_warning_coverage.{md,csv}` match each representative

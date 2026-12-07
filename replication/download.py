@@ -1,8 +1,6 @@
-"""Fetch benchmarks, the archived paper inputs and the archived paper results."""
+"""Fetch the benchmarks and the paper's results."""
 import hashlib
 import json
-import shutil
-import tarfile
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -39,14 +37,13 @@ def _md5(path: Path) -> str:
     return h.hexdigest()
 
 
-def _safe_extract_tar(archive: Path, dst: Path):
-    dst = dst.resolve()
-    with tarfile.open(archive) as t:
-        for m in t.getmembers():
-            target = (dst / m.name).resolve()
-            if not str(target).startswith(str(dst)) or m.issym() or m.islnk():
-                raise SystemExit(f"refusing to extract {m.name!r} from {archive}")
-        t.extractall(dst)
+def _safe_extract_zip(archive: Path, dst: Path):
+    with zipfile.ZipFile(archive) as f:
+        for name in f.namelist():
+            if name.startswith("/") or ".." in Path(name).parts:
+                raise SystemExit(f"refusing to extract {name!r} from {archive}")
+        dst.mkdir(parents=True, exist_ok=True)
+        f.extractall(dst)
 
 
 def cats():
@@ -65,11 +62,7 @@ def njr():
     z = _fetch(settings.NJR_URL, settings.DATA / "downloads" / "njr-1_dataset.zip", settings.NJR_MD5)
     print(f"unzip {z} -> {root}")
     root.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(z) as f:
-        for name in f.namelist():
-            if name.startswith("/") or ".." in Path(name).parts:
-                raise SystemExit(f"refusing to extract {name!r}")
-        f.extractall(root)
+    _safe_extract_zip(z, root)
 
 
 BENCHMARK_FETCHERS = {"cats": cats, "njr": njr, "xcorpus": xcorpus}
@@ -80,33 +73,26 @@ def _record_files() -> dict:
     if not settings.ZENODO_RECORD:
         raise SystemExit("The Zenodo record is not set yet: set ZENODO_RECORD in replication/settings.py "
                          "or export CGRIZZ_ZENODO_RECORD=<record id>.")
-    api = f"https://zenodo.org/api/records/{settings.ZENODO_RECORD}"
+    # versions/latest accepts the concept record id (all versions) or the id of one version
+    api = f"https://zenodo.org/api/records/{settings.ZENODO_RECORD}/versions/latest"
     with urllib.request.urlopen(api) as r:
         files = json.load(r)["files"]
     return {f["key"]: (f["links"]["self"], f["checksum"].split(":", 1)[-1]) for f in files}
 
 
-def _get_and_extract(name: str, url: str, md5: str, dst: Path):
-    a = _fetch(url, settings.DATA / "downloads" / name, md5)
-    print(f"untar {a} -> {dst}")
-    dst.mkdir(parents=True, exist_ok=True)
-    _safe_extract_tar(a, dst)
-
-
-def inputs():
-    """programs/ and input_data/ exactly as the paper runs used them (into the repo root)."""
+def results():
+    """The paper's results (cgrizz_results.zip from the Zenodo record) into data/paper_results."""
     files = _record_files()
-    if settings.INPUTS_ARCHIVE not in files:
-        raise SystemExit(f"{settings.INPUTS_ARCHIVE} is not in Zenodo record {settings.ZENODO_RECORD}")
-    _get_and_extract(settings.INPUTS_ARCHIVE, *files[settings.INPUTS_ARCHIVE], settings.REPO)
-
-
-def results(only=None):
-    """Every other archive of the record (results_<tool>_<bench>, rebuttal, ...) into data/paper_results.
-    only: archive name prefixes to fetch, e.g. ["results_"] for just the RQ tables."""
-    for name, (url, md5) in sorted(_record_files().items()):
-        if name == settings.INPUTS_ARCHIVE or not name.endswith(".tar.gz"):
-            continue
-        if only and not any(name.startswith(o) for o in only):
-            continue
-        _get_and_extract(name, url, md5, settings.RESULTS)
+    if settings.RESULTS_ARCHIVE not in files:
+        raise SystemExit(f"{settings.RESULTS_ARCHIVE} is not in Zenodo record {settings.ZENODO_RECORD}")
+    if (settings.RESULTS / "tools").is_dir() and any(settings.RESULTS.glob("results_*_*")):
+        print(f"ok    {settings.RESULTS}")
+        return
+    url, md5 = files[settings.RESULTS_ARCHIVE]
+    z = _fetch(url, settings.DATA / "downloads" / settings.RESULTS_ARCHIVE, md5)
+    tmp = settings.RESULTS.parent / (settings.RESULTS.name + ".unzip")
+    print(f"unzip {z} -> {settings.RESULTS}")
+    _safe_extract_zip(z, tmp)
+    settings.RESULTS.parent.mkdir(parents=True, exist_ok=True)
+    (tmp / settings.RESULTS_ARCHIVE_ROOT).rename(settings.RESULTS)
+    tmp.rmdir()

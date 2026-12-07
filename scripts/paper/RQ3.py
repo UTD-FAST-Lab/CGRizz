@@ -107,6 +107,12 @@ def results_dir(tool: str, bench: str) -> Path:
 
 def discover_programs(bench: str) -> set:
     progs = set()
+    if bench == 'cats':
+        # All CATS programs of the paper, read from configs/paper. Not the folders on disk:
+        # a program whose boundaries were all grouped has no folder in the results.
+        for cfg in (Path(__file__).resolve().parents[2] / 'configs' / 'paper').glob('pipeline_config_cats_*.json'):
+            progs.update(a['program_name'] for a in json.loads(cfg.read_text())['analyses'])
+        return progs
     for tool in TOOLS:
         d = results_dir(tool, bench)
         if d.exists():

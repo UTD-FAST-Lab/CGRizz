@@ -30,8 +30,8 @@ def clone_at(repo: str, commit: str, dst: Path):
     print(f"clone {repo} @ {commit[:10]} -> {dst}")
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")   # fail instead of asking for credentials
     if subprocess.run(["git", "clone", "--quiet", repo, str(dst)], env=env).returncode != 0:
-        raise SystemExit(f"could not clone {repo}. If the repository is private or was moved, "
-                         f"use the archived inputs instead: python replicate.py download --inputs")
+        raise SystemExit(f"could not clone {repo}: check your network, or whether the repository moved "
+                         f"(the URL is in replication/settings.py)")
     if _git("checkout", "--quiet", commit, cwd=dst, check=False).returncode != 0:
         raise SystemExit(f"{repo} has no commit {commit}; the pinned version is in replication/settings.py")
 
@@ -74,8 +74,7 @@ def install_programs(config_files, overwrite=False):
         print(f"\n{len(missing)} item(s) not found under {settings.BENCHMARKS}:")
         for m in missing[:20]:
             print("  -", m)
-        print("Run `replicate.py download` (and `replicate.py callgraphs` for boundaries), "
-              "or `replicate.py download --inputs` for the archived paper inputs.")
+        print("Run `replicate.py download` for programs and `replicate.py callgraphs` for boundaries.")
     return not missing
 
 
