@@ -43,6 +43,7 @@ Graph Analysis.* Mohammad Rafieian, Michael Hicks, Shiyi Wei. [arXiv:2611.29745]
 5. [Adding another static analysis tool](#adding-another-static-analysis-tool)
 6. [Replicating the paper](#replicating-the-paper)
 7. [Repository layout](#repository-layout)
+8. [License](#license)
 
 ---
 
@@ -361,3 +362,10 @@ CGRizz/                     the tool
 experiments/                the paper's experiments (see experiments/README.md)
 docs/                       overview figure and video
 ```
+
+## License
+
+The code is licensed under the [MIT License](LICENSE). The data (configs, experiment
+records, the figure and video, and our results on Zenodo) are licensed under
+[CC BY 4.0](LICENSE-DATA). WALA, OPAL and Soot, which CGRizz annotates, keep their own
+licenses (EPL-2.0, BSD-2-Clause and LGPL-2.1).
