@@ -1,0 +1,14 @@
+{
+  "analyses": [
+    {
+      "program_name": "Unsafe1",
+      "target_program": "../programs/cats/Unsafe1",
+      "sa_tool_name": "WALA",
+      "sa_algorithm": "0-CFA",
+      "sa_tool": "../tools/wala",
+      "boundaries_file": "../input_data/cats/Unsafe1/WALA/0-CFA/boundaries.json",
+      "main_class": "cats.unsafe1.unsafe.Demo",
+      "program_jar_path": "../programs/cats/Unsafe1/Unsafe1.jar"
+    }
+  ]
+}

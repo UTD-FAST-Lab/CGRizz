@@ -22,7 +22,11 @@ pip install -r requirements.txt     # CGRizz's requirements plus numpy, scikit-l
 python replicate.py check
 ```
 
-The [main README](../README.md#requirements) lists the system requirements.
+The [main README](../README.md#requirements) lists the system requirements. Besides those,
+`callgraphs` runs JCG with a 400 GB heap as in our runs; lower it with `--memory`.
+
+`callgraphs`, `configs` and `setup` also work on programs of your own: put each one in
+`data/benchmarks/<name>/<P>/` with its jars, a `jcg.conf` and `src/`, then pass `--bench <name>`.
 
 ## Paper setup
 
