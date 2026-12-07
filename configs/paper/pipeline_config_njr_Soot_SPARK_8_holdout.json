@@ -1,0 +1,84 @@
+{
+    "analyses": [
+        {
+            "program_name": "urld8e41b4f7f_warrenfalk_jbox2dtest_tgz-pJ8-org_jbox2d_testbed_framework_TestbedMainJ8",
+            "target_program": "../programs/njr/urld8e41b4f7f_warrenfalk_jbox2dtest_tgz-pJ8-org_jbox2d_testbed_framework_TestbedMainJ8",
+            "sa_tool_name": "Soot",
+            "sa_algorithm": "SPARK",
+            "sa_tool": "../tools/soot",
+            "boundaries_file": "../input_data/njr/urld8e41b4f7f_warrenfalk_jbox2dtest_tgz-pJ8-org_jbox2d_testbed_framework_TestbedMainJ8/Soot/SPARK/boundaries.json",
+            "main_class": "org.jbox2d.testbed.framework.TestbedMain",
+            "program_jar_path": "../programs/njr/urld8e41b4f7f_warrenfalk_jbox2dtest_tgz-pJ8-org_jbox2d_testbed_framework_TestbedMainJ8/urld8e41b4f7f_warrenfalk_jbox2dtest_tgz-pJ8-org_jbox2d_testbed_framework_TestbedMainJ8.jar"
+        },
+        {
+            "program_name": "urlfaa9045c2e_Azmisov_racko_ai_tgz-pJ8-client_TestingJ8",
+            "target_program": "../programs/njr/urlfaa9045c2e_Azmisov_racko_ai_tgz-pJ8-client_TestingJ8",
+            "sa_tool_name": "Soot",
+            "sa_algorithm": "SPARK",
+            "sa_tool": "../tools/soot",
+            "boundaries_file": "../input_data/njr/urlfaa9045c2e_Azmisov_racko_ai_tgz-pJ8-client_TestingJ8/Soot/SPARK/boundaries.json",
+            "main_class": "client.Testing",
+            "program_jar_path": "../programs/njr/urlfaa9045c2e_Azmisov_racko_ai_tgz-pJ8-client_TestingJ8/urlfaa9045c2e_Azmisov_racko_ai_tgz-pJ8-client_TestingJ8.jar"
+        },
+        {
+            "program_name": "urlb090c33e5e_vikrambindal_mongodb_tgz-pJ8-vikram_demo_main_BlogDemoMainJ8",
+            "target_program": "../programs/njr/urlb090c33e5e_vikrambindal_mongodb_tgz-pJ8-vikram_demo_main_BlogDemoMainJ8",
+            "sa_tool_name": "Soot",
+            "sa_algorithm": "SPARK",
+            "sa_tool": "../tools/soot",
+            "boundaries_file": "../input_data/njr/urlb090c33e5e_vikrambindal_mongodb_tgz-pJ8-vikram_demo_main_BlogDemoMainJ8/Soot/SPARK/boundaries.json",
+            "main_class": "vikram.demo.main.BlogDemoMain",
+            "program_jar_path": "../programs/njr/urlb090c33e5e_vikrambindal_mongodb_tgz-pJ8-vikram_demo_main_BlogDemoMainJ8/urlb090c33e5e_vikrambindal_mongodb_tgz-pJ8-vikram_demo_main_BlogDemoMainJ8.jar"
+        },
+        {
+            "program_name": "urlb7d18764c0_steveliles_health_tgz-pJ8-com_sjl_health_SampleConfigurationJ8",
+            "target_program": "../programs/njr/urlb7d18764c0_steveliles_health_tgz-pJ8-com_sjl_health_SampleConfigurationJ8",
+            "sa_tool_name": "Soot",
+            "sa_algorithm": "SPARK",
+            "sa_tool": "../tools/soot",
+            "boundaries_file": "../input_data/njr/urlb7d18764c0_steveliles_health_tgz-pJ8-com_sjl_health_SampleConfigurationJ8/Soot/SPARK/boundaries.json",
+            "main_class": "com.sjl.health.SampleConfiguration",
+            "program_jar_path": "../programs/njr/urlb7d18764c0_steveliles_health_tgz-pJ8-com_sjl_health_SampleConfigurationJ8/urlb7d18764c0_steveliles_health_tgz-pJ8-com_sjl_health_SampleConfigurationJ8.jar"
+        },
+        {
+            "program_name": "urlc3ca8aa24b_davidsan_rivercityransom_tgz-pJ8-rivercityransom_dirtytests_GangsterTestMainJ8",
+            "target_program": "../programs/njr/urlc3ca8aa24b_davidsan_rivercityransom_tgz-pJ8-rivercityransom_dirtytests_GangsterTestMainJ8",
+            "sa_tool_name": "Soot",
+            "sa_algorithm": "SPARK",
+            "sa_tool": "../tools/soot",
+            "boundaries_file": "../input_data/njr/urlc3ca8aa24b_davidsan_rivercityransom_tgz-pJ8-rivercityransom_dirtytests_GangsterTestMainJ8/Soot/SPARK/boundaries.json",
+            "main_class": "rivercityransom.dirtytests.GangsterTestMain",
+            "program_jar_path": "../programs/njr/urlc3ca8aa24b_davidsan_rivercityransom_tgz-pJ8-rivercityransom_dirtytests_GangsterTestMainJ8/urlc3ca8aa24b_davidsan_rivercityransom_tgz-pJ8-rivercityransom_dirtytests_GangsterTestMainJ8.jar"
+        },
+        {
+            "program_name": "urle381b6cba7_IkarosKappler_ikrs_http_tgz-pJ8-ikrs_json_rpc_JSONRPCHandlerJ8",
+            "target_program": "../programs/njr/urle381b6cba7_IkarosKappler_ikrs_http_tgz-pJ8-ikrs_json_rpc_JSONRPCHandlerJ8",
+            "sa_tool_name": "Soot",
+            "sa_algorithm": "SPARK",
+            "sa_tool": "../tools/soot",
+            "boundaries_file": "../input_data/njr/urle381b6cba7_IkarosKappler_ikrs_http_tgz-pJ8-ikrs_json_rpc_JSONRPCHandlerJ8/Soot/SPARK/boundaries.json",
+            "main_class": "ikrs.json.rpc.JSONRPCHandler",
+            "program_jar_path": "../programs/njr/urle381b6cba7_IkarosKappler_ikrs_http_tgz-pJ8-ikrs_json_rpc_JSONRPCHandlerJ8/urle381b6cba7_IkarosKappler_ikrs_http_tgz-pJ8-ikrs_json_rpc_JSONRPCHandlerJ8.jar"
+        },
+        {
+            "program_name": "url9ef4af9ae5_stevenreyn_RegionViewer_tgz-pJ8-net_slreynolds_ds_SecondTestJ8",
+            "target_program": "../programs/njr/url9ef4af9ae5_stevenreyn_RegionViewer_tgz-pJ8-net_slreynolds_ds_SecondTestJ8",
+            "sa_tool_name": "Soot",
+            "sa_algorithm": "SPARK",
+            "sa_tool": "../tools/soot",
+            "boundaries_file": "../input_data/njr/url9ef4af9ae5_stevenreyn_RegionViewer_tgz-pJ8-net_slreynolds_ds_SecondTestJ8/Soot/SPARK/boundaries.json",
+            "main_class": "net.slreynolds.ds.SecondTest",
+            "program_jar_path": "../programs/njr/url9ef4af9ae5_stevenreyn_RegionViewer_tgz-pJ8-net_slreynolds_ds_SecondTestJ8/url9ef4af9ae5_stevenreyn_RegionViewer_tgz-pJ8-net_slreynolds_ds_SecondTestJ8.jar"
+        },
+        {
+            "program_name": "urld3c7d5e997_dku_rajkumar_java_api_for_amon_tgz-pJ8-org_json_TestJ8",
+            "target_program": "../programs/njr/urld3c7d5e997_dku_rajkumar_java_api_for_amon_tgz-pJ8-org_json_TestJ8",
+            "sa_tool_name": "Soot",
+            "sa_algorithm": "SPARK",
+            "sa_tool": "../tools/soot",
+            "boundaries_file": "../input_data/njr/urld3c7d5e997_dku_rajkumar_java_api_for_amon_tgz-pJ8-org_json_TestJ8/Soot/SPARK/boundaries.json",
+            "main_class": "org.json.Test",
+            "program_jar_path": "../programs/njr/urld3c7d5e997_dku_rajkumar_java_api_for_amon_tgz-pJ8-org_json_TestJ8/urld3c7d5e997_dku_rajkumar_java_api_for_amon_tgz-pJ8-org_json_TestJ8.jar"
+        }
+    ]
+}

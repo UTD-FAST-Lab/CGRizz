@@ -28,6 +28,7 @@ Run with the scripts venv:
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import json
 from collections import defaultdict
@@ -36,7 +37,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUTPUT_PATH = Path('/20TB/mohammad/agentic_cg_unsoundness_icse27')
+OUTPUT_PATH = Path(os.environ.get('CGRIZZ_RESULTS', Path(__file__).resolve().parents[2] / 'data' / 'paper_results'))  # replicate.py tables sets this
 
 TOOLS  = ['wala', 'opal', 'soot']
 BENCHS = ['cats', 'njr', 'xcorpus']

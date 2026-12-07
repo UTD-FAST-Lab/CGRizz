@@ -1,0 +1,1042 @@
+[
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/CFNE1/OPAL/0-CFA/b23_Demo.main__ClassCastException.<init>",
+  "tag": "CFNE1/b23",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 294,
+  "i2": 294,
+  "old": "",
+  "new": "            case cc: Checkcast[V] =>\n                val m = state.callContext.method.definedMethod\n                val caller = m.classFile.thisType.toJava+\".\"+m.name+\"(\"+\n                    m.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\",\")+\")\"\n                println(\"[UNSOUNDNESS] \"+\"implicit_jvm_exception_constructor\"+\n                    \" | caller=\"+caller+\" | site=\"+cc.pc)\n            //nothing to do: the implicit ClassCastException.<init> from a failing checkcast is not modeled\n\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/CL3/OPAL/0-CFA/b63_Demo.main__PrintStream.println",
+  "tag": "CL3/b63",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedReceiverTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/CL3/OPAL/0-CFA/b63_Demo.main__PrintStream.println",
+  "tag": "CL3/b63",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedReceiverTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/CL3/OPAL/0-CFA/b63_Demo.main__PrintStream.println",
+  "tag": "CL3/b63",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (resolvedReceiverTypeCount == 0 && cbsTargets.isEmpty &&\n            call.declaringClass == org.opalj.br.ObjectType(\"java/io/PrintStream\") &&\n            call.name == \"println\") {\n            val callerStr = callContext.method.declaringClassType.toJava+\".\"+\n                callContext.method.name +\n                callContext.method.descriptor.parameterTypes.view.map(_.toJava).mkString(\"(\", \",\", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"native_field_initialization_unmodeled_receiver\"+\n                \" | caller=\"+callerStr+\" | site=\"+callSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/CL4/OPAL/0-CFA/b80_Demo.main__IntComparator.compare",
+  "tag": "CL4/b80",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/TypesUtil.scala",
+  "op": "insert",
+  "i1": 212,
+  "i2": 212,
+  "old": "",
+  "new": "        if (possibleTypes.isEmpty && context.hasContext) {\n            val classLoaderDefSite = value.definedBy.exists { idx =>\n                idx >= 0 && stmts(idx).astID == Assignment.ASTID && {\n                    val e = stmts(idx).asAssignment.expr\n                    e.isVirtualFunctionCall && e.asVirtualFunctionCall.name == \"loadClass\"\n                }\n            }\n            if (classLoaderDefSite) {\n                val m = context.method\n                val callerStr = m.declaringClassType.toJava+\".\"+m.name+\"(\"+\n                    m.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\",\")+\")\"\n                System.out.println(\"[UNSOUNDNESS] \"+\"reflection_indirect_instantiation_via_custom_classloader\"+\" | caller=\"+callerStr+\" | site=\"+value.definedBy.mkString(\",\"))\n            }\n        }\n\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/CSR2/OPAL/0-CFA/b88_Demo.main__ArrayIndexOutOfBoundsException.<init>",
+  "tag": "CSR2/b88",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 294,
+  "i2": 294,
+  "old": "",
+  "new": "            case arrStmt @ Assignment(_, _, _: ArrayLoad[V]) =>\n                // An array load (e.g. aaload for args[0]) can implicitly cause the JVM to\n                // allocate and construct ArrayIndexOutOfBoundsException. OPAL does not model\n                // this JVM-internal construction, so no call edge to the exception constructor\n                // is created here. This is the root cause of the missed edge.\n                {\n                    val m = state.callContext.method.definedMethod\n                    val callerStr = m.classFile.thisType.toJava+\".\"+m.name+\"(\"+\n                        m.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\",\")+\")\"\n                    System.out.println(\"[UNSOUNDNESS] \"+\"implicit_vm_exception_construction\"+\n                        \" | caller=\"+callerStr+\" | site=pc\"+arrStmt.pc)\n                }\n\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/ExtSer1/OPAL/0-CFA/b132_Demo.main__ObjectOutputStream.writeObject",
+  "tag": "ExtSer1/b132",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/SerializationRelatedCallsAnalysis.scala",
+  "op": "insert",
+  "i1": 174,
+  "i2": 174,
+  "old": "",
+  "new": "            System.out.println(\"[UNSOUNDNESS] \"+\"serialization_api_hook_missing_direct_jdk_edge\"+\" | caller=\"+(callContext.method.declaringClassType.toJava+\".\"+callContext.method.name+\"(\"+callContext.method.descriptor.parameterTypes.map(_.toJVMTypeName).mkString(\"\")+\")\")+\" | site=\"+callPC)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/JVMC3/OPAL/0-CFA/b63_Demo.main__Thread.start",
+  "tag": "JVMC3/b63",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/ThreadRelatedCallsAnalysis.scala",
+  "op": "insert",
+  "i1": 168,
+  "i2": 168,
+  "old": "",
+  "new": "        // [UNSOUNDNESS] The Thread.start() call site in the caller is intercepted by this\n        // dedicated API model: instead of recording an edge to Thread.start itself, OPAL\n        // substitutes the modeled native effects (Thread.exit() + runnable.run()), so the\n        // concrete java.lang.Thread.start() callee is omitted from the static call graph.\n        val unsoundnessCaller = callContext.method.declaringClassType.toJava+\".\"+\n            callContext.method.name+\"(\"+\n            callContext.method.descriptor.parameterTypes.map(_.toJava).mkString(\",\")+\")\"\n        System.out.println(\"[UNSOUNDNESS] \"+\"native_call_modeled_by_substitution\"+\" | caller=\"+unsoundnessCaller+\" | site=\"+callPC)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/TMR4/OPAL/0-CFA/b74_Demo.main__Demo.toString",
+  "tag": "TMR4/b74",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala",
+  "op": "insert",
+  "i1": 1151,
+  "i2": 1151,
+  "old": "",
+  "new": "        if (isSignaturePolymorphic && descriptorOpt.isEmpty) {\n            val unsoundnessCaller = callContext.method.declaringClassType.toJava+\".\"+\n                callContext.method.name+\"(\"+\n                callContext.method.descriptor.parameterTypes.map(_.toJava).mkString(\",\")+\")\"\n            System.out.println(\"[UNSOUNDNESS] \"+\"methodhandle_signature_polymorphic_return_value\"+\" | caller=\"+unsoundnessCaller+\" | site=\"+callPC)\n        }\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/TMR4/OPAL/0-CFA/b74_Demo.main__Demo.toString",
+  "tag": "TMR4/b74",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala",
+  "op": "replace",
+  "i1": 1311,
+  "i2": 1312,
+  "old": "            } else\n",
+  "new": "            } else {\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/TMR4/OPAL/0-CFA/b74_Demo.main__Demo.toString",
+  "tag": "TMR4/b74",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala",
+  "op": "insert",
+  "i1": 1313,
+  "i2": 1313,
+  "old": "",
+  "new": "            }\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b21_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe1/b21",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/NewInstanceAnalysis.scala",
+  "op": "insert",
+  "i1": 183,
+  "i2": 183,
+  "old": "",
+  "new": "        var resolvedInit = false\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b21_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe1/b21",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/NewInstanceAnalysis.scala",
+  "op": "insert",
+  "i1": 184,
+  "i2": 184,
+  "old": "",
+  "new": "            resolvedInit = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b21_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe1/b21",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/NewInstanceAnalysis.scala",
+  "op": "insert",
+  "i1": 192,
+  "i2": 192,
+  "old": "",
+  "new": "        }\n        if (!resolvedInit) {\n            val callerMethod = callerContext.method\n            val callerStr = callerMethod.declaringClassType.toJava+\".\"+callerMethod.name +\n                callerMethod.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\"(\", \",\", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"native_unsafe_field_store_via_offset\"+\" | caller=\"+callerStr+\" | site=\"+defSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b54_Demo.main__Unsafe.compareAndSwapObject",
+  "tag": "Unsafe1/b54",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        // [UNSOUNDNESS] native_intrinsic_modeled_as_pointsto_summary\n        // sun.misc.Unsafe.compareAndSwapObject is a body-less native intrinsic that OPAL only\n        // models as a points-to data-flow summary (UnsafePutPointsToAnalysis). The concrete\n        // call-graph edge caller -> compareAndSwapObject can only be emitted HERE, while\n        // analyzing the caller's invokevirtual, by resolving the receiver's points-to types via\n        // foreachType. Because the Unsafe receiver is acquired reflectively, its points-to set\n        // does not contain the sun.misc.Unsafe type, so the closure below never resolves the\n        // intrinsic and no edge is added. We detect that the native Unsafe intrinsic call site\n        // resolves to no concrete target and log the missed edge in the caller's context.\n        val isUnsafeIntrinsicSite =\n            call.declaringClass == ObjectType(\"sun/misc/Unsafe\") &&\n                call.name == \"compareAndSwapObject\"\n        var unsafeIntrinsicResolved = false\n\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b54_Demo.main__Unsafe.compareAndSwapObject",
+  "tag": "Unsafe1/b54",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 159,
+  "i2": 159,
+  "old": "",
+  "new": "\n            if (isUnsafeIntrinsicSite) unsafeIntrinsicResolved = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b54_Demo.main__Unsafe.compareAndSwapObject",
+  "tag": "Unsafe1/b54",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 170,
+  "i2": 170,
+  "old": "",
+  "new": "            )\n        }\n\n        if (isUnsafeIntrinsicSite && !unsafeIntrinsicResolved) {\n            val callerMethod = callContext.method\n            val caller = callerMethod.declaringClassType.toJava+\".\"+\n                callerMethod.name + callerMethod.descriptor.toJVMDescriptor\n            System.out.println(\n                \"[UNSOUNDNESS] \"+\"native_intrinsic_modeled_as_pointsto_summary\"+\n                    \" | caller=\"+caller+\" | site=\"+pc\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe3/OPAL/0-CFA/b54_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe3/b54",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe3/OPAL/0-CFA/b54_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe3/b54",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe3/OPAL/0-CFA/b54_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe3/b54",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        // [UNSOUNDNESS] Root-cause trace for the \"native_unsafe_offset_field_access\" pattern.\n        // We are analyzing `callContext.method` (the caller) and processing one of its virtual\n        // call sites. When the receiver's points-to/type set is empty, no concrete target type\n        // is iterated, so no callee edge is added: the call is silently dropped. This happens\n        // for the missed `i.run()` whose receiver flows entirely out of the untracked native\n        // intrinsic sun.misc.Unsafe.getObject(Object,long) (OPAL ignores the integer offset and\n        // never propagates the stored type, leaving the receiver's points-to set empty).\n        // We restrict logging to application code (non-JDK callers) so the trace points at the\n        // enclosing application method that contains the dropped call.\n        if (resolvedTypeCount == 0 && !isPrecise) {\n            val callerClassName = callContext.method.declaringClassType.fqn\n            if (!callerClassName.startsWith(\"java/\") &&\n                !callerClassName.startsWith(\"javax/\") &&\n                !callerClassName.startsWith(\"sun/\") &&\n                !callerClassName.startsWith(\"jdk/\") &&\n                !callerClassName.startsWith(\"com/sun/\")) {\n                val callerStr =\n                    callContext.method.declaringClassType.toJava+\".\"+\n                        callContext.method.name +\n                        callContext.method.descriptor.toJVMDescriptor\n                System.out.println(\n                    \"[UNSOUNDNESS] \"+\"native_unsafe_offset_field_access\"+\n                        \" | caller=\"+callerStr+\" | site=\"+pc\n                )\n            }\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe4/OPAL/0-CFA/b15_Demo.main__SafeTarget.targetMethod",
+  "tag": "Unsafe4/b15",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/NewInstanceAnalysis.scala",
+  "op": "insert",
+  "i1": 183,
+  "i2": 183,
+  "old": "",
+  "new": "        var foundInit = false\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe4/OPAL/0-CFA/b15_Demo.main__SafeTarget.targetMethod",
+  "tag": "Unsafe4/b15",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/NewInstanceAnalysis.scala",
+  "op": "insert",
+  "i1": 184,
+  "i2": 184,
+  "old": "",
+  "new": "            foundInit = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe4/OPAL/0-CFA/b15_Demo.main__SafeTarget.targetMethod",
+  "tag": "Unsafe4/b15",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/NewInstanceAnalysis.scala",
+  "op": "insert",
+  "i1": 192,
+  "i2": 192,
+  "old": "",
+  "new": "        }\n        if (!foundInit) {\n            val caller = callerContext.method\n            val callerStr = caller.declaringClassType.toJava+\".\"+caller.name+\n                \"(\"+caller.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\",\")+\")\"\n            System.out.println(\"[UNSOUNDNESS] \"+\"native_unsafe_field_swap_dispatch\"+\n                \" | caller=\"+callerStr+\" | site=\"+pc)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe4/OPAL/0-CFA/b84_Demo.main__Unsafe.getAndSetObject",
+  "tag": "Unsafe4/b84",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var receiverHadPossibleType = false\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe4/OPAL/0-CFA/b84_Demo.main__Unsafe.getAndSetObject",
+  "tag": "Unsafe4/b84",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            receiverHadPossibleType = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe4/OPAL/0-CFA/b84_Demo.main__Unsafe.getAndSetObject",
+  "tag": "Unsafe4/b84",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        // [UNSOUNDNESS] The receiver's points-to set is empty (NoTypes): the virtual call\n        // site has no concrete receiver type to dispatch on. This happens when the receiver\n        // originates solely from a reflective Constructor.newInstance() result whose declared\n        // type (e.g. sun.misc.Unsafe with a JDK-internal private constructor that is not\n        // analyzed) was never deposited into its points-to set, so foreachType iterates over\n        // nothing and no call edge to the invoked instance method is added.\n        if (!receiverHadPossibleType && cbsTargets.isEmpty) {\n            val callerStr = callContext.method.declaringClassType.toJava+\".\"+\n                callContext.method.name +\n                callContext.method.descriptor.parameterTypes.iterator\n                .map(_.toJava).mkString(\"(\", \",\", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"reflection_indirect_instantiation\"+\n                \" | caller=\"+callerStr+\" | site=\"+callSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/OPAL/0-CFA/b56_HttpPostClient.sendPost__HttpURLConnection.setRequestProperty",
+  "tag": "url088e9d87be_/b56",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 180,
+  "i2": 180,
+  "old": "",
+  "new": "\n                // [UNSOUNDNESS] virtual_dispatch_unmodeled_jdk_factory: the receiver's points-to\n                // set (actualTypes) lacks the concrete JDK-internal override type (e.g.\n                // sun.net.www.protocol.http.HttpURLConnection) because the URL.openConnection()/\n                // URLStreamHandler factory chain that allocates it is unmodeled. foreachType above\n                // therefore emitted no edge to the concrete override and this !isPrecise fallback\n                // only resolves/marks the abstract declared type instead.\n                if (call.name == \"setRequestProperty\" &&\n                    declType.fqn == \"java/net/HttpURLConnection\") {\n                    val callerStr = callContext.method.declaringClassType.toJava+\".\"+\n                        callContext.method.name+\"(\"+\n                        callContext.method.descriptor.parameterTypes.iterator\n                        .map(_.toJava).mkString(\", \")+\")\"\n                    System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_unmodeled_jdk_factory\"+\n                        \" | caller=\"+callerStr+\" | site=\"+callSite)\n                }\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/OPAL/0-CFA/b57_OCPLinkManager.<init>__egacyOCPMessageTypes.getImplementation",
+  "tag": "url1d5e9d990f_/b57",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedAnyTargetType = false\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/OPAL/0-CFA/b57_OCPLinkManager.<init>__egacyOCPMessageTypes.getImplementation",
+  "tag": "url1d5e9d990f_/b57",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedAnyTargetType = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/OPAL/0-CFA/b57_OCPLinkManager.<init>__egacyOCPMessageTypes.getImplementation",
+  "tag": "url1d5e9d990f_/b57",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (!resolvedAnyTargetType) {\n            val unsoundnessCaller =\n                callContext.method.declaringClassType.toJava+\".\"+callContext.method.name+\n                    \"(\"+callContext.method.descriptor.parameterTypes.map(_.toJava).mkString(\", \")+\")\"\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_empty_points_to_via_jdk_collection\"+\" | caller=\"+unsoundnessCaller+\" | site=\"+callSite.toString)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/OPAL/0-CFA/b71_StringUtil.isEmpty__String.equals",
+  "tag": "url400631cdd0_/b71",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/OPAL/0-CFA/b71_StringUtil.isEmpty__String.equals",
+  "tag": "url400631cdd0_/b71",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/OPAL/0-CFA/b71_StringUtil.isEmpty__String.equals",
+  "tag": "url400631cdd0_/b71",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        // [UNSOUNDNESS] The receiver's points-to set is empty (no runtime types flow into it),\n        // so foreachType iterates zero types and no call edge is emitted for this virtual call.\n        // This under-approximation occurs while analyzing the *caller* method (callContext).\n        if (resolvedTypeCount == 0 && cbsTargets.isEmpty) {\n            val callerStr = callContext.method.declaringClassType.toJava+\".\"+\n                callContext.method.name + callContext.method.descriptor.toJVMDescriptor\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_empty_pointsto_from_annotation_proxy\"+\n                \" | caller=\"+callerStr+\" | site=\"+callSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b13_BlockJUnit4ClassRunner.getTimeout__$Proxy6.timeout",
+  "tag": "url4df616fce9_/b13",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedTgtTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b13_BlockJUnit4ClassRunner.getTimeout__$Proxy6.timeout",
+  "tag": "url4df616fce9_/b13",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedTgtTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b13_BlockJUnit4ClassRunner.getTimeout__$Proxy6.timeout",
+  "tag": "url4df616fce9_/b13",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (resolvedTgtTypeCount == 0 && call.isInterface && cbsTargets.isEmpty) {\n            val callerExpr =\n                callContext.method.declaringClassType.toJava+\".\"+\n                    callContext.method.name+\"(\"+\n                    callContext.method.descriptor.parameterTypes.iterator\n                    .map(_.toJava).mkString(\",\")+\")\"\n            System.out.println(\"[UNSOUNDNESS] \"+\"dynamic_proxy_annotation_invocation\"+\n                \" | caller=\"+callerExpr+\" | site=\"+callSite.toString)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b190_TestClass.addToAnnotationLists__$Proxy5.annotationType",
+  "tag": "url4df616fce9_/b190",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 174,
+  "i2": 174,
+  "old": "",
+  "new": "\n        // [UNSOUNDNESS] dynamic_proxy: imprecise virtual call on an interface receiver whose\n        // runtime type is a JDK-generated proxy (com.sun.proxy.$ProxyN). foreachType above only\n        // yields types present in the loaded class hierarchy / points-to set, so the proxy type is\n        // never enumerated and project.instanceCall cannot resolve the proxy's implementation. As\n        // OPAL has no model for Proxy.newProxyInstance, the edge to $ProxyN.<method> is missed.\n        if (!isPrecise && call.isInterface) {\n            val caller = callContext.method.declaringClassType.toJava+\".\"+callContext.method.name\n            System.out.println(\"[UNSOUNDNESS] \"+\"dynamic_proxy\"+\" | caller=\"+caller+\" | site=\"+callSite.toString)\n        }\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b329_Assert.isEquals__Date.equals",
+  "tag": "url4df616fce9_/b329",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala",
+  "op": "replace",
+  "i1": 875,
+  "i2": 876,
+  "old": "            () => failure(\"method\", callPC, persistentReceiver, persistentActualParams, baseMatchers)\n",
+  "new": "            () => {\n                // [UNSOUNDNESS] Root cause of the missed Date.equals edge.\n                // The Method object passed to Method.invoke at this call site does NOT originate\n                // from a direct getDeclaredMethod/getMethod(constant) call (e.g. it comes from an\n                // opaque getMethods() iteration), so AllocationsUtil.handleAllocations cannot locate\n                // its allocation site and this failure callback fires. The call site is marked\n                // incomplete with NO callee edges, so the reflectively invoked test method is never\n                // reachable; the Date/Time receiver type never enters the points-to set of the\n                // receiver in Assert.isEquals, and Date.equals is never added as a callee.\n                val callerMethod = callContext.method\n                val callerDesc = callerMethod.declaringClassType.toJava+\".\"+\n                    callerMethod.name + callerMethod.descriptor.toJVMDescriptor\n                System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_incomplete_pts_due_to_unresolved_reflection\"+\" | caller=\"+callerDesc+\" | site=\"+callPC.toString)\n                failure(\"method\", callPC, persistentReceiver, persistentActualParams, baseMatchers)\n            }\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b421_myDatabase.closeDatabase__NullPointerException.<init>",
+  "tag": "url4df616fce9_/b421",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "replace",
+  "i1": 405,
+  "i2": 406,
+  "old": "        val rvs = call.receiver.asVar.value.asReferenceValue.allValues\n",
+  "new": "        val receiverValue = call.receiver.asVar.value.asReferenceValue\n        // [UNSOUNDNESS] implicit_exception_instantiation: a virtual call (invokevirtual/invokeinterface)\n        // dispatched on a receiver that may be null at runtime. The JVM implicitly allocates and\n        // initializes a java.lang.NullPointerException (new + <init>) before throwing it, but OPAL's\n        // CallGraphAnalysis never records the implicit call edge to NullPointerException.<init>().\n        // This fires while analyzing the *caller* method's body at the offending call site.\n        if (receiverValue.isNull.isYesOrUnknown) {\n            System.out.println(\n                \"[UNSOUNDNESS] \"+\"implicit_exception_instantiation\"+\n                    \" | caller=\"+(\n                        callContext.method.declaringClassType.toJava+\".\"+\n                        callContext.method.name +\n                        callContext.method.descriptor.toJVMDescriptor\n                    )+\n                        \" | site=\"+pc\n            )\n        }\n        val rvs = receiverValue.allValues\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b438_TestClass.runsTopToBottom__Object.equals",
+  "tag": "url4df616fce9_/b438",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var sawAnyReceiverType = false\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b438_TestClass.runsTopToBottom__Object.equals",
+  "tag": "url4df616fce9_/b438",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            sawAnyReceiverType = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b438_TestClass.runsTopToBottom__Object.equals",
+  "tag": "url4df616fce9_/b438",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (!sawAnyReceiverType) {\n            val callerSig = callContext.method.declaringClassType.toJava+\".\"+\n                callContext.method.name +\n                callContext.method.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\"(\", \",\", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_empty_receiver_pointsto_from_unmodeled_proxy_return\"+\" | caller=\"+callerSig+\" | site=\"+callSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b504_FrameworkMethod.isShadowedBy__String.equals",
+  "tag": "url4df616fce9_/b504",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var unsoundnessTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b504_FrameworkMethod.isShadowedBy__String.equals",
+  "tag": "url4df616fce9_/b504",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            unsoundnessTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b504_FrameworkMethod.isShadowedBy__String.equals",
+  "tag": "url4df616fce9_/b504",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (unsoundnessTypeCount == 0 && cbsTargets.isEmpty) {\n            val unsoundnessCaller =\n                callContext.method.declaringClassType.toJava+\".\"+callContext.method.name +\n                    callContext.method.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\"(\", \",\", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_on_empty_points_to_from_unmodeled_native_return\"+\" | caller=\"+unsoundnessCaller+\" | site=\"+callSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b167_oader.getResource__ClassLoader.getResource",
+  "tag": "url5a01f2c1d9_/b167",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedAnyType = false\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b167_oader.getResource__ClassLoader.getResource",
+  "tag": "url5a01f2c1d9_/b167",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedAnyType = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b167_oader.getResource__ClassLoader.getResource",
+  "tag": "url5a01f2c1d9_/b167",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (!resolvedAnyType && cbsTargets.isEmpty && call.declaringClass.isObjectType &&\n            project.classFile(call.declaringClass.asObjectType).exists { cf =>\n                cf.isAbstract || cf.isInterfaceDeclaration\n            }) {\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_on_abstract_type_with_empty_points_to_set\"+\n                \" | caller=\"+callContext.method.declaringClassType.toJava+\".\"+\n                callContext.method.name+\"(\"+callContext.method.descriptor.toJVMDescriptor+\")\"+\n                \" | site=\"+callSite.toString)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+  "tag": "url5a01f2c1d9_/b25",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedAnyType = false\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+  "tag": "url5a01f2c1d9_/b25",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedAnyType = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+  "tag": "url5a01f2c1d9_/b25",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        // [UNSOUNDNESS] virtual_dispatch_empty_points_to: the receiver of this virtual call has an\n        // empty points-to set (e.g. it flows from a body-empty JDK method whose abstract declared\n        // return type was dropped by ConfiguredMethodsPointsToAnalysis.canBeInstantiated). With no\n        // types in the points-to set, foreachType iterates zero times and no callee edge is added.\n        if (!resolvedAnyType && cbsTargets.isEmpty) {\n            val callerStr = callContext.method.declaringClassType.toJava+\".\"+\n                callContext.method.name +\n                callContext.method.descriptor.parameterTypes.iterator\n                .map(_.toJVMTypeName).mkString(\"(\", \"\", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_empty_points_to\"+\" | caller=\"+callerStr+\" | site=\"+callSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b271_ClassPathLocator.blacklisted__String.contains",
+  "tag": "url5a01f2c1d9_/b271",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        // [UNSOUNDNESS] Count how many concrete receiver types foreachType actually\n        // visits. For the points-to (0-CFA) call graph, foreachType iterates the\n        // receiver variable's points-to set; if that set is empty no callee edge is\n        // created at all. Tracking this directly (instead of relying on\n        // actualTypes.numTypes) makes the detection robust to the type iterator in use.\n        var unsoundResolvedTargetCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b271_ClassPathLocator.blacklisted__String.contains",
+  "tag": "url5a01f2c1d9_/b271",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            unsoundResolvedTargetCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b271_ClassPathLocator.blacklisted__String.contains",
+  "tag": "url5a01f2c1d9_/b271",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        // [UNSOUNDNESS] Zero receiver types were visited and there are no\n        // call-by-signature targets, so no callee edge was created for this virtual\n        // call. When the receiver is the return value of a JDK function call (e.g.\n        // java.net.URL.toString()), the type-based points-to analysis never flows a\n        // concrete return type back into the receiver's points-to set, so the precise\n        // monomorphic call (e.g. java.lang.String.contains) is silently dropped. This\n        // is the virtual_dispatch_on_unmodeled_jdk_return_value pattern.\n        if (unsoundResolvedTargetCount == 0 && cbsTargets.isEmpty) {\n            val receiverFromJdkReturn = call.receiver.asVar.definedBy.exists { defSite =>\n                defSite >= 0 && (state.tac.stmts(defSite) match {\n                    case org.opalj.tac.Assignment(_, _, fc: org.opalj.tac.FunctionCall[V]) =>\n                        val dc = fc.declaringClass\n                        dc.isObjectType && {\n                            val pkg = dc.asObjectType.packageName\n                            pkg.startsWith(\"java/\") || pkg.startsWith(\"javax/\") ||\n                                pkg.startsWith(\"sun/\") || pkg.startsWith(\"jdk/\")\n                        }\n                    case _ => false\n                })\n            }\n            if (receiverFromJdkReturn) {\n                val unsoundCaller =\n                    callContext.method.declaringClassType.toJava+\".\"+\n                        callContext.method.name +\n                        callContext.method.descriptor.toJVMDescriptor\n                System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_on_unmodeled_jdk_return_value\"+\" | caller=\"+unsoundCaller+\" | site=\"+callSite.toString)\n            }\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b285_PluginManagerImpl.addPluginsFrom__DiagnosisChannelDummyImpl.status",
+  "tag": "url5a01f2c1d9_/b285",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala",
+  "op": "insert",
+  "i1": 437,
+  "i2": 437,
+  "old": "",
+  "new": "            System.out.println(\"[UNSOUNDNESS] \"+\"reflection_indirect_instantiation\"+\" | caller=\"+(state.callContext.method.declaringClassType.toJava+\".\"+state.callContext.method.name + state.callContext.method.descriptor.toJVMDescriptor)+\" | site=\"+callPC)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8/OPAL/0-CFA/b11_OrderbookTestRunner.run__NoSuchMethodError.<init>",
+  "tag": "url708d477f92_/b11",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 329,
+  "i2": 329,
+  "old": "",
+  "new": "            // [UNSOUNDNESS] The invokevirtual is resolved statically against the project's\n            // class hierarchy to a present method. OPAL records only this resolved edge and\n            // never models the JVM linking-error path (implicit allocation of\n            // NoSuchMethodError.<init>) that arises when the method is absent at runtime.\n            System.out.println(\"[UNSOUNDNESS] \"+\"jvm_linking_error_implicit_allocation\"+\" | caller=\"+(callContext.method.declaringClassType.toJava+\".\"+callContext.method.name + callContext.method.descriptor.toJVMDescriptor)+\" | site=\"+(\"PC \"+pc+\" \"+callName + callDescriptor.toJVMDescriptor))\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/OPAL/0-CFA/b140_CommonUtil.<clinit>__Thread.start",
+  "tag": "url70997c83aa_/b140",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/ThreadRelatedCallsAnalysis.scala",
+  "op": "insert",
+  "i1": 70,
+  "i2": 70,
+  "old": "",
+  "new": "            // [UNSOUNDNESS] Thread.start() is intercepted here as a dedicated API handler. Instead of\n            // recording the direct call edge caller -> java.lang.Thread.start(), handleStart only emits\n            // INDIRECT synthetic edges to the runnable's run()/exit() at the same PC. The direct\n            // Thread.start edge is therefore never placed in the call graph.\n            System.out.println(\"[UNSOUNDNESS] \"+\"thread_start_bridged_to_run\"+\" | caller=\"+(callerContext.method.declaringClassType.toJava+\".\"+callerContext.method.name+\"(\")+\" | site=\"+callPC)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/OPAL/0-CFA/b420_EMFPlugin.<clinit>__Throwable.initCause",
+  "tag": "url70997c83aa_/b420",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 219,
+  "i2": 219,
+  "old": "",
+  "new": "                // [UNSOUNDNESS] implicit_jvm_exception_construction: when the invokestatic's\n                // declaring class is absent from the project, the JVM raises a class-loading\n                // failure at runtime and implicitly constructs NoClassDefFoundError, chaining\n                // its cause via Throwable.initCause. OPAL records only the resolved static edge\n                // and has no model for this JVM-internal implicit exception construction.\n                if (call.declaringClass.isObjectType &&\n                    project.classFile(call.declaringClass.asObjectType).isEmpty) {\n                    System.out.println(\"[UNSOUNDNESS] \"+\"implicit_jvm_exception_construction\"+\n                        \" | caller=\"+(state.callContext.method.declaringClassType.toJava+\".\"+\n                            state.callContext.method.name+\"()\")+\n                            \" | site=\"+stmt.pc)\n                }\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/OPAL/0-CFA/b4_EMFPlugin.<clinit>__NoClassDefFoundError.<init>",
+  "tag": "url70997c83aa_/b4",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 219,
+  "i2": 219,
+  "old": "",
+  "new": "                // [UNSOUNDNESS] When the class referenced by an invokestatic is absent from the\n                // project classpath, the JVM raises a LinkageError (NoClassDefFoundError) while\n                // resolving the call site and implicitly invokes its constructor. OPAL has no\n                // model for this implicitly-created exception object (INVOKESTATIC.jvmExceptions\n                // returns Nil and processMethod only handles explicit call statements), so the\n                // edge to NoClassDefFoundError.<init> is missed.\n                if (project.classFile(call.declaringClass).isEmpty) {\n                    val m = state.callContext.method\n                    val caller = m.declaringClassType.toJava+\".\"+m.name +\n                        m.descriptor.parameterTypes.iterator.map(_.toJVMTypeName).mkString(\"(\", \"\", \")\")\n                    System.out.println(\"[UNSOUNDNESS] \"+\"implicit_jvm_exception_instantiation\"+\" | caller=\"+caller+\" | site=\"+call)\n                }\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8/OPAL/0-CFA/b2072_GanttChart.fireTimeUnitChange__BaseUI$1.timeUnitChanged",
+  "tag": "url8af84d296f_/b2072",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var receiverTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8/OPAL/0-CFA/b2072_GanttChart.fireTimeUnitChange__BaseUI$1.timeUnitChanged",
+  "tag": "url8af84d296f_/b2072",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            receiverTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8/OPAL/0-CFA/b2072_GanttChart.fireTimeUnitChange__BaseUI$1.timeUnitChanged",
+  "tag": "url8af84d296f_/b2072",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala",
+  "op": "insert",
+  "i1": 851,
+  "i2": 851,
+  "old": "",
+  "new": "        // [UNSOUNDNESS] reflection_indirect_instantiation: this is the analysis context of\n        // the enclosing method (callContext) that contains a java.lang.reflect.Method.invoke\n        // call site. OPAL models the outer Method.invoke but has no model for the reflective\n        // delegate it dispatches to (sun.reflect.misc.MethodUtil.invoke, used by\n        // UIDefaults.getUI to indirectly instantiate the UI delegate). The reflectively\n        // invoked method is therefore never recursively modeled, so the indirect\n        // instantiation chain dies here in the caller being analyzed. Restrict to\n        // application callers to avoid the JDK's own internal reflective invokes.\n        {\n            val invMethod = callContext.method\n            val invCallerType = invMethod.declaringClassType.fqn\n            val isAppCaller = !(invCallerType.startsWith(\"java/\") ||\n                invCallerType.startsWith(\"javax/\") ||\n                invCallerType.startsWith(\"sun/\") ||\n                invCallerType.startsWith(\"jdk/\") ||\n                invCallerType.startsWith(\"com/sun/\"))\n            if (isAppCaller) {\n                val invCallerStr = invMethod.declaringClassType.toJava+\".\"+\n                    invMethod.name + invMethod.descriptor.toJVMDescriptor\n                System.out.println(\"[UNSOUNDNESS] \"+\"reflection_indirect_instantiation\"+\n                    \" | caller=\"+invCallerStr+\" | site=\"+callPC)\n            }\n        }\n\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b366_StandardLevel.getStandardLevel__StandardLevel.intLevel",
+  "tag": "url9e7e48285f_/b366",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var unsoundnessResolvedTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b366_StandardLevel.getStandardLevel__StandardLevel.intLevel",
+  "tag": "url9e7e48285f_/b366",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            unsoundnessResolvedTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b366_StandardLevel.getStandardLevel__StandardLevel.intLevel",
+  "tag": "url9e7e48285f_/b366",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        // [UNSOUNDNESS] The receiver's points-to set is empty so foreachType iterated zero\n        // types: no callee is added for this virtual call. This is the manifestation of\n        // virtual_dispatch_unmodeled_collection_contents (e.g. receiver flows only through an\n        // unmodeled JDK collection / EnumSet element).\n        if (unsoundnessResolvedTypeCount == 0) {\n            val unsoundnessCaller =\n                callContext.method.declaringClassType.toJava+\".\"+\n                    callContext.method.name+\"(\"+\n                    callContext.method.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\",\")+\n                    \")\"\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_unmodeled_collection_contents\"+\" | caller=\"+unsoundnessCaller+\" | site=\"+callSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b65_ConfigFile.write__AbstractMarshallerImpl.marshal",
+  "tag": "url9e7e48285f_/b65",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedTargetTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b65_ConfigFile.write__AbstractMarshallerImpl.marshal",
+  "tag": "url9e7e48285f_/b65",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedTargetTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b65_ConfigFile.write__AbstractMarshallerImpl.marshal",
+  "tag": "url9e7e48285f_/b65",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (resolvedTargetTypeCount == 0) {\n            val cm = callContext.method\n            val callerStr = cm.declaringClassType.toJava+\".\"+cm.name +\n                cm.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\"(\", \",\", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"service_provider_reflective_instantiation_unmodeled_library_runtime\"+\n                \" | caller=\"+callerStr+\" | site=\"+callSite.toString)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b81_ConfigBassReal6.initMapMidiToPhaseShift__AbstractLogger.info",
+  "tag": "url9e7e48285f_/b81",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/AbstractPointsToAnalysis.scala",
+  "op": "insert",
+  "i1": 194,
+  "i2": 194,
+  "old": "",
+  "new": "                    val __unsoundnessReturnPTSs = targets.collect {\n                        case target if target.method.descriptor.returnType.isReferenceType =>\n                            currentPointsTo(defSiteObject, target, filter)\n                    }.toList\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b81_ConfigBassReal6.initMapMidiToPhaseShift__AbstractLogger.info",
+  "tag": "url9e7e48285f_/b81",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/AbstractPointsToAnalysis.scala",
+  "op": "replace",
+  "i1": 196,
+  "i2": 200,
+  "old": "                        targets.collect {\n                            case target if target.method.descriptor.returnType.isReferenceType =>\n                                currentPointsTo(defSiteObject, target, filter)\n                        },\n",
+  "new": "                        __unsoundnessReturnPTSs.iterator,\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b81_ConfigBassReal6.initMapMidiToPhaseShift__AbstractLogger.info",
+  "tag": "url9e7e48285f_/b81",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/AbstractPointsToAnalysis.scala",
+  "op": "insert",
+  "i1": 202,
+  "i2": 202,
+  "old": "",
+  "new": "                    // [UNSOUNDNESS] virtual_dispatch_unresolved_receiver_via_reflective_factory\n                    // Root cause: a static field of declared interface/abstract type is initialized\n                    // (inside the enclosing <clinit>) from a factory call whose declared return type\n                    // is that interface/abstract type, but whose concrete instance is produced through\n                    // an unmodeled reflective factory / ServiceLoader chain (e.g. LOG =\n                    // LogManager.getLogger(...) ; SVC = Factory.getSvc()). OPAL's points-to does not\n                    // model that reflective allocation, so no concrete type ever flows into the static\n                    // field; every later virtual dispatch on that field (Logger.info / Svc.run) sees an\n                    // empty points-to set and the dynamically observed callee is dropped.\n                    //\n                    // Fire deterministically (independent of fixpoint timing / callee resolution) on the\n                    // structural pattern: the call result flows directly into a PutStatic of a\n                    // reference-typed static field, and the call's declared return type is an\n                    // interface or abstract class. The enclosing method (the <clinit> initializing the\n                    // field) is the caller and the origin of the unsoundness.\n                    val __unsoundnessRetType = call.descriptor.returnType.asReferenceType\n                    val __unsoundnessIsAbstractRecv =\n                        __unsoundnessRetType.isObjectType &&\n                            (classHierarchy.isInterface(__unsoundnessRetType.asObjectType).isYes ||\n                                p.classFile(__unsoundnessRetType.asObjectType).exists(_.isAbstract))\n                    // The call result reaches a static-field store either directly or via a single\n                    // intervening reference cast (e.g. `return (Svc) o;`). Collect both def-site\n                    // indices that can carry the call result into a PutStatic.\n                    val __unsoundnessResultDefSites: Set[Int] = {\n                        val checkcastIdx = nextStmt match {\n                            case Checkcast(_, value, _) if value.asVar.definedBy.contains(index) =>\n                                Some(index + 1)\n                            case _ => None\n                        }\n                        Set(index) ++ checkcastIdx\n                    }\n                    val __unsoundnessFlowsToStaticField =\n                        tac.stmts.exists {\n                            case PutStatic(_, _, _, _: ReferenceType, UVar(_, fldDefSites)) =>\n                                fldDefSites.exists(__unsoundnessResultDefSites.contains)\n                            case _ => false\n                        }\n                    if (__unsoundnessIsAbstractRecv && __unsoundnessFlowsToStaticField) {\n                        val __unsoundnessMethod = state.callContext.method.definedMethod\n                        val __unsoundnessCaller =\n                            __unsoundnessMethod.classFile.thisType.toJava+\".\"+\n                                __unsoundnessMethod.name +\n                                __unsoundnessMethod.descriptor.toJVMDescriptor\n                        System.out.println(\n                            \"[UNSOUNDNESS] \"+\"virtual_dispatch_unresolved_receiver_via_reflective_factory\"+\n                                \" | caller=\"+__unsoundnessCaller+\n                                \" | site=\"+(__unsoundnessRetType.toJava+\"@pc\"+pc)\n                        )\n                    }\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b125_Building.startElevator__Thread.start",
+  "tag": "urlb879d9e865_/b125",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/cg/CallGraphSerializer.scala",
+  "op": "replace",
+  "i1": 94,
+  "i2": 95,
+  "old": "                        val (directCallees, indirectCallees) = targets.partition { callee =>\n",
+  "new": "                        val (directCalleesSeq, indirectCalleesSeq) = targets.toSeq.partition { callee =>\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b125_Building.startElevator__Thread.start",
+  "tag": "urlb879d9e865_/b125",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/cg/CallGraphSerializer.scala",
+  "op": "replace",
+  "i1": 99,
+  "i2": 100,
+  "old": "                        for (tgt <- indirectCallees) {\n",
+  "new": "                        for (tgt <- indirectCalleesSeq) {\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b125_Building.startElevator__Thread.start",
+  "tag": "urlb879d9e865_/b125",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/cg/CallGraphSerializer.scala",
+  "op": "replace",
+  "i1": 104,
+  "i2": 105,
+  "old": "                        if (directCallees.nonEmpty) {\n",
+  "new": "                        if (directCalleesSeq.nonEmpty) {\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b125_Building.startElevator__Thread.start",
+  "tag": "urlb879d9e865_/b125",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/cg/CallGraphSerializer.scala",
+  "op": "replace",
+  "i1": 107,
+  "i2": 108,
+  "old": "                            writeCallSite(declaredTarget, line, pc, directCallees, out)\n",
+  "new": "                            writeCallSite(declaredTarget, line, pc, directCalleesSeq.iterator, out)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b125_Building.startElevator__Thread.start",
+  "tag": "urlb879d9e865_/b125",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/ThreadRelatedCallsAnalysis.scala",
+  "op": "insert",
+  "i1": 168,
+  "i2": 168,
+  "old": "",
+  "new": "        // [UNSOUNDNESS] ThreadStartAnalysis registers Thread.exit/Thread.run as indirect callees\n        // at the same callPC as the direct Thread.start() invocation, producing colliding call-site\n        // entries that mask the direct Thread.start edge during boundary comparison.\n        System.out.println(\"[UNSOUNDNESS] \"+\"indirect_callee_serialization_collision\"+\" | caller=\"+(callContext.method.declaringClassType.toJava+\".\"+callContext.method.name + callContext.method.descriptor.toJVMDescriptor)+\" | site=\"+(\"pc=\"+callPC+\",declaredTarget=java.lang.Thread.start()V\"))\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b151_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "tag": "urlb879d9e865_/b151",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b151_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "tag": "urlb879d9e865_/b151",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b151_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "tag": "urlb879d9e865_/b151",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (resolvedTypeCount == 0 &&\n            call.declaringClass.isObjectType &&\n            call.declaringClass.asObjectType.fqn == \"javax/xml/parsers/DocumentBuilderFactory\") {\n            val m = callContext.method.definedMethod\n            val caller =\n                m.classFile.thisType.toJava+\".\"+m.name +\n                    m.descriptor.toJVMDescriptor\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_on_reflection_instantiated_factory\"+\" | caller=\"+caller+\" | site=\"+callSite.toString)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b191_ogLog.error__PrintStream.println",
+  "tag": "urlb879d9e865_/b191",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var unsoundnessProducedAnyType = false\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b191_ogLog.error__PrintStream.println",
+  "tag": "urlb879d9e865_/b191",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            unsoundnessProducedAnyType = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b191_ogLog.error__PrintStream.println",
+  "tag": "urlb879d9e865_/b191",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (!unsoundnessProducedAnyType && cbsTargets.isEmpty) {\n            val unsoundnessCaller = callContext.method.declaringClassType.toJava+\n                \".\"+callContext.method.name + callContext.method.descriptor.toJVMDescriptor\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_on_jdk_static_field\"+\n                \" | caller=\"+unsoundnessCaller+\" | site=\"+callSite.toString)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+  "tag": "urlbf4fd38f68_/b10",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedTargetTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+  "tag": "urlbf4fd38f68_/b10",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedTargetTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+  "tag": "urlbf4fd38f68_/b10",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        // [UNSOUNDNESS] The receiver of this virtual/interface call has an empty points-to set,\n        // so foreachType yields no concrete type and no callee is added. This is the manifestation\n        // of the generic-type-erasure empty-points-to root cause: a JDK library method (e.g.\n        // AtomicReferenceArray.get) modeled with an erased Object return type is filtered away by a\n        // following checkcast (Object not a subtype of the cast target), leaving the receiver with\n        // no points-to entries when this interface call is processed in the caller's body.\n        if (resolvedTargetTypeCount == 0 && cbsTargets.isEmpty &&\n            call.isInterface && call.descriptor.returnType.isReferenceType) {\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_empty_points_to_via_generic_type_erasure\"+\n                \" | caller=\"+(callContext.method.declaringClassType.toJava+\".\"+\n                    callContext.method.name + callContext.method.descriptor.toJVMDescriptor)+\n                    \" | site=\"+callSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b366_ocalCache$Segment.copyEntry__ocalCache$StrongValueReference.copyFor",
+  "tag": "urlbf4fd38f68_/b366",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b366_ocalCache$Segment.copyEntry__ocalCache$StrongValueReference.copyFor",
+  "tag": "urlbf4fd38f68_/b366",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b366_ocalCache$Segment.copyEntry__ocalCache$StrongValueReference.copyFor",
+  "tag": "urlbf4fd38f68_/b366",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (resolvedTypeCount == 0 && cbsTargets.isEmpty) {\n            val callerStr = callContext.method.declaringClassType.toJava+\".\"+\n                callContext.method.name +\n                callContext.method.descriptor.parameterTypes.iterator\n                .map(_.toJVMTypeName).mkString(\"(\", \"\", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_empty_points_to_via_unsafe_array\"+\" | caller=\"+callerStr+\" | site=\"+callSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b36_ocalCache$Segment.get__ocalCache$StrongValueReference.get",
+  "tag": "urlbf4fd38f68_/b36",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedTypeCount = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b36_ocalCache$Segment.get__ocalCache$StrongValueReference.get",
+  "tag": "urlbf4fd38f68_/b36",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedTypeCount += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b36_ocalCache$Segment.get__ocalCache$StrongValueReference.get",
+  "tag": "urlbf4fd38f68_/b36",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 170,
+  "i2": 170,
+  "old": "",
+  "new": "            )\n        }\n\n        // Root cause manifestation: a non-precise virtual/interface dispatch whose receiver has\n        // an EMPTY points-to set (no concrete type ever flows into it) yields zero resolved target\n        // types, so no callee is added for this call site. This happens when the receiver value\n        // originates from an opaque/native reference-returning method (e.g. AtomicReferenceArray.get)\n        // whose return value OPAL cannot model under 0-CFA, leaving the def-site with NoTypes.\n        if (!isPrecise && resolvedTypeCount == 0 && cbsTargets.isEmpty) {\n            val callerDM = callContext.method\n            val callerStr = callerDM.declaringClassType.toJava+\".\"+callerDM.name +\n                callerDM.descriptor.parameterTypes.iterator\n                .map(_.toJVMTypeName).mkString(\"(\", \"\", \")\")\n            System.out.println(\n                \"[UNSOUNDNESS] \"+\"virtual_dispatch_through_opaque_native_return\"+\n                    \" | caller=\"+callerStr+\n                    \" | site=\"+call.declaringClass.toJava+\"{ \"+\n                    call.descriptor.toJava(call.name)+\" }\"\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+  "tag": "urlbf4fd38f68_/b69",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedAnyTarget = false\n\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+  "tag": "urlbf4fd38f68_/b69",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedAnyTarget = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+  "tag": "urlbf4fd38f68_/b69",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        // [UNSOUNDNESS] virtual_dispatch_on_empty_points_to_receiver:\n        // The receiver's points-to (type) set yielded no possible target type for this\n        // virtual call, so foreachType's callback never fired and no callee edge was\n        // registered for this call site. This drops the dynamically-observed callee\n        // (e.g. java.io.PrintStream.println when the receiver is the unmodeled JDK\n        // static field System.out). There is no CHA/declared-type fallback here.\n        if (!resolvedAnyTarget && cbsTargets.isEmpty) {\n            val callerMethod = callContext.method\n            val callerStr = callerMethod.declaringClassType.toJava+\".\"+callerMethod.name +\n                callerMethod.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\"(\", \",\", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_on_empty_points_to_receiver\"+\" | caller=\"+callerStr+\" | site=\"+callSite.toString)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/OPAL/0-CFA/b67_UnixRuntime$GlobalState.<init>__String.length",
+  "tag": "urlcf7851e92b_/b67",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala",
+  "op": "insert",
+  "i1": 296,
+  "i2": 296,
+  "old": "",
+  "new": "            val cm = state.callContext.method\n            val callerStr = cm.declaringClassType.toJava+\".\"+cm.name +\n                cm.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\"(\", \", \", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"reflection_unreachable_caller\"+\" | caller=\"+callerStr+\" | site=\"+callPC)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/fitjava-1.1/OPAL/0-CFA/b225_Fixture.parse__Object.equals",
+  "tag": "fitjava-1.1/b225",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var handledAnyType = false\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/fitjava-1.1/OPAL/0-CFA/b225_Fixture.parse__Object.equals",
+  "tag": "fitjava-1.1/b225",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            handledAnyType = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/fitjava-1.1/OPAL/0-CFA/b225_Fixture.parse__Object.equals",
+  "tag": "fitjava-1.1/b225",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (!handledAnyType) {\n            val cgaCallerMethod = callContext.method\n            val cgaCallerStr = cgaCallerMethod.declaringClassType.toJava+\".\"+\n                cgaCallerMethod.name +\n                cgaCallerMethod.descriptor.parameterTypes.iterator.map[String](_.toJava).mkString(\"(\", \", \", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"virtual_dispatch_empty_receiver_points_to_set\"+\" | caller=\"+cgaCallerStr+\" | site=\"+callSite)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/nekohtml-1.9.14/OPAL/0-CFA/b169_AbstractSAXParser.endNamespaceMapping__NamespaceBinder$NamespaceSupport.getDeclaredPrefixCount",
+  "tag": "nekohtml-1.9.1/b169",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var resolvedAnyReceiverType = false\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/nekohtml-1.9.14/OPAL/0-CFA/b169_AbstractSAXParser.endNamespaceMapping__NamespaceBinder$NamespaceSupport.getDeclaredPrefixCount",
+  "tag": "nekohtml-1.9.1/b169",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            resolvedAnyReceiverType = true\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/nekohtml-1.9.14/OPAL/0-CFA/b169_AbstractSAXParser.endNamespaceMapping__NamespaceBinder$NamespaceSupport.getDeclaredPrefixCount",
+  "tag": "nekohtml-1.9.1/b169",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        if (!resolvedAnyReceiverType && cbsTargets.isEmpty) {\n            // The receiver of this virtual/interface call has an EMPTY points-to set, so the\n            // foreachType loop above iterated over nothing and NO callee was recorded at this\n            // site. This is the root cause of the dropped edge: the receiver value originates\n            // from an unmodeled source (e.g. a static field populated only by a reflective\n            // Class.newInstance() that no reflection analysis resolved under 0-CFA), so the\n            // argument it would forward never propagates and the concrete target is never\n            // analyzed.\n            System.out.println(\"[UNSOUNDNESS] \"+\"argument_dropped_at_virtual_call_on_unresolved_reflective_receiver\"+\" | caller=\"+(callContext.method.declaringClassType.toJava+\".\"+callContext.method.name+\"()\")+\" | site=\"+callSite.toString)\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/nekohtml-1.9.14/OPAL/0-CFA/b340_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString",
+  "tag": "nekohtml-1.9.1/b340",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 155,
+  "i2": 155,
+  "old": "",
+  "new": "        var unsoundnessIteratedTypes = 0\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/nekohtml-1.9.14/OPAL/0-CFA/b340_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString",
+  "tag": "nekohtml-1.9.1/b340",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 156,
+  "i2": 156,
+  "old": "",
+  "new": "            unsoundnessIteratedTypes += 1\n"
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/nekohtml-1.9.14/OPAL/0-CFA/b340_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString",
+  "tag": "nekohtml-1.9.1/b340",
+  "file": "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "op": "insert",
+  "i1": 171,
+  "i2": 171,
+  "old": "",
+  "new": "        }\n\n        // [UNSOUNDNESS] reflection_indirect_instantiation: the receiver of this interface\n        // call has an empty points-to set because its concrete type is produced only through\n        // reflective instantiation with a non-constant class-name string (OPAL's reflection\n        // analysis resolves Class.forName/newInstance only for compile-time String constants).\n        // Hence foreachType iterates zero times and no edge to the reflectively-created concrete\n        // callee is created at this virtual call site in the caller's method body.\n        if (unsoundnessIteratedTypes == 0 && call.isInterface && cbsTargets.isEmpty) {\n            val um = callContext.method\n            val unsoundnessCaller = um.declaringClassType.toJava+\".\"+um.name +\n                um.descriptor.parameterTypes.iterator.map(_.toJava).mkString(\"(\", \", \", \")\")\n            System.out.println(\"[UNSOUNDNESS] \"+\"reflection_indirect_instantiation\"+\n                \" | caller=\"+unsoundnessCaller+\" | site=\"+callSite)\n"
+ }
+]

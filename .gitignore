@@ -1,10 +1,16 @@
+# workspace filled by `replicate.py setup` / `download --inputs`
+/programs/
+/input_data/
+/tools/
+# downloaded benchmarks and paper results (`replicate.py download`)
+/data/
+# pipeline outputs
 results*
-programs*
-input_data*
-tools*
+# configs written by `replicate.py configs`
+/configs/generated/
 ignored_stuff
-
 
 __pycache__/
 *.pyc
 venv/
+.venv/

@@ -1,0 +1,456 @@
+[
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/CFNE1/WALA/0-CFA/b20_Demo.main__ClassCastException.<init>",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 843,
+  "op": "insert",
+  "labels": [
+   "implicit_exception_instantiation"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/CL4/WALA/0-CFA/b99_Demo.main__IntComparator.compare",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/analysis/reflection/ClassFactoryContextSelector.java",
+  "orig_line": 107,
+  "op": "insert",
+  "labels": [
+   "reflection_indirect_instantiation"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/CSR2/WALA/0-CFA/b114_Demo.main__ArrayIndexOutOfBoundsException.<init>",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 415,
+  "op": "insert",
+  "labels": [
+   "implicit_exception_constructor_not_modeled"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/DP1/WALA/0-CFA/b20_Main.main__$Proxy0.bar",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1815,
+  "op": "insert",
+  "labels": [
+   "dynamic_proxy"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/TMR4/WALA/0-CFA/b153_Demo.main__Demo.toString",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/summaries/BypassMethodTargetSelector.java",
+  "orig_line": 103,
+  "op": "insert",
+  "labels": [
+   "method_handle_invoke_virtual_dispatch"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/TR7/WALA/0-CFA/b1_Demo.main__CallTarget.target",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 843,
+  "op": "insert",
+  "labels": [
+   "reflection_field_get"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/TR7/WALA/0-CFA/b22_Demo.main__Field.get",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1145,
+  "op": "insert",
+  "labels": [
+   "reflection_field_access"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/Unsafe1/WALA/0-CFA/b25_Demo.main__UnsafeTarget.targetMethod",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1145,
+  "op": "insert",
+  "labels": [
+   "native_call_missing_model"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/Unsafe2/WALA/0-CFA/b145_Demo.main__UnsafeTarget.targetMethod",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1226,
+  "op": "insert",
+  "labels": [
+   "native_call_missing_model"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/Unsafe3/WALA/0-CFA/b61_Demo.main__UnsafeTarget.targetMethod",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1145,
+  "op": "insert",
+  "labels": [
+   "native_call_unmodeled_return"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/Unsafe4/WALA/0-CFA/b12_Demo.main__SafeTarget.targetMethod",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1855,
+  "op": "insert",
+  "labels": [
+   "missing_model"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/Unsafe4/WALA/0-CFA/b117_Demo.main__UnsafeTarget.targetMethod",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1656,
+  "op": "insert",
+  "labels": [
+   "native_call_missing_model"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/Unsafe5/WALA/0-CFA/b118_Demo.main__UnsafeTarget.targetMethod",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/summaries/BypassMethodTargetSelector.java",
+  "orig_line": 126,
+  "op": "insert",
+  "labels": [
+   "unsafe_field_write_bypass"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/Unsafe6/WALA/0-CFA/b35_Demo.main__SafeTarget.targetMethod",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/PropagationCallGraphBuilder.java",
+  "orig_line": 693,
+  "op": "insert",
+  "labels": [
+   "missing_model"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/Unsafe6/WALA/0-CFA/b35_Demo.main__SafeTarget.targetMethod",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/summaries/BypassMethodTargetSelector.java",
+  "orig_line": 151,
+  "op": "replace",
+  "labels": [],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/Unsafe7/WALA/0-CFA/b77_Demo.main__UnsafeTarget.targetMethod",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1145,
+  "op": "insert",
+  "labels": [
+   "missing_model"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/WALA/0-CFA/b81_DOMConfigurator.doConfigure__DocumentBuilderImpl.setErrorHandler",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1812,
+  "op": "insert",
+  "labels": [
+   "jaxp_factory_reflection_indirect_instantiation"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/WALA/0-CFA/b179_OCPLinkManager$RxThread.run__NullPointerException.<init>",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 407,
+  "op": "insert",
+  "labels": [
+   "implicit_exception_instantiation"
+  ],
+  "kept": false,
+  "duplicate_of": "url4df616fce9_/b489 (same point; any implicit NPE, superset of invoke-site NPE)"
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/WALA/0-CFA/b331_MiniDnsRepl.<clinit>__AccessibleObject.setAccessible",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1225,
+  "op": "insert",
+  "labels": [
+   "missing_model"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1812,
+  "op": "insert",
+  "labels": [
+   "reflection_unmodeled_native_factory"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b62_ReflectiveTypeAdapterFactory$BoundField.<init>__$Proxy2.name",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1230,
+  "op": "insert",
+  "labels": [
+   "dynamic_proxy"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b244_Test$2.translateName__String.toUpperCase",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1145,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_receiver_from_unmodeled_native"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b253_ReflectiveTypeAdapterFactory$Adapter.write__Integer.toString",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1747,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_on_object_with_empty_points_to_set"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/WALA/0-CFA/b22_BlockJUnit4ClassRunner.getTimeout__$Proxy6.timeout",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1226,
+  "op": "insert",
+  "labels": [
+   "dynamic_proxy_annotation_dispatch"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/WALA/0-CFA/b489_myDatabase.closeDatabase__NullPointerException.<init>",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 407,
+  "op": "insert",
+  "labels": [
+   "implicit_jvm_exception_constructor_not_modeled"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/WALA/0-CFA/b133_ClassPathManager.findSubclassesFor__Class.getCanonicalName",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1216,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_points_to_from_unmodeled_native"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/WALA/0-CFA/b317_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1855,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_on_field_of_value_retrieved_via_native_jdk_internal"
+  ],
+  "kept": false,
+  "duplicate_of": "Unsafe4/b12 (identical else-if condition; unmodeled Unsafe native, empty receiver)"
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8/WALA/0-CFA/b82_OrderbookTestRunner.run__NoSuchMethodError.<init>",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/PropagationCallGraphBuilder.java",
+  "orig_line": 698,
+  "op": "insert",
+  "labels": [
+   "implicit_jvm_error_construction"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/WALA/0-CFA/b203_EMFPlugin.<clinit>__NoClassDefFoundError.<init>",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/cfg/ShrikeCFG.java",
+  "orig_line": 291,
+  "op": "insert",
+  "labels": [
+   "implicit_jvm_exception_allocation"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/WALA/0-CFA/b354_EMFPlugin.<clinit>__Throwable.initCause",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/classLoader/ShrikeBTMethod.java",
+  "orig_line": 438,
+  "op": "insert",
+  "labels": [
+   "implicit_jvm_exception_construction"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/WALA/0-CFA/b0_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1216,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_receiver_laundered_through_unmodeled_native_heap"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/b16_AbsScriptEngine.executeScript__$Proxy4.annotationType",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1145,
+  "op": "insert",
+  "labels": [
+   "dynamic_proxy_virtual_dispatch"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/WALA/0-CFA/b271_DOMConfigurator.doConfigure__Object.getClass",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1226,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_on_reflectively_created_receiver"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/b2_Striped64$1.run__AccessibleObject.setAccessible",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1812,
+  "op": "insert",
+  "labels": [
+   "missing_model"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/b25_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1858,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_points_to_via_unmodeled_native"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/b56_ocalCache$Segment.enqueueNotification__ocalCache$StrongValueReference.getWeight",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1812,
+  "op": "insert",
+  "labels": [
+   "native_call_missing_model"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/WALA/0-CFA/b8_Conn.<init>__NestedDB.shared_cache",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/analysis/reflection/ClassNewInstanceContextSelector.java",
+  "orig_line": 22,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/WALA/0-CFA/b8_Conn.<init>__NestedDB.shared_cache",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/analysis/reflection/ClassNewInstanceContextSelector.java",
+  "orig_line": 25,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/WALA/0-CFA/b8_Conn.<init>__NestedDB.shared_cache",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/analysis/reflection/ClassNewInstanceContextSelector.java",
+  "orig_line": 28,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/WALA/0-CFA/b8_Conn.<init>__NestedDB.shared_cache",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/analysis/reflection/ClassNewInstanceContextSelector.java",
+  "orig_line": 44,
+  "op": "insert",
+  "labels": [
+   "reflection_indirect_instantiation"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/WALA/0-CFA/b133_Conn.open__Boolean.booleanValue",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/ipa/callgraph/propagation/SSAPropagationCallGraphBuilder.java",
+  "orig_line": 1145,
+  "op": "insert",
+  "labels": [
+   "reflection_invoke_result_autoboxing"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_xcorpus/nekohtml-1.9.14/WALA/0-CFA/b267_HTMLConfiguration.<clinit>__Class.getField",
+  "file": "com.ibm.wala.core/src/main/java/com/ibm/wala/analysis/reflection/ClassFactoryContextSelector.java",
+  "orig_line": 125,
+  "op": "insert",
+  "labels": [
+   "reflection_indirect_instantiation"
+  ],
+  "kept": true,
+  "duplicate_of": null
+ }
+]

@@ -3,7 +3,7 @@
 **(A-Q1, A-Q3, C) Three kinds of evidence are generated from the same unsoundness report: Why did you choose three kinds of evidence (not two or four), and is there a risk that they may agree while being wrong, since they derive from the same source?**
 
 
-*Table 1. Report revisions before success. Reasoned: boundaries analyzed successfully by CGrizz. Pattern / Boundary / Trace: restarts of report generation triggered by the instrumentation check, the test-case (boundary) check, and the tool-trace check, respectively. Revised: reasoned boundaries that needed a restart.*
+*Table 1. Report revisions before success. Reasoned: boundaries analyzed successfully by CGRizz. Pattern / Boundary / Trace: restarts of report generation triggered by the instrumentation check, the test-case (boundary) check, and the tool-trace check, respectively. Revised: reasoned boundaries that needed a restart.*
 
 | Tool | Reasoned | Pattern | Boundary | Trace | Revised |
 |---|---:|---:|---:|---:|---:|

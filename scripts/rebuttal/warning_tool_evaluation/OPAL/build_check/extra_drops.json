@@ -1,0 +1,5 @@
+{
+ "nekohtml-1.9.1/b340|CallGraphAnalysis.scala|155": "subsumed by Unsafe4 b84 reflection_indirect_instantiation (same label, same dispatch point; b340 = empty-receiver interface call, b84 = any empty-receiver call)",
+ "nekohtml-1.9.1/b340|CallGraphAnalysis.scala|156": "subsumed by Unsafe4 b84 reflection_indirect_instantiation (same label, same dispatch point; b340 = empty-receiver interface call, b84 = any empty-receiver call)",
+ "nekohtml-1.9.1/b340|CallGraphAnalysis.scala|171": "subsumed by Unsafe4 b84 reflection_indirect_instantiation (same label, same dispatch point; b340 = empty-receiver interface call, b84 = any empty-receiver call)"
+}

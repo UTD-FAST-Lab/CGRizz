@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 
-OUTPUT_PATH = Path('/20TB/mohammad/agentic_cg_unsoundness_icse27')
+OUTPUT_PATH = Path(os.environ.get('CGRIZZ_RESULTS', Path(__file__).resolve().parents[2] / 'data' / 'paper_results'))  # replicate.py tables sets this
 
 
 def read_json(path):
@@ -17,7 +17,7 @@ def read_json(path):
         return None
     
 def get_programs_from_config(tool, bench, config):
-    conf_dir = Path("/home/mohammad/projects/AgenticCGEval/ignored_stuff/configs")
+    conf_dir = Path(__file__).resolve().parents[2] / 'configs' / 'all_programs'
     conf_file = conf_dir / f"pipeline_config_{bench}_{tool}_{config}.json"
     if not conf_file.exists():
         return set()
@@ -110,7 +110,7 @@ def rewrite_configs_with_sorted_programs(bench, sorted_programs):
     # rewrite the config files with the sorted programs
     for tool in ['WALA', 'OPAL', 'Soot']:
         config_name = '0-CFA' if tool != 'Soot' else 'SPARK'
-        conf_dir = Path("/home/mohammad/projects/AgenticCGEval/ignored_stuff/configs")
+        conf_dir = Path(__file__).resolve().parents[2] / 'configs' / 'all_programs'
         conf_file = conf_dir / f"pipeline_config_{bench}_{tool}_{config_name}.json"
         
         if not conf_file.exists():
@@ -129,7 +129,7 @@ def rewrite_configs_with_sorted_programs(bench, sorted_programs):
         data["analyses"] = analyses
         
         # Write to a new file to avoid overwriting the original config
-        new_conf_file = conf_dir / "selected_programs" / f"pipeline_config_{bench}_{tool}_{config_name}_sorted.json"
+        new_conf_file = conf_dir.parent / "generated" / f"pipeline_config_{bench}_{tool}_{config_name}_sorted.json"
         new_conf_file.write_text(json.dumps(data, indent=4))
 
 

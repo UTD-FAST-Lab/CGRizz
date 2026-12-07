@@ -4,7 +4,7 @@ manual_analysis_assemble.py
 ===========================
 Assembles the manual root-cause grouping of the 151 "reasoned" (successful)
 boundaries into per-tool JSON + CSV under:
-    /20TB/mohammad/agentic_cg_unsoundness_icse27/failure_analysis/manual_analysis/<tool>/
+    $CGRIZZ_RESULTS/failure_analysis/manual_analysis/<tool>/
 
 Inputs (produced earlier):
   - reasoned_inventory.json : every reasoned boundary with unsound_count and
@@ -23,12 +23,13 @@ For each tool it computes:
 from pathlib import Path
 from collections import defaultdict, Counter
 import csv
+import os
 import html
 import json
 
 SCRATCH = Path("/tmp/claude-1014/-home-mohammad-projects-AgenticCGEval-agentic-workflow/"
                "2b515d27-9882-4710-a012-79d13c153817/scratchpad")
-OUT_BASE = Path("/20TB/mohammad/agentic_cg_unsoundness_icse27/failure_analysis/manual_analysis")
+OUT_BASE = Path(os.environ.get('CGRIZZ_RESULTS', Path(__file__).resolve().parents[2] / 'data' / 'paper_results')) / 'failure_analysis' / 'manual_analysis'
 TOOLS = ["wala", "opal", "soot"]
 
 

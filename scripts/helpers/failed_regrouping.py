@@ -54,15 +54,16 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+import os
 from pathlib import Path
 from typing import Optional
 
 # ── Layout ────────────────────────────────────────────────────────────────────
 
-OUTPUT_PATH  = Path('/20TB/mohammad/agentic_cg_unsoundness_icse27')
+OUTPUT_PATH  = Path(os.environ.get('CGRIZZ_RESULTS', Path(__file__).resolve().parents[2] / 'data' / 'paper_results'))
 REPO_ROOT    = Path(__file__).resolve().parents[2]
-AGENTIC_DIR  = REPO_ROOT / 'agentic_workflow'   # config paths are relative to this
-CONFIG_DIR   = REPO_ROOT / 'ignored_stuff' / 'configs'
+AGENTIC_DIR  = REPO_ROOT / 'CGRizz'   # config paths are relative to this
+CONFIG_DIR   = REPO_ROOT / 'configs' / 'all_programs'
 INPUT_DATA   = REPO_ROOT / 'input_data'
 PAPER_DIR    = REPO_ROOT / 'scripts' / 'paper'
 

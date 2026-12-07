@@ -1,0 +1,79 @@
+#!/bin/bash
+# Run the full-warning instrumented Soot (warning_tool_evaluation/Soot/full_warning_soot_tool,
+# rebuilt from the 69 successful Soot reps) on the 8 new hold-out NJR programs, mirroring
+# jcg/annotation_interface.py::static_callgraph: same image, entrypoint, timeout/heap, mounts and
+# adapter arguments (--adapter Soot --algorithm-prefix SPARK, SA_FRAMEWORK=SOOT). Only the
+# target differs: the real program jar + its NJR jcg.conf instead of a reproducing test case.
+#
+# The container builds /SOOT in place (mvn clean compile assembly:single), so each program gets
+# its own copy of the tool; full_warning_soot_tool/ is never written to.
+#
+# Output per program:  <program>/log.txt        full sbt/Soot stdout ([UNSOUNDNESS] lines)
+#                      <program>/staticcg/      JCG static call graph output
+#                      <program>/docker_run.log docker client output
+set -u
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO="$(cd "$SCRIPT_DIR/../../../../../.." && pwd)"
+RESULTS="${CGRIZZ_RESULTS:-$REPO/data/paper_results}"
+# merged full-warning tool (restore it from its .diff with `replicate.py restore-tools`)
+SRC_TOOL="$RESULTS/rebuttal/warning_tool_evaluation/Soot/full_warning_soot_tool"
+# outputs go next to the archived ones
+HERE="$RESULTS/rebuttal/warning_tool_evaluation/Soot/new_results/full_warning_soot"
+mkdir -p "$HERE"
+[ -d "$SRC_TOOL" ] || { echo "missing $SRC_TOOL (run: python replicate.py restore-tools)"; exit 1; }
+IMAGE=jcg_image_annotation
+TIMEOUT=350m      # STATICCG_TIMEOUT in annotation_interface.py
+MEMORY=400G       # STATICCG_MEMORY  in annotation_interface.py
+
+PROGRAMS=(
+  url9ef4af9ae5_stevenreyn_RegionViewer_tgz-pJ8-net_slreynolds_ds_SecondTestJ8
+  urlb090c33e5e_vikrambindal_mongodb_tgz-pJ8-vikram_demo_main_BlogDemoMainJ8
+  urlb7d18764c0_steveliles_health_tgz-pJ8-com_sjl_health_SampleConfigurationJ8
+  urlc3ca8aa24b_davidsan_rivercityransom_tgz-pJ8-rivercityransom_dirtytests_GangsterTestMainJ8
+  urld3c7d5e997_dku_rajkumar_java_api_for_amon_tgz-pJ8-org_json_TestJ8
+  urld8e41b4f7f_warrenfalk_jbox2dtest_tgz-pJ8-org_jbox2d_testbed_framework_TestbedMainJ8
+  urle381b6cba7_IkarosKappler_ikrs_http_tgz-pJ8-ikrs_json_rpc_JSONRPCHandlerJ8
+  urlfaa9045c2e_Azmisov_racko_ai_tgz-pJ8-client_TestingJ8
+)
+
+for P in "${PROGRAMS[@]}"; do
+  OUT="$HERE/$P"
+  if grep -q "\[success\]" "$OUT/log.txt" 2>/dev/null; then echo "skip $P (already done)"; continue; fi
+  mkdir -p "$OUT/staticcg"
+  : > "$OUT/log.txt"
+  rm -rf "$OUT/soot_tool" && cp -a "$SRC_TOOL" "$OUT/soot_tool"
+  # JCG project file, as replicate.py writes it for NJR (main class from the hold-out config)
+  python3 - "$REPO" "$P" > "$OUT/jcg.conf" <<'PY'
+import json, sys
+repo, p = sys.argv[1:]
+cfg = json.load(open(f"{repo}/configs/paper/pipeline_config_njr_WALA_0-CFA_8_holdout.json"))
+main = next(a["main_class"] for a in cfg["analyses"] if a["program_name"] == p)
+print(json.dumps({"name": p, "target": f"/repo/{p}.jar", "java": 8, "main": main,
+                  "jvm_args": ["-Djava.library.path=/repo/"], "cp": [{"path": f"/repo/{p}.jar"}]}, indent=4))
+PY
+  NAME="staticcg_container_holdout_fullwarn_soot_${P:0:40}"
+  docker rm -f "$NAME" >/dev/null 2>&1
+  echo "[$(date '+%F %T')] start $P"
+  docker run --name "$NAME" -e SA_FRAMEWORK=SOOT \
+    --mount "type=bind,source=$REPO/programs/njr/$P,target=/repo,readonly" \
+    --mount "type=bind,source=$OUT/jcg.conf,target=/jcg-conf/$P.conf,readonly" \
+    --mount "type=bind,source=$OUT/staticcg,target=/staticcg" \
+    --mount "type=bind,source=$OUT/log.txt,target=/log.txt" \
+    --mount "type=bind,source=$OUT/soot_tool,target=/SOOT" \
+    --mount "type=bind,source=$REPO/tools/wala,target=/WALA,readonly" \
+    --mount "type=bind,source=$REPO/tools/opal,target=/OPAL,readonly" \
+    "$IMAGE" "$TIMEOUT" "$MEMORY" runMain Evaluation \
+      --input /jcg-conf/ --output /staticcg --adapter Soot \
+      --algorithm-prefix SPARK --project-prefix "$P" --debug \
+    > "$OUT/docker_run.log" 2>&1
+  RC=$?
+  # The entrypoint keeps going after a failed Soot build and then analyzes with the image's
+  # pre-installed upstream Soot -- such a run has no probes and is invalid.
+  if grep -q "BUILD FAILURE\|COMPILATION ERROR" "$OUT/docker_run.log"; then
+    mv "$OUT/log.txt" "$OUT/log.INVALID_build_failed.txt"
+    echo "[$(date '+%F %T')] end $P INVALID: Soot build failed (see docker_run.log)"
+  else
+    echo "[$(date '+%F %T')] end $P exit=$RC unsoundness_lines=$(grep -c '\[UNSOUNDNESS\]' "$OUT/log.txt")"
+  fi
+  docker rm "$NAME" >/dev/null 2>&1
+done

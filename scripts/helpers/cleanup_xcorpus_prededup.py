@@ -31,11 +31,12 @@ Usage
     python scripts/cleanup_xcorpus_prededup.py --apply
 """
 
+import os
 from pathlib import Path
 import argparse
 import json
 
-OUTPUT_PATH = Path('/20TB/mohammad/agentic_cg_unsoundness_icse27')
+OUTPUT_PATH = Path(os.environ.get('CGRIZZ_RESULTS', Path(__file__).resolve().parents[2] / 'data' / 'paper_results'))  # replicate.py tables sets this
 
 # The malformed programs whose prededup artifacts must be removed.
 XCORPUS_PROGRAMS = {
