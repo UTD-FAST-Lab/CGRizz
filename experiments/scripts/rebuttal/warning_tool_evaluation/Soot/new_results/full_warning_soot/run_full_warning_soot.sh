@@ -13,14 +13,15 @@
 #                      <program>/docker_run.log docker client output
 set -u
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-REPO="$(cd "$SCRIPT_DIR/../../../../../.." && pwd)"
-RESULTS="${CGRIZZ_RESULTS:-$REPO/data/paper_results}"
-# merged full-warning tool (restore it from its .diff with `replicate.py restore-tools`)
-SRC_TOOL="$RESULTS/rebuttal/warning_tool_evaluation/Soot/full_warning_soot_tool"
+EXPERIMENTS="$(cd "$SCRIPT_DIR/../../../../../.." && pwd)"
+REPO="$(cd "$EXPERIMENTS/.." && pwd)"     # programs/ and tools/ (replicate.py setup)
+RESULTS="${CGRIZZ_RESULTS:-$EXPERIMENTS/data/paper_results}"
+# merged full-warning tool, from the Zenodo results (replicate.py download --results)
+SRC_TOOL="$RESULTS/tools/soot"
 # outputs go next to the archived ones
 HERE="$RESULTS/rebuttal/warning_tool_evaluation/Soot/new_results/full_warning_soot"
 mkdir -p "$HERE"
-[ -d "$SRC_TOOL" ] || { echo "missing $SRC_TOOL (run: python replicate.py restore-tools)"; exit 1; }
+[ -d "$SRC_TOOL" ] || { echo "missing $SRC_TOOL (run: python replicate.py download --results)"; exit 1; }
 IMAGE=jcg_image_annotation
 TIMEOUT=350m      # STATICCG_TIMEOUT in annotation_interface.py
 MEMORY=400G       # STATICCG_MEMORY  in annotation_interface.py
@@ -43,10 +44,10 @@ for P in "${PROGRAMS[@]}"; do
   : > "$OUT/log.txt"
   rm -rf "$OUT/soot_tool" && cp -a "$SRC_TOOL" "$OUT/soot_tool"
   # JCG project file, as replicate.py writes it for NJR (main class from the hold-out config)
-  python3 - "$REPO" "$P" > "$OUT/jcg.conf" <<'PY'
+  python3 - "$EXPERIMENTS" "$P" > "$OUT/jcg.conf" <<'PY'
 import json, sys
-repo, p = sys.argv[1:]
-cfg = json.load(open(f"{repo}/configs/paper/pipeline_config_njr_WALA_0-CFA_8_holdout.json"))
+experiments, p = sys.argv[1:]
+cfg = json.load(open(f"{experiments}/configs/paper/pipeline_config_njr_WALA_0-CFA_8_holdout.json"))
 main = next(a["main_class"] for a in cfg["analyses"] if a["program_name"] == p)
 print(json.dumps({"name": p, "target": f"/repo/{p}.jar", "java": 8, "main": main,
                   "jvm_args": ["-Djava.library.path=/repo/"], "cp": [{"path": f"/repo/{p}.jar"}]}, indent=4))

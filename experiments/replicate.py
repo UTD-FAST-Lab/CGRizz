@@ -122,7 +122,7 @@ def cmd_tables(args):
     rc = 0
     for script, what in scripts:
         print(f"\n{'=' * 80}\n{script}: {what}\n{'=' * 80}", flush=True)
-        rc |= subprocess.run([sys.executable, script], cwd=settings.REPO / "scripts" / "paper", env=env).returncode
+        rc |= subprocess.run([sys.executable, script], cwd=settings.EXPERIMENTS / "scripts" / "paper", env=env).returncode
     sys.exit(rc)
 
 

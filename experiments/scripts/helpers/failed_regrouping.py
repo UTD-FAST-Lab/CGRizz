@@ -61,11 +61,11 @@ from typing import Optional
 # ── Layout ────────────────────────────────────────────────────────────────────
 
 OUTPUT_PATH  = Path(os.environ.get('CGRIZZ_RESULTS', Path(__file__).resolve().parents[2] / 'data' / 'paper_results'))
-REPO_ROOT    = Path(__file__).resolve().parents[2]
+REPO_ROOT    = Path(__file__).resolve().parents[3]
 AGENTIC_DIR  = REPO_ROOT / 'CGRizz'   # config paths are relative to this
-CONFIG_DIR   = REPO_ROOT / 'configs' / 'all_programs'
+CONFIG_DIR   = REPO_ROOT / 'experiments' / 'configs' / 'all_programs'
 INPUT_DATA   = REPO_ROOT / 'input_data'
-PAPER_DIR    = REPO_ROOT / 'scripts' / 'paper'
+PAPER_DIR    = REPO_ROOT / 'experiments' / 'scripts' / 'paper'
 
 TOOLS  = ['wala', 'opal', 'soot']
 BENCHS = ['cats', 'njr', 'xcorpus']

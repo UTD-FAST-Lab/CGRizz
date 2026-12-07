@@ -1,13 +1,13 @@
-# workspace filled by `replicate.py setup` / `download --inputs`
+# workspace CGRizz reads, filled by `experiments/replicate.py setup`
 /programs/
 /input_data/
 /tools/
 # downloaded benchmarks and paper results (`replicate.py download`)
-/data/
+/experiments/data/
 # pipeline outputs
 results*
 # configs written by `replicate.py configs`
-/configs/generated/
+/experiments/configs/generated/
 ignored_stuff
 
 __pycache__/

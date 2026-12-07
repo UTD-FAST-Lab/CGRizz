@@ -8,7 +8,7 @@ tools). A rerun writes them to `$CGRIZZ_RESULTS/rebuttal/<experiment>/` (default
 holds the shared locations. Run lists recorded absolute paths from our machine
 (`/20TB/...`), and `paths.remap` points them at `$CGRIZZ_RESULTS`.
 
-Every rerun calls `CGRizz/pipeline_orchestrator.py`, so it needs the workspace from
+Every rerun calls `../CGRizz/pipeline_orchestrator.py`, so it needs the workspace from
 `python replicate.py setup` and a Python with `claude-agent-sdk`.
 
 ## Grouping evaluation: do grouped boundaries share their representative's root cause?

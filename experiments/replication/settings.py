@@ -6,21 +6,22 @@ with an environment variable (CGRIZZ_DATA, CGRIZZ_RESULTS, CGRIZZ_ZENODO_RECORD)
 import os
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
-CGRIZZ = REPO / "CGRizz"                      # pipeline; config paths are relative to it
+EXPERIMENTS = Path(__file__).resolve().parent.parent   # experiments/
+REPO = EXPERIMENTS.parent
+CGRIZZ = REPO / "CGRizz"                      # the tool; config paths are relative to it
 
-# Workspace CGRizz reads (configs point here as ../programs, ../input_data, ../tools)
+# Workspace CGRizz reads, next to CGRizz/ (configs point here as ../programs, ../input_data, ../tools)
 PROGRAMS = REPO / "programs"
 INPUT_DATA = REPO / "input_data"
 TOOLS = REPO / "tools"
 
 # Downloaded benchmarks and paper results (not under version control)
-DATA = Path(os.environ.get("CGRIZZ_DATA", REPO / "data"))
+DATA = Path(os.environ.get("CGRIZZ_DATA", EXPERIMENTS / "data"))
 BENCHMARKS = DATA / "benchmarks"
 RESULTS = Path(os.environ.get("CGRIZZ_RESULTS", DATA / "paper_results"))
 
-PAPER_CONFIGS = REPO / "configs" / "paper"
-GENERATED_CONFIGS = REPO / "configs" / "generated"
+PAPER_CONFIGS = EXPERIMENTS / "configs" / "paper"
+GENERATED_CONFIGS = EXPERIMENTS / "configs" / "generated"
 
 # ── Benchmarks ────────────────────────────────────────────────────────────────
 CATS_REPO = "https://github.com/UTD-FAST-Lab/CATS-Microbenchmark.git"

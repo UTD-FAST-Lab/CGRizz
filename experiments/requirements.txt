@@ -1,5 +1,5 @@
 # CGRizz pipeline
--r CGRizz/requirements.txt
+-r ../CGRizz/requirements.txt
 
 # paper tables and charts (scripts/paper)
 numpy>=1.24
