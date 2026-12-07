@@ -241,7 +241,7 @@ There are two levels.
 
 ### Level A: rebuild the tables from our results (minutes, no API cost)
 
-Our results are on Zenodo (`cgrizz_results.zip`, about 1 GB unpacked). For every tool and
+Our results are on Zenodo (`cgrizz_results.zip`, 405 MB; 1.3 GB unpacked). For every tool and
 benchmark they hold each analysed boundary's report, test cases, oracles, logs and grouping
 report, plus the three warning-instrumented tools. They don't hold the call graphs or
 boundaries; Level B regenerates those.
