@@ -201,7 +201,11 @@ def docker_run(name: str, image: str, mounts: List[tuple],
         run_command(docker_cmd)
 
 def build_jcg_image():
-    """Build JCG Docker image"""
+    """Build JCG Docker image, unless it already exists (set CGRIZZ_REBUILD_IMAGES=1 to rebuild,
+    e.g. after changing the Dockerfile). Prebuilt images can be loaded with `docker load`."""
+    if not os.environ.get("CGRIZZ_REBUILD_IMAGES") and subprocess.run(
+            ["docker", "image", "inspect", config["JCG_IMAGE"]], capture_output=True).returncode == 0:
+        return
     context = Path(__file__).parent
     dockerfile = context / "Dockerfile"
     build_args = {

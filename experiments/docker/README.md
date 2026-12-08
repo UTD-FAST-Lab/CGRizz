@@ -42,3 +42,17 @@ then work unchanged inside the container, e.g. the quick start's `docker` comman
 | `$CGRIZZ_DATA`, `$CGRIZZ_RESULTS` (if set) | data or results outside the repository |
 
 Set `CGRIZZ_IMAGE` to use another image name.
+
+## The JCG images
+
+CGRizz runs two more images: `jcg_image_test_case` ([CGRizz/jcg/Dockerfile](../../CGRizz/jcg/Dockerfile))
+and `jcg_image_annotation` ([CGRizz/jcg/TC.Dockerfile](../../CGRizz/jcg/TC.Dockerfile)). It
+builds them on first use and reuses them afterwards (`CGRIZZ_REBUILD_IMAGES=1` forces a
+rebuild). They run as the user they were built for, which must be you, because they write
+into your folders. `run.sh` warns if it isn't. To build them for your user:
+
+```bash
+docker build -t jcg_image_test_case  --build-arg UID=$(id -u) --build-arg GID=$(id -g) CGRizz/jcg
+docker build -t jcg_image_annotation --build-arg UID=$(id -u) --build-arg GID=$(id -g) -f CGRizz/jcg/TC.Dockerfile CGRizz/jcg
+```
+
