@@ -1,0 +1,1107 @@
+[
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CFNE1/Soot/SPARK/b32_Demo.main__ClassCastException.<init>",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 81,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CFNE1/Soot/SPARK/b32_Demo.main__ClassCastException.<init>",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 960,
+  "op": "insert",
+  "labels": [
+   "implicit_jvm_exception_constructor"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CFNE1/Soot/SPARK/b34_Demo.main__Class.newInstance",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1084,
+  "op": "insert",
+  "labels": [
+   "reflection_class_newinstance"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CL4/Soot/SPARK/b88_Demo.main__IntComparator.compare",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 930,
+  "op": "insert",
+  "labels": [
+   "custom_classloader_runtime_defined_class"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CL4/Soot/SPARK/b88_Demo.main__IntComparator.compare",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1090,
+  "op": "delete",
+  "labels": [],
+  "kept": false,
+  "dropped_reason": "blank-line deletion (no effect)"
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CSR2/Soot/SPARK/b37_Demo.main__ArrayIndexOutOfBoundsException.<init>",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 958,
+  "op": "insert",
+  "labels": [
+   "implicit_jvm_exception_instantiation"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/DP1/Soot/SPARK/b47_Main.main__$Proxy0.bar",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 830,
+  "op": "insert",
+  "labels": [
+   "dynamic_proxy"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TMR4/Soot/SPARK/b145_Demo.main__Demo.toString",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 819,
+  "op": "insert",
+  "labels": [
+   "method_handle_indirect_dispatch"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR2/Soot/SPARK/b24_Demo.caller__Method.invoke",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1121,
+  "op": "insert",
+  "labels": [
+   "reflection_method_invoke"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR6/Soot/SPARK/b24_Demo.main__Constructor.newInstance",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1105,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR6/Soot/SPARK/b24_Demo.main__Constructor.newInstance",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1109,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR6/Soot/SPARK/b24_Demo.main__Constructor.newInstance",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1111,
+  "op": "insert",
+  "labels": [
+   "reflection_constructor_newinstance"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b2_Demo.main__CallTarget.target",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 54,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b2_Demo.main__CallTarget.target",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 94,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b2_Demo.main__CallTarget.target",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "reflection_field_get_indirect_dispatch"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b2_Demo.main__CallTarget.target",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 852,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b59_Demo.main__Field.get",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 938,
+  "op": "insert",
+  "labels": [
+   "missing_model"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b3_Demo.main__Unsafe.compareAndSwapObject",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1105,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b3_Demo.main__Unsafe.compareAndSwapObject",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1109,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b3_Demo.main__Unsafe.compareAndSwapObject",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1111,
+  "op": "insert",
+  "labels": [
+   "native_call"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b32_Demo.main__UnsafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java",
+  "orig_line": 136,
+  "op": "insert",
+  "labels": [
+   "native_call_missing_model"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b110_Demo.main__AccessibleObject.setAccessible",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_on_library_receiver_with_empty_pts"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe2/Soot/SPARK/b137_Demo.main__UnsafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java",
+  "orig_line": 134,
+  "op": "insert",
+  "labels": [
+   "native_unsafe_field_write_bypasses_pointer_analysis"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe3/Soot/SPARK/b52_Demo.main__UnsafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 814,
+  "op": "insert",
+  "labels": [
+   "native_call_missing_model"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe3/Soot/SPARK/b52_Demo.main__UnsafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 852,
+  "op": "insert",
+  "labels": [
+   "native_call_missing_model"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b19_Demo.main__SafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "native_call_missing_model"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b19_Demo.main__SafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 852,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b111_Demo.main__UnsafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "orig_line": 224,
+  "op": "insert",
+  "labels": [
+   "native_unsafe_field_write_side_effect"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b111_Demo.main__UnsafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/toolkits/pointer/nativemethods/SunMiscUnsafeNative.java",
+  "orig_line": 50,
+  "op": "delete",
+  "labels": [],
+  "kept": false,
+  "dropped_reason": "blank-line deletion (no effect)"
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe5/Soot/SPARK/b108_Demo.main__UnsafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/spark/builder/ContextInsensitiveBuilder.java",
+  "orig_line": 135,
+  "op": "insert",
+  "labels": [
+   "native_unsafe_field_write"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe5/Soot/SPARK/b108_Demo.main__UnsafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/toolkits/pointer/nativemethods/SunMiscUnsafeNative.java",
+  "orig_line": 48,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe6/Soot/SPARK/b37_Demo.main__SafeTarget.targetMethod",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 814,
+  "op": "insert",
+  "labels": [
+   "native_call_missing_model"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b27_ReflectiveTypeAdapterFactory$1.write__Field.get",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "native_call_missing_model"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b29_HttpPostClient.mapWithParms__HashMap$EntryIterator.next",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java",
+  "orig_line": 145,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b71_Excluder.excludeField__Field.isSynthetic",
+  "file": "src/main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "orig_line": 29,
+  "op": "insert",
+  "labels": [],
+  "kept": false,
+  "dropped_reason": "import only needed by the dropped b71 hunk"
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b71_Excluder.excludeField__Field.isSynthetic",
+  "file": "src/main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "orig_line": 224,
+  "op": "replace",
+  "labels": [
+   "virtual_dispatch_missing_allocation_site"
+  ],
+  "kept": false,
+  "dropped_reason": "duplicate of jpush b115 (same trigger: Class.getDeclaredFields() call while building the caller's PAG)"
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b92_HttpPostClient.sendPost__HttpURLConnection.disconnect",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 814,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_points_to_set"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b115_ReflectiveTypeAdapterFactory.excludeField__Field.getType",
+  "file": "src/main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "orig_line": 39,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b115_ReflectiveTypeAdapterFactory.excludeField__Field.getType",
+  "file": "src/main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "orig_line": 224,
+  "op": "replace",
+  "labels": [
+   "missing_model"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b138_ReflectiveTypeAdapterFactory$1.read__Field.set",
+  "file": "src/main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "orig_line": 224,
+  "op": "replace",
+  "labels": [
+   "missing_model"
+  ],
+  "kept": false,
+  "dropped_reason": "duplicate of jpush b115 (same trigger: Class.getDeclaredFields() call while building the caller's PAG)"
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b154_HttpPostClient.parse__CustomMessageParams.getMsgContent",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 639,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_covariant_return_bridge_method"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b236_ReflectiveTypeAdapterFactory.getBoundFields__AccessibleObject.setAccessible",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "missing_model"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b335_FieldNamingPolicy$1.translateName__Field.getName",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 814,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_points_to_set"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b356_ConstructorConstructor.newDefaultConstructor__AccessibleObject.isAccessible",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_points_to"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b493_ReflectiveTypeAdapterFactory.getFieldName__Field.getAnnotation",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 808,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_on_jdk_reflect_type_with_missing_native_model"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b10_oader.getTCL__Class.getMethod",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 931,
+  "op": "insert",
+  "labels": [
+   "reflection_indirect_instantiation"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b22_oader.getResource__Class.getClassLoader",
+  "file": "src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java",
+  "orig_line": 137,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_on_class_literal_via_synthetic_class_dollar"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b83_DOMConfigurator.doConfigure__DocumentBuilderImpl.setErrorHandler",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_jdk_internal_excluded"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b83_DOMConfigurator.doConfigure__DocumentBuilderImpl.setErrorHandler",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java",
+  "orig_line": 165,
+  "op": "replace",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/CallGraphBuilder.java",
+  "orig_line": 28,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1084,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1088,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1089,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_points_to_from_reflective_factory"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b116_oader.getResource__ClassLoader.getResource",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 301,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b116_oader.getResource__ClassLoader.getResource",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 813,
+  "op": "insert",
+  "labels": [
+   "native_call"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b185_DOMConfigurator.doConfigure__Class.getName",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 814,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_p2set"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b24_OCPLinkManager.<init>__egacyOCPMessageTypes.getImplementation",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 814,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_through_library_reflective_collection"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b138_OCPLinkManager$RxThread.run__NullPointerException.<init>",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "implicit_jvm_exception_instantiation"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b156_OCPLinkManager.<init>__RegularEnumSet$EnumSetIterator.next",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java",
+  "orig_line": 145,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_bridge_method_skipped"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b246_OCPLinkManager.loadConfig__InetAddress.getCanonicalHostName",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_on_library_return_value"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b247_OCPLinkManager.<init>__Class.getSimpleName",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "missing_model_library_collection_iterator"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b247_OCPLinkManager.<init>__Class.getSimpleName",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 852,
+  "op": "insert",
+  "labels": [
+   "missing_model_library_collection_iterator"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b29_AbstractDNSClient.query__ogger.log",
+  "file": "src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java",
+  "orig_line": 137,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_points_to_library_field"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b187_MiniDnsJul.<clinit>__ogManager.readConfiguration",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b434_MiniDnsRepl.<clinit>__AccessibleObject.setAccessible",
+  "file": "src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java",
+  "orig_line": 136,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b434_MiniDnsRepl.<clinit>__AccessibleObject.setAccessible",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 814,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_on_library_returned_object"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b498_AlgorithmMap.<init>__ogger.log",
+  "file": "src/main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "orig_line": 224,
+  "op": "replace",
+  "labels": [],
+  "kept": false,
+  "dropped_reason": "no probe (renames the loop variable only)"
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b498_AlgorithmMap.<init>__ogger.log",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 813,
+  "op": "replace",
+  "labels": [
+   "virtual_dispatch_on_jdk_factory_return"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/Soot/SPARK/b28_$Gson$Types.resolve__Class.isArray",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 942,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_on_unmodeled_native_reflection_result"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/Soot/SPARK/b89_StringUtil.isEmpty__String.equals",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_points_to_set"
+  ],
+  "kept": false,
+  "dropped_reason": "subsumed by Madz b216 dynamic_proxy_annotation_accessor (same dispatch point; b89 = annotation-interface accessor returning String, b216 = any annotation-interface accessor)"
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b53_TestClass.addToAnnotationLists__$Proxy5.annotationType",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "dynamic_proxy_annotation_instance"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b421_Assert.isEquals__String.equals",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1121,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_incomplete_pointsto_via_unmodeled_reflection"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b424_RunnerBuilder.safeRunnerForClass__AllDefaultPossibilitiesBuilder.runnerForClass",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1105,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b424_RunnerBuilder.safeRunnerForClass__AllDefaultPossibilitiesBuilder.runnerForClass",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1109,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b424_RunnerBuilder.safeRunnerForClass__AllDefaultPossibilitiesBuilder.runnerForClass",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1111,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_receiver_propagated_through_reflective_constructor"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b14_JARClasspathLocation.listToplevelClassNamesForURI__ZipEntry.getName",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 42,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b14_JARClasspathLocation.listToplevelClassNamesForURI__ZipEntry.getName",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 814,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_points_to_via_reflective_library_chain"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b33_ClassPathManager$1.run__ClassWorld.newRealm",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 839,
+  "op": "insert",
+  "labels": [
+   "privileged_action_anonymous_class_callback"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b33_ClassPathManager$1.run__ClassWorld.newRealm",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 880,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b49_Spawner.callInitMethods__Object.getClass",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "reflection_indirect_instantiation"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b50_ClassPathLocator.findInCurrentClassPath__ogger.fine",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 83,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b50_ClassPathLocator.findInCurrentClassPath__ogger.fine",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 301,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b50_ClassPathLocator.findInCurrentClassPath__ogger.fine",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 827,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_points_to_via_jdk_factory"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b281_PluginManagerImpl.addPluginsFrom__DiagnosisChannelDummyImpl.status",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1084,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b281_PluginManagerImpl.addPluginsFrom__DiagnosisChannelDummyImpl.status",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1088,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b281_PluginManagerImpl.addPluginsFrom__DiagnosisChannelDummyImpl.status",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1089,
+  "op": "insert",
+  "labels": [
+   "reflection_indirect_instantiation"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b305_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1084,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b305_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1088,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b305_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1089,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_empty_pointsto_via_reflective_object_flow"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8/Soot/SPARK/b129_OrderbookTestRunner.run__NoSuchMethodError.<init>",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 921,
+  "op": "insert",
+  "labels": [
+   "jvm_synthesized_linkage_error_implicit_construction"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/Soot/SPARK/b7_EMFPlugin.<clinit>__NoClassDefFoundError.<init>",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 944,
+  "op": "insert",
+  "labels": [
+   "implicit_jvm_linkage_error_no_invoke_bytecode"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/Soot/SPARK/b386_EMFPlugin.<clinit>__Throwable.initCause",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 828,
+  "op": "insert",
+  "labels": [
+   "native_jvm_implicit_exception_chaining"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/Soot/SPARK/b216_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.enumClass",
+  "file": "src/main/java/soot/jimple/spark/solver/OnFlyCallGraph.java",
+  "orig_line": 167,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/Soot/SPARK/b216_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.enumClass",
+  "file": "src/main/java/soot/jimple/spark/solver/OnFlyCallGraph.java",
+  "orig_line": 170,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/Soot/SPARK/b216_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.enumClass",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 814,
+  "op": "insert",
+  "labels": [
+   "dynamic_proxy_annotation_accessor"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b35_ocalCache$Segment.clear__ocalCache$StrongValueReference.isActive",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_through_unmodeled_native_container"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b95_Striped64$1.run__Field.get",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 783,
+  "op": "insert",
+  "labels": [
+   "reflection_via_unmodeled_native_getDeclaredFields"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b191_JFactory.or_rec__JFactory.LEVEL",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 812,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_special_invoke_pointsto_driven"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b252_ocalCache.<init>__CacheBuilder$2.get",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java",
+  "orig_line": 146,
+  "op": "insert",
+  "labels": [
+   "virtual_dispatch_synthetic_bridge_method"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b324_BddCacheHavannah$1.onRemoval__RemovalNotification.getValue",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 42,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b324_BddCacheHavannah$1.onRemoval__RemovalNotification.getValue",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 925,
+  "op": "insert",
+  "labels": [
+   "empty_points_to_receiver_via_unmodeled_unsafe_concurrent_queue"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/javacc-5.0/Soot/SPARK/b37_NfaState.DumpMoveNfa__ArrayIndexOutOfBoundsException.<init>",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 979,
+  "op": "insert",
+  "labels": [
+   "implicit_jvm_exception_constructor"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b187_ObjectFactory.findClassLoader__Class.getClassLoader",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 932,
+  "op": "insert",
+  "labels": [
+   "reflection_empty_pts_receiver_virtual_dispatch_missed"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b266_HTMLDocumentImpl.createElement__Constructor.newInstance",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1105,
+  "op": "insert",
+  "labels": [
+   "reflection_constructor_newInstance"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b323_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1084,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b323_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1088,
+  "op": "insert",
+  "labels": [],
+  "kept": true,
+  "dropped_reason": null
+ },
+ {
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b323_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString",
+  "file": "src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "orig_line": 1089,
+  "op": "insert",
+  "labels": [
+   "reflection_service_provider_indirect_instantiation"
+  ],
+  "kept": true,
+  "dropped_reason": null
+ }
+]

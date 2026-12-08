@@ -1,0 +1,1086 @@
+{
+ "b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries": [
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "group_size": 103,
+   "sample_rank": 8,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "member": {
+    "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "bench": "njr",
+    "boundary_id": "b313_StandardRecord.serialize__PrintSetupRecord.getSid",
+    "boundary_index": 313,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+    "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "group_size": 103,
+   "sample_rank": 9,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "member": {
+    "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "bench": "njr",
+    "boundary_id": "b589_StandardRecord.serialize__PrintHeadersRecord.getSid",
+    "boundary_index": 589,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+    "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "group_size": 103,
+   "sample_rank": 10,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "member": {
+    "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "bench": "njr",
+    "boundary_id": "b542_StandardRecord.getRecordSize__SaveRecalcRecord.getDataSize",
+    "boundary_index": 542,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+    "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "group_size": 103,
+   "sample_rank": 11,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "member": {
+    "program": "url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8",
+    "bench": "njr",
+    "boundary_id": "b398_JARClasspathLocation.listToplevelClassNamesForURI__String.length",
+    "boundary_index": 398,
+    "cross_program": false
+   },
+   "analysis": {
+    "program_name": "url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8",
+    "target_program": "../programs/njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "io.core9.core.boot.BootstrapFramework",
+    "program_jar_path": "../programs/njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "group_size": 103,
+   "sample_rank": 12,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "member": {
+    "program": "url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8",
+    "bench": "njr",
+    "boundary_id": "b146_CalendarParser.parse__SAXParserImpl.reset",
+    "boundary_index": 146,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8",
+    "target_program": "../programs/njr/url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "Main",
+    "program_jar_path": "../programs/njr/url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8/url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "group_size": 103,
+   "sample_rank": 13,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "member": {
+    "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "bench": "njr",
+    "boundary_id": "b450_StandardRecord.getRecordSize__CalcModeRecord.getDataSize",
+    "boundary_index": 450,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+    "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "group_size": 103,
+   "sample_rank": 14,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "member": {
+    "program": "url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+    "bench": "njr",
+    "boundary_id": "b440_lecMSMomentum.getSTrade__Date.getTime",
+    "boundary_index": 440,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+    "target_program": "../programs/njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "Trading_Engine.Main",
+    "program_jar_path": "../programs/njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "group_size": 103,
+   "sample_rank": 15,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries",
+   "member": {
+    "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "bench": "njr",
+    "boundary_id": "b30_StandardRecord.getRecordSize__GridsetRecord.getDataSize",
+    "boundary_index": 30,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+    "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+   }
+  }
+ ],
+ "b69_TestMain.main__PrintStream.println": [
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b69_TestMain.main__PrintStream.println",
+   "group_size": 97,
+   "sample_rank": 8,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+   "member": {
+    "program": "urlc58b5c5b73_emiliano_fiuba_2013_2c_7510_tgz-pJ8-test_java_FrameworkTestsJ8",
+    "bench": "njr",
+    "boundary_id": "b67_ResultPrinter.print__PrintStream.println",
+    "boundary_index": 67,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "urlc58b5c5b73_emiliano_fiuba_2013_2c_7510_tgz-pJ8-test_java_FrameworkTestsJ8",
+    "target_program": "../programs/njr/urlc58b5c5b73_emiliano_fiuba_2013_2c_7510_tgz-pJ8-test_java_FrameworkTestsJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlc58b5c5b73_emiliano_fiuba_2013_2c_7510_tgz-pJ8-test_java_FrameworkTestsJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "test.java.FrameworkTests",
+    "program_jar_path": "../programs/njr/urlc58b5c5b73_emiliano_fiuba_2013_2c_7510_tgz-pJ8-test_java_FrameworkTestsJ8/urlc58b5c5b73_emiliano_fiuba_2013_2c_7510_tgz-pJ8-test_java_FrameworkTestsJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b69_TestMain.main__PrintStream.println",
+   "group_size": 97,
+   "sample_rank": 9,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+   "member": {
+    "program": "url28dfd00382_byang223_TurnBAPI_tgz-pJ8-units_upgrades_UpgradeTestJ8",
+    "bench": "njr",
+    "boundary_id": "b247_UpgradeTest.main__PrintStream.println",
+    "boundary_index": 247,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url28dfd00382_byang223_TurnBAPI_tgz-pJ8-units_upgrades_UpgradeTestJ8",
+    "target_program": "../programs/njr/url28dfd00382_byang223_TurnBAPI_tgz-pJ8-units_upgrades_UpgradeTestJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url28dfd00382_byang223_TurnBAPI_tgz-pJ8-units_upgrades_UpgradeTestJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "units.upgrades.UpgradeTest",
+    "program_jar_path": "../programs/njr/url28dfd00382_byang223_TurnBAPI_tgz-pJ8-units_upgrades_UpgradeTestJ8/url28dfd00382_byang223_TurnBAPI_tgz-pJ8-units_upgrades_UpgradeTestJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b69_TestMain.main__PrintStream.println",
+   "group_size": 97,
+   "sample_rank": 10,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+   "member": {
+    "program": "url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8",
+    "bench": "njr",
+    "boundary_id": "b163_KNameSpace.Message__PrintStream.println",
+    "boundary_index": 163,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8",
+    "target_program": "../programs/njr/url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "org.KonohaScript.Konoha",
+    "program_jar_path": "../programs/njr/url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8/url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b69_TestMain.main__PrintStream.println",
+   "group_size": 97,
+   "sample_rank": 11,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+   "member": {
+    "program": "url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8",
+    "bench": "njr",
+    "boundary_id": "b124_AlgorithmicTradeTest.testEvaluateTradeLowerAskVolume__PrintStream.println",
+    "boundary_index": 124,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8",
+    "target_program": "../programs/njr/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "test.runner.TestRunner",
+    "program_jar_path": "../programs/njr/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b69_TestMain.main__PrintStream.println",
+   "group_size": 97,
+   "sample_rank": 12,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+   "member": {
+    "program": "url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+    "bench": "njr",
+    "boundary_id": "b165_ArgHelp.outputHelp__PrintStream.println",
+    "boundary_index": 165,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+    "target_program": "../programs/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "com.fidelis.argface.ArgSample",
+    "program_jar_path": "../programs/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b69_TestMain.main__PrintStream.println",
+   "group_size": 97,
+   "sample_rank": 13,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+   "member": {
+    "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+    "bench": "njr",
+    "boundary_id": "b300_Test.main__PrintStream.println",
+    "boundary_index": 300,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+    "target_program": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "test.simples.Test",
+    "program_jar_path": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b69_TestMain.main__PrintStream.println",
+   "group_size": 97,
+   "sample_rank": 14,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+   "member": {
+    "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+    "bench": "njr",
+    "boundary_id": "b385_JPushClientExample.testSend__PrintStream.println",
+    "boundary_index": 385,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+    "target_program": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "cn.jpush.example.JPushClientExample",
+    "program_jar_path": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b69_TestMain.main__PrintStream.println",
+   "group_size": 97,
+   "sample_rank": 15,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println",
+   "member": {
+    "program": "url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+    "bench": "njr",
+    "boundary_id": "b64_ArgPattern.matchUsage__PrintStream.println",
+    "boundary_index": 64,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+    "target_program": "../programs/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "com.fidelis.argface.ArgSample",
+    "program_jar_path": "../programs/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8.jar"
+   }
+  }
+ ],
+ "b191_ogLog.error__PrintStream.println": [
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b191_ogLog.error__PrintStream.println",
+   "group_size": 59,
+   "sample_rank": 5,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b191_ogLog.error__PrintStream.println",
+   "member": {
+    "program": "nekohtml-1.9.14",
+    "bench": "xcorpus",
+    "boundary_id": "b19_Driver_builtinTest5.main__PrintStream.println",
+    "boundary_index": 19,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "nekohtml-1.9.14",
+    "target_program": "../programs/xcorpus/nekohtml-1.9.14",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/xcorpus/nekohtml-1.9.14/OPAL/0-CFA/boundaries.json",
+    "main_class": "EntryPoint_builtinTest",
+    "program_jar_path": "../programs/xcorpus/nekohtml-1.9.14/temp"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b191_ogLog.error__PrintStream.println",
+   "group_size": 59,
+   "sample_rank": 6,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b191_ogLog.error__PrintStream.println",
+   "member": {
+    "program": "javacc-5.0",
+    "bench": "xcorpus",
+    "boundary_id": "b114_Driver_builtinTest2.main__PrintStream.println",
+    "boundary_index": 114,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "javacc-5.0",
+    "target_program": "../programs/xcorpus/javacc-5.0",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/xcorpus/javacc-5.0/OPAL/0-CFA/boundaries.json",
+    "main_class": "EntryPoint_builtinTest",
+    "program_jar_path": "../programs/xcorpus/javacc-5.0/temp"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b191_ogLog.error__PrintStream.println",
+   "group_size": 59,
+   "sample_rank": 7,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b191_ogLog.error__PrintStream.println",
+   "member": {
+    "program": "url633772aa30_isma3l_Tp2_tgz-pJ8-ar_fiuba_tecnicas_framework_Pruebas_Casos1_MainJ8",
+    "bench": "njr",
+    "boundary_id": "b146_TestRunner.main__PrintStream.println",
+    "boundary_index": 146,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url633772aa30_isma3l_Tp2_tgz-pJ8-ar_fiuba_tecnicas_framework_Pruebas_Casos1_MainJ8",
+    "target_program": "../programs/njr/url633772aa30_isma3l_Tp2_tgz-pJ8-ar_fiuba_tecnicas_framework_Pruebas_Casos1_MainJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url633772aa30_isma3l_Tp2_tgz-pJ8-ar_fiuba_tecnicas_framework_Pruebas_Casos1_MainJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "ar.fiuba.tecnicas.framework.Pruebas.Casos1.Main",
+    "program_jar_path": "../programs/njr/url633772aa30_isma3l_Tp2_tgz-pJ8-ar_fiuba_tecnicas_framework_Pruebas_Casos1_MainJ8/url633772aa30_isma3l_Tp2_tgz-pJ8-ar_fiuba_tecnicas_framework_Pruebas_Casos1_MainJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b191_ogLog.error__PrintStream.println",
+   "group_size": 59,
+   "sample_rank": 8,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b191_ogLog.error__PrintStream.println",
+   "member": {
+    "program": "url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8",
+    "bench": "njr",
+    "boundary_id": "b179_KNameSpace.Eval__PrintStream.println",
+    "boundary_index": 179,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8",
+    "target_program": "../programs/njr/url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "org.KonohaScript.Konoha",
+    "program_jar_path": "../programs/njr/url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8/url901cc5721b_shidasan_KonohaCoffee_tgz-pJ8-org_KonohaScript_KonohaJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b191_ogLog.error__PrintStream.println",
+   "group_size": 59,
+   "sample_rank": 9,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b191_ogLog.error__PrintStream.println",
+   "member": {
+    "program": "urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8",
+    "bench": "njr",
+    "boundary_id": "b235_ogLog.warn__PrintStream.println",
+    "boundary_index": 235,
+    "cross_program": false
+   },
+   "analysis": {
+    "program_name": "urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8",
+    "target_program": "../programs/njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "ElevatorTask",
+    "program_jar_path": "../programs/njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8.jar"
+   }
+  }
+ ],
+ "b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey": [
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+   "group_size": 45,
+   "sample_rank": 4,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+   "member": {
+    "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+    "bench": "njr",
+    "boundary_id": "b200_ocalCache$Segment.get__ocalCache$StrongEntry.getKey",
+    "boundary_index": 200,
+    "cross_program": false
+   },
+   "analysis": {
+    "program_name": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+    "target_program": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "com.strategy.util.TestMain",
+    "program_jar_path": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+   "group_size": 45,
+   "sample_rank": 5,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+   "member": {
+    "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "bench": "njr",
+    "boundary_id": "b81_DynamicCaseProcessor.doProcess__ExhaustiveExploreStrategy.doExplore",
+    "boundary_index": 81,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+    "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+   "group_size": 45,
+   "sample_rank": 6,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+   "member": {
+    "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+    "bench": "njr",
+    "boundary_id": "b319_ocalCache$Segment.expand__ocalCache$StrongEntry.getHash",
+    "boundary_index": 319,
+    "cross_program": false
+   },
+   "analysis": {
+    "program_name": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+    "target_program": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "com.strategy.util.TestMain",
+    "program_jar_path": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+   "group_size": 45,
+   "sample_rank": 7,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+   "member": {
+    "program": "url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8",
+    "bench": "njr",
+    "boundary_id": "b216_TaskTreeView.adjustmentValueChanged__TaskTreeUI.setHorizonScrollOffset",
+    "boundary_index": 216,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8",
+    "target_program": "../programs/njr/url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "org.gantt.generator.mrcpsp.Run",
+    "program_jar_path": "../programs/njr/url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8/url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8.jar"
+   }
+  }
+ ],
+ "b36_ocalCache$Segment.get__ocalCache$StrongValueReference.get": [
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b36_ocalCache$Segment.get__ocalCache$StrongValueReference.get",
+   "group_size": 25,
+   "sample_rank": 2,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b36_ocalCache$Segment.get__ocalCache$StrongValueReference.get",
+   "member": {
+    "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "bench": "njr",
+    "boundary_id": "b401_AbsScriptEngine.executeScript__$Proxy5.value",
+    "boundary_index": 401,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+    "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b36_ocalCache$Segment.get__ocalCache$StrongValueReference.get",
+   "group_size": 25,
+   "sample_rank": 3,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b36_ocalCache$Segment.get__ocalCache$StrongValueReference.get",
+   "member": {
+    "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+    "bench": "njr",
+    "boundary_id": "b307_ReflectiveTypeAdapterFactory$BoundField.<init>__$Proxy2.prefix",
+    "boundary_index": 307,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+    "target_program": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "test.simples.Test",
+    "program_jar_path": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8.jar"
+   }
+  }
+ ],
+ "b54_Demo.main__Unsafe.compareAndSwapObject": [
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b54_Demo.main__Unsafe.compareAndSwapObject",
+   "group_size": 16,
+   "sample_rank": 1,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b54_Demo.main__Unsafe.compareAndSwapObject",
+   "member": {
+    "program": "nekohtml-1.9.14",
+    "bench": "xcorpus",
+    "boundary_id": "b280_SecuritySupport12.getResourceAsStream__AccessController.doPrivileged",
+    "boundary_index": 280,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "nekohtml-1.9.14",
+    "target_program": "../programs/xcorpus/nekohtml-1.9.14",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/xcorpus/nekohtml-1.9.14/OPAL/0-CFA/boundaries.json",
+    "main_class": "EntryPoint_builtinTest",
+    "program_jar_path": "../programs/xcorpus/nekohtml-1.9.14/temp"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b54_Demo.main__Unsafe.compareAndSwapObject",
+   "group_size": 16,
+   "sample_rank": 2,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b54_Demo.main__Unsafe.compareAndSwapObject",
+   "member": {
+    "program": "fitjava-1.1",
+    "bench": "xcorpus",
+    "boundary_id": "b48_TypeAdapter.adapterFor__Class.isPrimitive",
+    "boundary_index": 48,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "fitjava-1.1",
+    "target_program": "../programs/xcorpus/fitjava-1.1",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/xcorpus/fitjava-1.1/OPAL/0-CFA/boundaries.json",
+    "main_class": "EntryPoint_builtinTest",
+    "program_jar_path": "../programs/xcorpus/fitjava-1.1/temp"
+   }
+  }
+ ],
+ "b56_HttpPostClient.sendPost__HttpURLConnection.setRequestProperty": [
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b56_HttpPostClient.sendPost__HttpURLConnection.setRequestProperty",
+   "group_size": 13,
+   "sample_rank": 1,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/OPAL/0-CFA/b56_HttpPostClient.sendPost__HttpURLConnection.setRequestProperty",
+   "member": {
+    "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+    "bench": "njr",
+    "boundary_id": "b96_HttpPostClient.sendPost__HttpURLConnection.setReadTimeout",
+    "boundary_index": 96,
+    "cross_program": false
+   },
+   "analysis": {
+    "program_name": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+    "target_program": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "cn.jpush.example.JPushClientExample",
+    "program_jar_path": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b56_HttpPostClient.sendPost__HttpURLConnection.setRequestProperty",
+   "group_size": 13,
+   "sample_rank": 2,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/OPAL/0-CFA/b56_HttpPostClient.sendPost__HttpURLConnection.setRequestProperty",
+   "member": {
+    "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+    "bench": "njr",
+    "boundary_id": "b448_HttpPostClient.sendPost__URLConnection.setUseCaches",
+    "boundary_index": 448,
+    "cross_program": false
+   },
+   "analysis": {
+    "program_name": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+    "target_program": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "cn.jpush.example.JPushClientExample",
+    "program_jar_path": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8.jar"
+   }
+  }
+ ],
+ "b65_ConfigFile.write__AbstractMarshallerImpl.marshal": [
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b65_ConfigFile.write__AbstractMarshallerImpl.marshal",
+   "group_size": 13,
+   "sample_rank": 1,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b65_ConfigFile.write__AbstractMarshallerImpl.marshal",
+   "member": {
+    "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+    "bench": "njr",
+    "boundary_id": "b363_ConfigFile.write__MarshallerImpl.setProperty",
+    "boundary_index": 363,
+    "cross_program": false
+   },
+   "analysis": {
+    "program_name": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+    "target_program": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "com.my.main.Main",
+    "program_jar_path": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "group",
+   "stratum": "b65_ConfigFile.write__AbstractMarshallerImpl.marshal",
+   "group_size": 13,
+   "sample_rank": 2,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b65_ConfigFile.write__AbstractMarshallerImpl.marshal",
+   "member": {
+    "program": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+    "bench": "njr",
+    "boundary_id": "b187_DOMConfigurator.doConfigure__DocumentBuilderImpl.setEntityResolver",
+    "boundary_index": 187,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+    "target_program": "../programs/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "com.epam.electricalappliance.Runner",
+    "program_jar_path": "../programs/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8.jar"
+   }
+  }
+ ],
+ "pool": [
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "pool",
+   "stratum": "pool",
+   "group_size": 9,
+   "sample_rank": 8,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b167_oader.getResource__ClassLoader.getResource",
+   "member": {
+    "program": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+    "bench": "njr",
+    "boundary_id": "b123_oader.getResource__ClassLoader.getResource",
+    "boundary_index": 123,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+    "target_program": "../programs/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "com.epam.electricalappliance.Runner",
+    "program_jar_path": "../programs/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "pool",
+   "stratum": "pool",
+   "group_size": 8,
+   "sample_rank": 9,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b421_myDatabase.closeDatabase__NullPointerException.<init>",
+   "member": {
+    "program": "url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+    "bench": "njr",
+    "boundary_id": "b34_ArgPattern.matchUsage__NullPointerException.<init>",
+    "boundary_index": 34,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+    "target_program": "../programs/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "com.fidelis.argface.ArgSample",
+    "program_jar_path": "../programs/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "pool",
+   "stratum": "pool",
+   "group_size": 9,
+   "sample_rank": 10,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b271_ClassPathLocator.blacklisted__String.contains",
+   "member": {
+    "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "bench": "njr",
+    "boundary_id": "b180_AbsScriptEngine.executeScript__Class.getAnnotation",
+    "boundary_index": 180,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+    "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "pool",
+   "stratum": "pool",
+   "group_size": 2,
+   "sample_rank": 11,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/ExtSer1/OPAL/0-CFA/b132_Demo.main__ObjectOutputStream.writeObject",
+   "member": {
+    "program": "Ser2",
+    "bench": "cats",
+    "boundary_id": "b67_Demo.main__ObjectOutputStream.writeObject",
+    "boundary_index": 67,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "Ser2",
+    "target_program": "../programs/cats/Ser2",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/cats/Ser2/OPAL/0-CFA/boundaries.json",
+    "main_class": "cats.ser2.ser.Demo",
+    "program_jar_path": "../programs/cats/Ser2/Ser2.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "pool",
+   "stratum": "pool",
+   "group_size": 1,
+   "sample_rank": 12,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/fitjava-1.1/OPAL/0-CFA/b225_Fixture.parse__Object.equals",
+   "member": {
+    "program": "fitjava-1.1",
+    "bench": "xcorpus",
+    "boundary_id": "b292_Fixture.parse__Object.equals",
+    "boundary_index": 292,
+    "cross_program": false
+   },
+   "analysis": {
+    "program_name": "fitjava-1.1",
+    "target_program": "../programs/xcorpus/fitjava-1.1",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/xcorpus/fitjava-1.1/OPAL/0-CFA/boundaries.json",
+    "main_class": "EntryPoint_builtinTest",
+    "program_jar_path": "../programs/xcorpus/fitjava-1.1/temp"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "pool",
+   "stratum": "pool",
+   "group_size": 4,
+   "sample_rank": 13,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b21_Demo.main__UnsafeTarget.targetMethod",
+   "member": {
+    "program": "Unsafe7",
+    "bench": "cats",
+    "boundary_id": "b50_Demo.main__UnsafeTarget.targetMethod",
+    "boundary_index": 50,
+    "cross_program": true
+   },
+   "analysis": {
+    "program_name": "Unsafe7",
+    "target_program": "../programs/cats/Unsafe7",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/cats/Unsafe7/OPAL/0-CFA/boundaries.json",
+    "main_class": "cats.unsafe7.unsafe.Demo",
+    "program_jar_path": "../programs/cats/Unsafe7/Unsafe7.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "pool",
+   "stratum": "pool",
+   "group_size": 7,
+   "sample_rank": 14,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b81_ConfigBassReal6.initMapMidiToPhaseShift__AbstractLogger.info",
+   "member": {
+    "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+    "bench": "njr",
+    "boundary_id": "b202_ConfigDrums.initMapPhaseShiftToEof__AbstractLogger.info",
+    "boundary_index": 202,
+    "cross_program": false
+   },
+   "analysis": {
+    "program_name": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+    "target_program": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "com.my.main.Main",
+    "program_jar_path": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8.jar"
+   }
+  },
+  {
+   "tool": "opal",
+   "drawn": true,
+   "tier": "pool",
+   "stratum": "pool",
+   "group_size": 7,
+   "sample_rank": 15,
+   "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b81_ConfigBassReal6.initMapMidiToPhaseShift__AbstractLogger.info",
+   "member": {
+    "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+    "bench": "njr",
+    "boundary_id": "b91_ConfigBassReal5.initMapMidiToPhaseShift__AbstractLogger.info",
+    "boundary_index": 91,
+    "cross_program": false
+   },
+   "analysis": {
+    "program_name": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+    "target_program": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+    "sa_tool_name": "OPAL",
+    "sa_algorithm": "0-CFA",
+    "sa_tool": "../tools/opal",
+    "boundaries_file": "../input_data/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/boundaries.json",
+    "main_class": "com.my.main.Main",
+    "program_jar_path": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8.jar"
+   }
+  }
+ ]
+}

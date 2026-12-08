@@ -1,10 +1,16 @@
+# workspace CGRizz reads, filled by `experiments/replicate.py setup`
+/programs/
+/input_data/
+/tools/
+# downloaded benchmarks and paper results (`replicate.py download`)
+/experiments/data/
+# pipeline outputs
 results*
-programs*
-input_data*
-tools*
+# configs written by `replicate.py configs`
+/experiments/configs/generated/
 ignored_stuff
-
 
 __pycache__/
 *.pyc
 venv/
+.venv/

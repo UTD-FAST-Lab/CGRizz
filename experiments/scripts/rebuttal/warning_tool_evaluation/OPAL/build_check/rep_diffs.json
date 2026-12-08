@@ -1,0 +1,136 @@
+{
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/CFNE1/OPAL/0-CFA/b23_Demo.main__ClassCastException.<init>": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/CL3/OPAL/0-CFA/b63_Demo.main__PrintStream.println": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/CL4/OPAL/0-CFA/b80_Demo.main__IntComparator.compare": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/TypesUtil.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/CSR2/OPAL/0-CFA/b88_Demo.main__ArrayIndexOutOfBoundsException.<init>": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/ExtSer1/OPAL/0-CFA/b132_Demo.main__ObjectOutputStream.writeObject": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/SerializationRelatedCallsAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/JVMC3/OPAL/0-CFA/b63_Demo.main__Thread.start": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/ThreadRelatedCallsAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/TMR4/OPAL/0-CFA/b74_Demo.main__Demo.toString": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b21_Demo.main__UnsafeTarget.targetMethod": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/NewInstanceAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe1/OPAL/0-CFA/b54_Demo.main__Unsafe.compareAndSwapObject": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe3/OPAL/0-CFA/b54_Demo.main__UnsafeTarget.targetMethod": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe4/OPAL/0-CFA/b15_Demo.main__SafeTarget.targetMethod": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/NewInstanceAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_cats/Unsafe4/OPAL/0-CFA/b84_Demo.main__Unsafe.getAndSetObject": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/OPAL/0-CFA/b56_HttpPostClient.sendPost__HttpURLConnection.setRequestProperty": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/OPAL/0-CFA/b57_OCPLinkManager.<init>__egacyOCPMessageTypes.getImplementation": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/OPAL/0-CFA/b71_StringUtil.isEmpty__String.equals": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b13_BlockJUnit4ClassRunner.getTimeout__$Proxy6.timeout": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b190_TestClass.addToAnnotationLists__$Proxy5.annotationType": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b329_Assert.isEquals__Date.equals": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b421_myDatabase.closeDatabase__NullPointerException.<init>": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b438_TestClass.runsTopToBottom__Object.equals": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/OPAL/0-CFA/b504_FrameworkMethod.isShadowedBy__String.equals": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b167_oader.getResource__ClassLoader.getResource": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b25_JARClasspathLocation.listToplevelClassNamesForURI__JarFile.entries": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b271_ClassPathLocator.blacklisted__String.contains": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/OPAL/0-CFA/b285_PluginManagerImpl.addPluginsFrom__DiagnosisChannelDummyImpl.status": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8/OPAL/0-CFA/b11_OrderbookTestRunner.run__NoSuchMethodError.<init>": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/OPAL/0-CFA/b140_CommonUtil.<clinit>__Thread.start": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/ThreadRelatedCallsAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/OPAL/0-CFA/b420_EMFPlugin.<clinit>__Throwable.initCause": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/OPAL/0-CFA/b4_EMFPlugin.<clinit>__NoClassDefFoundError.<init>": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8/OPAL/0-CFA/b2072_GanttChart.fireTimeUnitChange__BaseUI$1.timeUnitChanged": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala",
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b366_StandardLevel.getStandardLevel__StandardLevel.intLevel": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b65_ConfigFile.write__AbstractMarshallerImpl.marshal": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/OPAL/0-CFA/b81_ConfigBassReal6.initMapMidiToPhaseShift__AbstractLogger.info": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/pointsto/AbstractPointsToAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b125_Building.startElevator__Thread.start": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/cg/CallGraphSerializer.scala",
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/ThreadRelatedCallsAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b151_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/OPAL/0-CFA/b191_ogLog.error__PrintStream.println": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b10_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b366_ocalCache$Segment.copyEntry__ocalCache$StrongValueReference.copyFor": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b36_ocalCache$Segment.get__ocalCache$StrongValueReference.get": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/OPAL/0-CFA/b69_TestMain.main__PrintStream.println": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/OPAL/0-CFA/b67_UnixRuntime$GlobalState.<init>__String.length": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/reflection/ReflectionRelatedCallsAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/fitjava-1.1/OPAL/0-CFA/b225_Fixture.parse__Object.equals": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/nekohtml-1.9.14/OPAL/0-CFA/b169_AbstractSAXParser.endNamespaceMapping__NamespaceBinder$NamespaceSupport.getDeclaredPrefixCount": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ],
+ "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_opal_xcorpus/nekohtml-1.9.14/OPAL/0-CFA/b340_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString": [
+  "OPAL/tac/src/main/scala/org/opalj/tac/fpcf/analyses/cg/CallGraphAnalysis.scala"
+ ]
+}

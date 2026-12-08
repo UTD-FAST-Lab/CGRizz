@@ -1,0 +1,1481 @@
+[
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CFNE1/Soot/SPARK/b32_Demo.main__ClassCastException.<init>",
+  "tag": "CFNE1/b32",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 80,
+  "i2": 80,
+  "old": "",
+  "new": "import soot.jimple.CastExpr;\n",
+  "h": "66f551b7",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CFNE1/Soot/SPARK/b32_Demo.main__ClassCastException.<init>",
+  "tag": "CFNE1/b32",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 959,
+  "i2": 959,
+  "old": "",
+  "new": "        if (rhs instanceof CastExpr) {\n          // SPARK only models clinit edges for NewExpr/NewArrayExpr RHS values here and never\n          // adds an edge for the implicit ClassCastException.<init>() that the JVM invokes when a\n          // checkcast (Jimple CastExpr) fails at runtime. This is the point where the missed edge\n          // is given up while analyzing the caller method.\n          System.out.println(\"[UNSOUNDNESS] \" + \"implicit_jvm_exception_constructor\"\n              + \" | caller=\" + source.getDeclaringClass().getName() + \".\" + source.getName() + \"()\"\n              + \" | site=\" + s);\n        }\n",
+  "h": "b373df1d",
+  "pat": [
+   "implicit_jvm_exception_constructor"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CFNE1/Soot/SPARK/b34_Demo.main__Class.newInstance",
+  "tag": "CFNE1/b34",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1083,
+  "i2": 1083,
+  "old": "",
+  "new": "        if (!Scene.v().dynamicClasses().iterator().hasNext()) {\n          System.out.println(\"[UNSOUNDNESS] \" + \"reflection_class_newinstance\" + \" | caller=\"\n              + source.getDeclaringClass().getName() + \".\" + source.getName() + \"(\" + source.getBytecodeParms() + \")\"\n              + \" | site=\" + s);\n        }\n",
+  "h": "59517059",
+  "pat": [
+   "reflection_class_newinstance"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CL4/Soot/SPARK/b88_Demo.main__IntComparator.compare",
+  "tag": "CL4/b88",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 929,
+  "i2": 929,
+  "old": "",
+  "new": "              // [UNSOUNDNESS] Root cause: `source` (the method currently being analyzed, e.g.\n              // com.example.App.main) calls Class.newInstance() on a class object obtained from a\n              // custom classloader that defined the concrete class at runtime via defineClass on an\n              // embedded byte array. That class is never on the analysis classpath, so it is absent\n              // from Scene.v().dynamicClasses(); DefaultReflectionModel.classNewInstance therefore\n              // adds no constructor/type edge here, and the receiver type is never registered in the\n              // FastHierarchy, so the subsequent virtual dispatch (e.g. Runnable.run / Comparator.compare)\n              // cannot be resolved to the dynamically-defined implementor. We log at this exact call\n              // site, in the caller's analysis context, where the reflection model gives up.\n              boolean resolvable = false;\n              for (SootClass dynCls : Scene.v().dynamicClasses()) {\n                if (dynCls.getMethodUnsafe(sigInit) != null) {\n                  resolvable = true;\n                  break;\n                }\n              }\n              if (!resolvable) {\n                System.out.println(\"[UNSOUNDNESS] \" + \"custom_classloader_runtime_defined_class\"\n                    + \" | caller=\" + source.getDeclaringClass().getName() + \".\" + source.getName()\n                    + \"(\" + source.getBytecodeParms() + \")\"\n                    + soot.AbstractJasminClass.jasminDescriptorOf(source.getReturnType())\n                    + \" | site=\" + s);\n              }\n",
+  "h": "d8880854",
+  "pat": [
+   "source",
+   "custom_classloader_runtime_defined_class"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CL4/Soot/SPARK/b88_Demo.main__IntComparator.compare",
+  "tag": "CL4/b88",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "delete",
+  "i1": 1089,
+  "i2": 1090,
+  "old": "\n",
+  "new": "",
+  "h": "d41d8cd9",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CSR2/Soot/SPARK/b37_Demo.main__ArrayIndexOutOfBoundsException.<init>",
+  "tag": "CSR2/b37",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 957,
+  "i2": 957,
+  "old": "",
+  "new": "      // [UNSOUNDNESS] array-element accesses (aaload/aastore -> ArrayRef in Jimple) implicitly\n      // raise ArrayIndexOutOfBoundsException, whose <init> is constructed by the JVM. SPARK's\n      // getImplicitTargets() never synthesizes a call-graph edge for this implicit exception\n      // instantiation, so the edge from the enclosing (caller) method to AIOOBE.<init> is missed.\n      for (soot.ValueBox vb : s.getUseAndDefBoxes()) {\n        if (vb.getValue() instanceof soot.jimple.ArrayRef) {\n          System.out.println(\"[UNSOUNDNESS] \" + \"implicit_jvm_exception_instantiation\"\n              + \" | caller=\" + source.getDeclaringClass().getName() + \".\" + source.getName()\n              + \"(\" + source.getBytecodeParms() + \")\" + \" | site=\" + s);\n          break;\n        }\n      }\n",
+  "h": "7d405d39",
+  "pat": [
+   "element",
+   "implicit_jvm_exception_instantiation"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/DP1/Soot/SPARK/b47_Main.main__$Proxy0.bar",
+  "tag": "DP1/b47",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 829,
+  "i2": 829,
+  "old": "",
+  "new": "            if (virtualEdge == null && tgt.getName().equals(\"newProxyInstance\")\n                && tgt.getDeclaringClass().getName().equals(\"java.lang.reflect.Proxy\")) {\n              System.out.println(\"[UNSOUNDNESS] \" + \"dynamic_proxy\"\n                  + \" | caller=\" + m.getDeclaringClass().getName() + \".\" + m.getName() + \"(\" + m.getParameterTypes() + \")\"\n                  + \" | site=\" + s);\n            }\n",
+  "h": "f91ec642",
+  "pat": [
+   "dynamic_proxy"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TMR4/Soot/SPARK/b145_Demo.main__Demo.toString",
+  "tag": "TMR4/b145",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 818,
+  "i2": 818,
+  "old": "",
+  "new": "          } else {\n            String declType = iie.getMethodRef().getDeclaringClass().getName();\n            String calledName = iie.getMethodRef().getName();\n            if (\"java.lang.invoke.MethodHandle\".equals(declType)\n                && (\"invoke\".equals(calledName) || \"invokeExact\".equals(calledName))) {\n              StringBuilder params = new StringBuilder();\n              for (int pi = 0; pi < m.getParameterCount(); pi++) {\n                if (pi > 0) {\n                  params.append(\",\");\n                }\n                params.append(m.getParameterType(pi).toString());\n              }\n              String callerStr = m.getDeclaringClass().getName() + \".\" + m.getName() + \"(\" + params + \")\";\n              System.out.println(\"[UNSOUNDNESS] \" + \"method_handle_indirect_dispatch\" + \" | caller=\" + callerStr\n                  + \" | site=\" + s);\n            }\n",
+  "h": "f080f66f",
+  "pat": [
+   "method_handle_indirect_dispatch"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR2/Soot/SPARK/b24_Demo.caller__Method.invoke",
+  "tag": "TR2/b24",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1120,
+  "i2": 1120,
+  "old": "",
+  "new": "      System.out.println(\"[UNSOUNDNESS] \" + \"reflection_method_invoke\" + \" | caller=\" + (container.getDeclaringClass().getName() + \".\" + container.getName() + \"()\") + \" | site=\" + invokeStmt);\n",
+  "h": "a8d6b24c",
+  "pat": [
+   "reflection_method_invoke"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR6/Soot/SPARK/b24_Demo.main__Constructor.newInstance",
+  "tag": "TR6/b24",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1104,
+  "i2": 1104,
+  "old": "",
+  "new": "        boolean addedAnyEdge = false;\n",
+  "h": "f2dd1d51",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR6/Soot/SPARK/b24_Demo.main__Constructor.newInstance",
+  "tag": "TR6/b24",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1108,
+  "i2": 1108,
+  "old": "",
+  "new": "              addedAnyEdge = true;\n",
+  "h": "02aee588",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR6/Soot/SPARK/b24_Demo.main__Constructor.newInstance",
+  "tag": "TR6/b24",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1110,
+  "i2": 1110,
+  "old": "",
+  "new": "        }\n        if (!addedAnyEdge) {\n          StringBuilder unsoundCaller = new StringBuilder();\n          unsoundCaller.append(source.getDeclaringClass().getName()).append('.').append(source.getName()).append('(');\n          for (soot.Type pt : source.getParameterTypes()) {\n            unsoundCaller.append(soot.AbstractJasminClass.jasminDescriptorOf(pt));\n          }\n          unsoundCaller.append(')');\n          System.out.println(\"[UNSOUNDNESS] \" + \"reflection_constructor_newinstance\" + \" | caller=\" + unsoundCaller.toString() + \" | site=\" + s);\n",
+  "h": "a4b06504",
+  "pat": [
+   "reflection_constructor_newinstance"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b2_Demo.main__CallTarget.target",
+  "tag": "TR7/b2",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 53,
+  "i2": 53,
+  "old": "",
+  "new": "import soot.AbstractJasminClass;\n",
+  "h": "2d6c30c2",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b2_Demo.main__CallTarget.target",
+  "tag": "TR7/b2",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 93,
+  "i2": 93,
+  "old": "",
+  "new": "import soot.jimple.CastExpr;\n",
+  "h": "66f551b7",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b2_Demo.main__CallTarget.target",
+  "tag": "TR7/b2",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "\n          // [UNSOUNDNESS] Root-cause detection: SPARK does not model\n          // java.lang.reflect.Field.get(). When the receiver of this virtual/interface\n          // call is (transitively, through casts) defined by a reflective Field.get()\n          // invocation, its points-to set stays empty, so addType() is never triggered\n          // for it and no virtual edge is ever resolved at this call site. The missed\n          // callee originates here, while SPARK is analyzing the enclosing caller m.\n          if (reachesReflectiveFieldGet(receiver, b)) {\n            System.out.println(\"[UNSOUNDNESS] \" + \"reflection_field_get_indirect_dispatch\" + \" | caller=\"\n                + m.getDeclaringClass().getName() + \".\" + m.getName()\n                + AbstractJasminClass.jasminDescriptorOf(m.makeRef()) + \" | site=\" + s);\n          }\n\n",
+  "h": "da21aa32",
+  "pat": [
+   "detection",
+   "reflection_field_get_indirect_dispatch"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b2_Demo.main__CallTarget.target",
+  "tag": "TR7/b2",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 851,
+  "i2": 851,
+  "old": "",
+  "new": "  }\n\n  /**\n   * [UNSOUNDNESS] Returns true if the given receiver local is (transitively, through\n   * cast/copy assignments) defined by the return value of a reflective\n   * java.lang.reflect.Field.get() invocation within body b. SPARK leaves such a local's\n   * points-to set empty because Field.get() is not modelled, so the virtual call on this\n   * receiver is silently dropped.\n   */\n  private boolean reachesReflectiveFieldGet(Local receiver, Body b) {\n    Local cur = receiver;\n    // Bounded chase through simple copy/cast assignments back to the defining invoke.\n    for (int depth = 0; depth < 64 && cur != null; depth++) {\n      Local next = null;\n      for (final Unit du : b.getUnits()) {\n        if (!(du instanceof AssignStmt)) {\n          continue;\n        }\n        AssignStmt as = (AssignStmt) du;\n        if (as.getLeftOp() != cur) {\n          continue;\n        }\n        if (as.containsInvokeExpr()) {\n          InvokeExpr defIe = as.getInvokeExpr();\n          return defIe.getMethodRef().getDeclaringClass().getName().equals(\"java.lang.reflect.Field\")\n              && defIe.getMethodRef().getName().equals(\"get\");\n        }\n        Value rhs = as.getRightOp();\n        if (rhs instanceof CastExpr && ((CastExpr) rhs).getOp() instanceof Local) {\n          next = (Local) ((CastExpr) rhs).getOp();\n        } else if (rhs instanceof Local) {\n          next = (Local) rhs;\n        }\n        break;\n      }\n      cur = next;\n    }\n    return false;\n",
+  "h": "66c6c94d",
+  "pat": [
+   "eturns"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b59_Demo.main__Field.get",
+  "tag": "TR7/b59",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 937,
+  "i2": 937,
+  "old": "",
+  "new": "          case \"java.lang.reflect.Field\": {\n            StringBuilder __unsoundnessParams = new StringBuilder();\n            for (int __pi = 0; __pi < source.getParameterCount(); __pi++) {\n              if (__pi > 0) {\n                __unsoundnessParams.append(\",\");\n              }\n              __unsoundnessParams.append(source.getParameterType(__pi).toString());\n            }\n            String __unsoundnessCaller = source.getDeclaringClass().getName() + \".\" + source.getName()\n                + \"(\" + __unsoundnessParams + \")\";\n            System.out.println(\"[UNSOUNDNESS] \" + \"missing_model\" + \" | caller=\" + __unsoundnessCaller\n                + \" | site=\" + s);\n            break;\n          }\n",
+  "h": "ec09846c",
+  "pat": [
+   "missing_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b3_Demo.main__Unsafe.compareAndSwapObject",
+  "tag": "Unsafe1/b3",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1104,
+  "i2": 1104,
+  "old": "",
+  "new": "        boolean addedAnyNewInstanceEdge = false;\n",
+  "h": "771d737a",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b3_Demo.main__Unsafe.compareAndSwapObject",
+  "tag": "Unsafe1/b3",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1108,
+  "i2": 1108,
+  "old": "",
+  "new": "              addedAnyNewInstanceEdge = true;\n",
+  "h": "31e93c31",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b3_Demo.main__Unsafe.compareAndSwapObject",
+  "tag": "Unsafe1/b3",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1110,
+  "i2": 1110,
+  "old": "",
+  "new": "        }\n        if (!addedAnyNewInstanceEdge) {\n          StringBuilder __unsoundParams = new StringBuilder();\n          java.util.Iterator<Type> __unsoundIt = source.getParameterTypes().iterator();\n          while (__unsoundIt.hasNext()) {\n            __unsoundParams.append(__unsoundIt.next().toString());\n            if (__unsoundIt.hasNext()) {\n              __unsoundParams.append(\",\");\n            }\n          }\n          String __unsoundCaller = source.getDeclaringClass().getName() + \".\" + source.getName()\n              + \"(\" + __unsoundParams.toString() + \")\";\n          System.out.println(\"[UNSOUNDNESS] \" + \"native_call\" + \" | caller=\" + __unsoundCaller + \" | site=\" + s);\n",
+  "h": "9935d691",
+  "pat": [
+   "native_call"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b32_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe1/b32",
+  "file": "main/java/soot/jimple/spark/builder/MethodNodeFactory.java",
+  "op": "insert",
+  "i1": 135,
+  "i2": 135,
+  "old": "",
+  "new": "      // [UNSOUNDNESS] root-cause trace for the unmodeled native sun.misc.Unsafe\n      // call. This statement belongs to the method currently being processed by\n      // SPARK's PAG builder (the caller). When the caller invokes\n      // compareAndSwapObject, the native method has no points-to model, so no PAG\n      // edge is ever created for the field write and the dispatched callee is\n      // missed. We log here -- before the types_for_invoke early-return -- so the\n      // annotation fires on SPARK's default code path while analyzing the caller.\n      InvokeExpr uExpr = s.getInvokeExpr();\n      if (uExpr.getMethodRef() != null\n          && \"sun.misc.Unsafe\".equals(uExpr.getMethodRef().declaringClass().getName())\n          && \"compareAndSwapObject\".equals(uExpr.getMethodRef().name())) {\n        System.out.println(\"[UNSOUNDNESS] \" + \"native_call_missing_model\"\n            + \" | caller=\" + method.getDeclaringClass().getName() + \".\" + method.getName() + \"()\"\n            + \" | site=\" + s);\n      }\n\n",
+  "h": "6409eb37",
+  "pat": [
+   "unmodeled",
+   "native_call_missing_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b110_Demo.main__AccessibleObject.setAccessible",
+  "tag": "Unsafe1/b110",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          {\n            // [UNSOUNDNESS] root cause: SPARK runs on_fly_cg, so virtual call targets are only ever\n            // produced when a type flows into the receiver via addType(). For a virtual call whose\n            // receiver is a JDK reflective object (java.lang.reflect.*) produced through the native\n            // getDeclaredConstructors0 -> getDeclaredConstructor wrapper chain, SPARK's PAG never\n            // propagates an AllocNode to the receiver local, so its points-to set stays empty and\n            // addType() is never invoked for this call site, leaving the inherited callee (e.g.\n            // AccessibleObject.setAccessible) entirely absent from the call graph. This site is\n            // registered here, during analysis of the caller method m, but will resolve to zero targets.\n            String recvTypeStr = receiver.getType().toString();\n            if (recvTypeStr.startsWith(\"java.lang.reflect.\")) {\n              String caller = m.getDeclaringClass().getName() + \".\" + m.getName()\n                  + \"(\" + m.getBytecodeParms() + \")\"\n                  + soot.AbstractJasminClass.jasminDescriptorOf(m.getReturnType());\n              System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_on_library_receiver_with_empty_pts\"\n                  + \" | caller=\" + caller + \" | site=\" + s + \" (receiverType=\" + recvTypeStr + \")\");\n            }\n          }\n",
+  "h": "b01b2103",
+  "pat": [
+   "on_fly_cg",
+   "virtual_dispatch_on_library_receiver_with_empty_pts"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe2/Soot/SPARK/b137_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe2/b137",
+  "file": "main/java/soot/jimple/spark/builder/MethodNodeFactory.java",
+  "op": "insert",
+  "i1": 133,
+  "i2": 133,
+  "old": "",
+  "new": "    // [UNSOUNDNESS] While building the PAG for the caller method `method` (the enclosing method whose\n    // body is currently being processed in buildNormal()), SPARK encounters a call to a sun.misc.Unsafe\n    // field-write native (e.g. putObject/putObjectVolatile). The pointer effects of such calls are\n    // delegated to SPARK's native model (SunMiscUnsafeNative.simulateMethod), which only handles\n    // allocateInstance; putObject falls through to NativeMethodClass.defaultMethod() and creates NO\n    // pointer-flow edge from the stored allocation to the target field node. Consequently the field's\n    // points-to set stays empty and any later virtual dispatch on a load of that field resolves no\n    // callee, so the dynamically-observed callee is missed. We log here, in the caller's analysis\n    // context, at the exact point the Unsafe field-write call site is processed and its side effect is\n    // dropped. This must run BEFORE the types_for_invoke() early-return guard below so it fires under\n    // default SPARK options.\n    if (s.containsInvokeExpr()) {\n      InvokeExpr __ue = s.getInvokeExpr();\n      if (__ue.getMethodRef().declaringClass().getName().equals(\"sun.misc.Unsafe\")\n          && __ue.getMethodRef().name().startsWith(\"putObject\")) {\n        String __caller = method.getDeclaringClass().getName() + \".\" + method.getName() + \"(\"\n            + method.getBytecodeParms() + \")\"\n            + soot.AbstractJasminClass.jasminDescriptorOf(method.getReturnType());\n        System.out.println(\"[UNSOUNDNESS] \" + \"native_unsafe_field_write_bypasses_pointer_analysis\"\n            + \" | caller=\" + __caller + \" | site=\" + s);\n      }\n    }\n",
+  "h": "d1e3c741",
+  "pat": [
+   "building",
+   "native_unsafe_field_write_bypasses_pointer_analysis"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe3/Soot/SPARK/b52_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe3/b52",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 813,
+  "i2": 813,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] native_call_missing_model: the receiver of this virtual call site is the\n          // return value of a sun.misc.Unsafe.getObject*-family native call. SPARK has no native\n          // model that assigns objects to that return variable, so the receiver's points-to set stays\n          // empty, OnFlyCallGraph.updatedNode never fires addType for it, and the virtual dispatch on\n          // it is never resolved. Logged here in the analysis context of the CALLER method `m`.\n          if (receiverFromUnsafeGetObject(m, receiver)) {\n            String callerSig = m.getDeclaringClass().getName() + \".\" + m.getName()\n                + soot.AbstractJasminClass.jasminDescriptorOf(m.makeRef());\n            System.out.println(\"[UNSOUNDNESS] \" + \"native_call_missing_model\" + \" | caller=\" + callerSig\n                + \" | site=\" + s);\n          }\n\n",
+  "h": "ef66c2c7",
+  "pat": [
+   "native_call_missing_model",
+   "native_call_missing_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe3/Soot/SPARK/b52_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe3/b52",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 851,
+  "i2": 851,
+  "old": "",
+  "new": "  }\n\n  /**\n   * [UNSOUNDNESS] native_call_missing_model helper. Returns true when the given virtual-call receiver\n   * local is defined inside method m's body by an assignment whose right-hand side is a call to a\n   * sun.misc.Unsafe getObject-family native method (getObject / getObjectVolatile). SPARK has no\n   * native return-value model for these methods, so such receivers carry an empty points-to set and\n   * the virtual dispatch on them is silently dropped.\n   */\n  private boolean receiverFromUnsafeGetObject(SootMethod m, Local receiver) {\n    if (receiver == null || !m.isConcrete() || !m.hasActiveBody()) {\n      return false;\n    }\n    // Forward taint over the (linear) Jimple body: a local is tainted if it is assigned directly\n    // from a sun.misc.Unsafe getObject-family call, or copied/cast from an already-tainted local.\n    Set<Local> tainted = new HashSet<Local>();\n    for (Unit du : m.getActiveBody().getUnits()) {\n      if (!(du instanceof AssignStmt)) {\n        continue;\n      }\n      AssignStmt as = (AssignStmt) du;\n      if (!(as.getLeftOp() instanceof Local)) {\n        continue;\n      }\n      Local lhs = (Local) as.getLeftOp();\n      if (as.containsInvokeExpr()) {\n        SootMethodRef ref = as.getInvokeExpr().getMethodRef();\n        if (ref != null && ref.getDeclaringClass().getName().equals(\"sun.misc.Unsafe\")\n            && ref.getName().startsWith(\"getObject\")) {\n          tainted.add(lhs);\n        }\n        continue;\n      }\n      Value rhs = as.getRightOp();\n      Value src = rhs;\n      if (rhs instanceof soot.jimple.CastExpr) {\n        src = ((soot.jimple.CastExpr) rhs).getOp();\n      }\n      if (src instanceof Local && tainted.contains(src)) {\n        tainted.add(lhs);\n      }\n    }\n    return tainted.contains(receiver);\n",
+  "h": "6a9eb5ab",
+  "pat": [
+   "native_call_missing_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b19_Demo.main__SafeTarget.targetMethod",
+  "tag": "Unsafe4/b19",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] native_call_missing_model: this virtual/interface dispatch in\n          // the application method `m` has a receiver whose only definition flows (possibly\n          // through a cast) from the return value of an sun.misc.Unsafe Object-returning\n          // accessor (e.g. getAndSetObject/getObject/getObjectVolatile). SPARK's native model\n          // (SunMiscUnsafeNative) only handles allocateInstance; these accessors fall through\n          // to NativeMethodClass.defaultMethod() which propagates nothing into the return node.\n          // The receiver therefore has an empty points-to set, so this dispatch resolves to\n          // zero call-graph edges and the dynamically-observed callee is missed.\n          if (receiverFlowsFromUnmodeledUnsafeAccessor(b, receiver)) {\n            System.out.println(\"[UNSOUNDNESS] \" + \"native_call_missing_model\"\n                + \" | caller=\" + m.getDeclaringClass().getName() + \".\" + m.getName()\n                + \"(\" + m.getBytecodeParms() + \")\"\n                + \" | site=\" + s);\n          }\n",
+  "h": "e1178ea0",
+  "pat": [
+   "native_call_missing_model",
+   "native_call_missing_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b19_Demo.main__SafeTarget.targetMethod",
+  "tag": "Unsafe4/b19",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 851,
+  "i2": 851,
+  "old": "",
+  "new": "  }\n\n  /**\n   * [UNSOUNDNESS] Detects the root-cause pattern for native_call_missing_model: returns true when the\n   * given receiver local is defined within this body solely by a value chain (direct assign or cast)\n   * that originates from the return value of an sun.misc.Unsafe Object-returning accessor that SPARK\n   * does not model (only allocateInstance is modeled; getAndSetObject/getObject/getObjectVolatile/\n   * getAndSetReference fall through to NativeMethodClass.defaultMethod, leaving an empty points-to set).\n   */\n  private boolean receiverFlowsFromUnmodeledUnsafeAccessor(Body b, Local receiver) {\n    Local cur = receiver;\n    java.util.Set<Local> seen = new java.util.HashSet<Local>();\n    while (cur != null && seen.add(cur)) {\n      Local next = null;\n      for (final Unit u : b.getUnits()) {\n        if (!(u instanceof AssignStmt)) {\n          continue;\n        }\n        AssignStmt as = (AssignStmt) u;\n        if (as.getLeftOp() != cur) {\n          continue;\n        }\n        Value rhs = as.getRightOp();\n        if (rhs instanceof soot.jimple.CastExpr) {\n          rhs = ((soot.jimple.CastExpr) rhs).getOp();\n        }\n        if (rhs instanceof InvokeExpr) {\n          InvokeExpr rie = (InvokeExpr) rhs;\n          String declClass = rie.getMethodRef().getDeclaringClass().getName();\n          String mName = rie.getMethodRef().getName();\n          if ((\"sun.misc.Unsafe\".equals(declClass) || \"jdk.internal.misc.Unsafe\".equals(declClass))\n              && (mName.equals(\"getAndSetObject\") || mName.equals(\"getObject\")\n                  || mName.equals(\"getObjectVolatile\") || mName.equals(\"getAndSetReference\")\n                  || mName.equals(\"getReference\") || mName.equals(\"getReferenceVolatile\"))) {\n            return true;\n          }\n        } else if (rhs instanceof Local) {\n          next = (Local) rhs;\n        }\n        break;\n      }\n      cur = next;\n    }\n    return false;\n",
+  "h": "359ba28b",
+  "pat": [
+   "etects"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b111_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe4/b111",
+  "file": "main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "op": "insert",
+  "i1": 223,
+  "i2": 223,
+  "old": "",
+  "new": "      // [UNSOUNDNESS] Detect, in the CALLER's analysis context, an invocation of a\n      // sun.misc.Unsafe object-field writer (getAndSet*/compareAndSwap*/compareAndExchange*/\n      // putObject*/putReference*/getAndExchange*). SPARK only models allocateInstance for\n      // sun.misc.Unsafe; these atomic writers fall through to NativeMethodClass.defaultMethod()\n      // and record NO heap side-effect. The atomically stored value never enters the target\n      // field's points-to set, so the subsequent virtual dispatch in this same caller method\n      // misses the dynamically-installed callee. `method` here is the caller whose body is being\n      // built (e.g. com.example.App.run()V), and the invoke unit is the unmodeled call site.\n      Stmt stmt = (Stmt) u;\n      if (stmt.containsInvokeExpr()) {\n        soot.jimple.InvokeExpr ie = stmt.getInvokeExpr();\n        soot.SootMethodRef mref = ie.getMethodRef();\n        if (mref != null && \"sun.misc.Unsafe\".equals(mref.declaringClass().getName())) {\n          String un = mref.name();\n          if (un.startsWith(\"getAndSet\") || un.startsWith(\"compareAndSwap\")\n              || un.startsWith(\"compareAndExchange\") || un.startsWith(\"putObject\")\n              || un.startsWith(\"putReference\") || un.startsWith(\"getAndExchange\")) {\n            String callerName = method.getDeclaringClass().getName() + \".\" + method.getName()\n                + \"(\" + method.getBytecodeParms() + \")\"\n                + soot.AbstractJasminClass.jasminDescriptorOf(method.getReturnType());\n            System.out.println(\"[UNSOUNDNESS] \" + \"native_unsafe_field_write_side_effect\"\n                + \" | caller=\" + callerName\n                + \" | site=\" + stmt);\n          }\n        }\n      }\n",
+  "h": "d4e61afb",
+  "pat": [
+   "analysis",
+   "native_unsafe_field_write_side_effect"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b111_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe4/b111",
+  "file": "main/java/soot/jimple/toolkits/pointer/nativemethods/SunMiscUnsafeNative.java",
+  "op": "delete",
+  "i1": 49,
+  "i2": 50,
+  "old": "\n",
+  "new": "",
+  "h": "d41d8cd9",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe5/Soot/SPARK/b108_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe5/b108",
+  "file": "main/java/soot/jimple/spark/builder/ContextInsensitiveBuilder.java",
+  "op": "insert",
+  "i1": 134,
+  "i2": 134,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] root-cause point for native_unsafe_field_write.\n          // We are in the CALLER's analysis context here: m is the reachable method whose\n          // MethodPAG is about to be built. While processing the caller's body we look for an\n          // invocation of a sun.misc.Unsafe object-store native (putOrderedObject / putObject /\n          // compareAndSwapObject / getAndSetObject / ...). SPARK has no PAG model for these\n          // natives (SunMiscUnsafeNative only handles allocateInstance), so the stored-object\n          // argument never flows into the target field node and the later virtual dispatch in\n          // this same caller misses the Unsafe-written type's method. We emit the caller in\n          // bytecode-descriptor form so it matches the dynamic-trace oracle.\n          if (m.isConcrete() && m.hasActiveBody()) {\n            for (soot.Unit u : m.getActiveBody().getUnits()) {\n              soot.jimple.Stmt s = (soot.jimple.Stmt) u;\n              if (s.containsInvokeExpr()) {\n                soot.SootMethodRef ref = s.getInvokeExpr().getMethodRef();\n                String declClass = ref.getDeclaringClass().getName();\n                String calleeSub = ref.getSubSignature().getString();\n                if (\"sun.misc.Unsafe\".equals(declClass)\n                    && calleeSub.contains(\"Object\")\n                    && (calleeSub.contains(\"put\") || calleeSub.contains(\"compareAndSwap\")\n                        || calleeSub.contains(\"getAndSet\"))) {\n                  String callerDesc = m.getDeclaringClass().getName() + \".\" + m.getName()\n                      + \"(\" + m.getBytecodeParms() + \")\"\n                      + soot.AbstractJasminClass.jasminDescriptorOf(m.getReturnType());\n                  System.out.println(\"[UNSOUNDNESS] \" + \"native_unsafe_field_write\"\n                      + \" | caller=\" + callerDesc\n                      + \" | site=\" + ref.getSignature());\n                }\n              }\n            }\n          }\n",
+  "h": "1f066d60",
+  "pat": [
+   "native_unsafe_field_write",
+   "native_unsafe_field_write"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe5/Soot/SPARK/b108_Demo.main__UnsafeTarget.targetMethod",
+  "tag": "Unsafe5/b108",
+  "file": "main/java/soot/jimple/toolkits/pointer/nativemethods/SunMiscUnsafeNative.java",
+  "op": "insert",
+  "i1": 47,
+  "i2": 47,
+  "old": "",
+  "new": "      // sun.misc.Unsafe field-write/object-store natives (putObject, putOrderedObject,\n      // compareAndSwapObject, getAndSetObject, ...) have no model here: they fall through to\n      // defaultMethod, which is a no-op. As a result SPARK adds NO PAG edge connecting the\n      // stored-object argument to the target field node, so the field's points-to set never\n      // receives the object written through Unsafe. The virtual dispatch at the original call\n      // site (e.g. Demo.main) then resolves only the statically-assigned type and misses the\n      // edge to the Unsafe-written type's method.\n      // NOTE: the [UNSOUNDNESS] log for this case is emitted in the caller's analysis context\n      // (ContextInsensitiveBuilder.build, where the call edge src() = the enclosing caller\n      // method is available), so the caller can be reported in bytecode-descriptor form.\n",
+  "h": "07864636",
+  "pat": [
+   "emitted"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe6/Soot/SPARK/b37_Demo.main__SafeTarget.targetMethod",
+  "tag": "Unsafe6/b37",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 813,
+  "i2": 813,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] native_call_missing_model: the receiver of this virtual call is\n          // (transitively) defined by an unmodeled sun.misc.Unsafe native method such as\n          // getObjectVolatile. In Jimple the pattern is:\n          //     $tmp = virtualinvoke unsafe.getObjectVolatile(..);   // Object result\n          //     receiver = (TargetInterface) $tmp;                   // CastExpr\n          //     virtualinvoke receiver.targetMethod();\n          // Soot/SPARK only models Unsafe.allocateInstance; other Unsafe methods fall through\n          // to defaultMethod with no pointer assignment, so the result temp gets no allocation\n          // node, the points-to set of the cast receiver stays empty, addType() never fires for\n          // it, and no callee edge is generated for this virtual dispatch site. We follow the\n          // receiver's definition (possibly through a cast) back to the unmodeled Unsafe call so\n          // the log fires in the analysis context of the application caller (m).\n          {\n            // Resolve the value that ultimately flows into the receiver, looking through one cast.\n            Value rootDef = receiver;\n            for (final Unit du0 : b.getUnits()) {\n              if (du0 instanceof AssignStmt) {\n                AssignStmt das0 = (AssignStmt) du0;\n                if (das0.getLeftOp() == receiver && das0.getRightOp() instanceof soot.jimple.CastExpr) {\n                  rootDef = ((soot.jimple.CastExpr) das0.getRightOp()).getOp();\n                  break;\n                }\n              }\n            }\n            for (final Unit du : b.getUnits()) {\n              if (du instanceof AssignStmt) {\n                AssignStmt das = (AssignStmt) du;\n                if ((das.getLeftOp() == receiver || das.getLeftOp() == rootDef)\n                    && das.getRightOp() instanceof InstanceInvokeExpr) {\n                  SootMethodRef dref = ((InstanceInvokeExpr) das.getRightOp()).getMethodRef();\n                  if (\"sun.misc.Unsafe\".equals(dref.getDeclaringClass().getName())\n                      && !dref.getSubSignature().getString().equals(\"java.lang.Object allocateInstance(java.lang.Class)\")) {\n                    String unsoundnessCaller = m.getDeclaringClass().getName() + \".\" + m.getName()\n                        + soot.AbstractJasminClass.jasminDescriptorOf(m.makeRef());\n                    System.out.println(\"[UNSOUNDNESS] \" + \"native_call_missing_model\" + \" | caller=\" + unsoundnessCaller\n                        + \" | site=\" + s);\n                    break;\n                  }\n                }\n              }\n            }\n          }\n\n",
+  "h": "d8f54e9c",
+  "pat": [
+   "native_call_missing_model",
+   "native_call_missing_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b27_ReflectiveTypeAdapterFactory$1.write__Field.get",
+  "tag": "url088e9d87be_/b27",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] native_call_missing_model: the receiver of this Field.get call site\n          // is a java.lang.reflect.Field that flows out of the unmodeled native\n          // java.lang.Class.getDeclaredFields0(boolean). SPARK injects no allocation node for\n          // the returned Field[], so the receiver's points-to set stays empty, addType is never\n          // triggered for this site, VirtualCalls.resolve is never invoked, and the edge to\n          // java.lang.reflect.Field.get is dropped from the call graph.\n          if (\"java.lang.reflect.Field\".equals(iie.getMethodRef().getDeclaringClass().getName())\n              && \"get\".equals(iie.getMethodRef().getName())\n              && iie.getMethodRef().getParameterTypes().size() == 1\n              && \"java.lang.Object\".equals(iie.getMethodRef().getParameterTypes().get(0).toString())) {\n            StringBuilder __us = new StringBuilder();\n            __us.append(m.getDeclaringClass().getName()).append('.').append(m.getName()).append('(');\n            java.util.List<Type> __ps = m.getParameterTypes();\n            for (int __i = 0; __i < __ps.size(); __i++) {\n              if (__i > 0) {\n                __us.append(',');\n              }\n              __us.append(__ps.get(__i).toString());\n            }\n            __us.append(')');\n            System.out.println(\"[UNSOUNDNESS] \" + \"native_call_missing_model\" + \" | caller=\" + __us.toString() + \" | site=\" + s);\n          }\n",
+  "h": "88e44dcd",
+  "pat": [
+   "native_call_missing_model",
+   "native_call_missing_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b29_HttpPostClient.mapWithParms__HashMap$EntryIterator.next",
+  "tag": "url088e9d87be_/b29",
+  "file": "main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java",
+  "op": "insert",
+  "i1": 144,
+  "i2": 144,
+  "old": "",
+  "new": "        // [UNSOUNDNESS] virtual_dispatch covariant-bridge detection: the JVM dispatches an\n        // invoke(interface) on the call's exact bytecode subsignature (e.g. Iterator.next():Object),\n        // but FastHierarchy.getSignaturePolymorphicMethod narrows the return type and resolves to a\n        // covariant override (e.g. HashMap$EntryIterator.next():Map$Entry). When the receiver class\n        // also declares a distinct synthetic bridge method matching the call's exact subsignature\n        // that was NOT selected, the bridge edge is permanently absent from the call graph.\n        if (container != null && callee != null && !callee.getSubSignature().equals(target.getNumberedSubSignature())) {\n          SootClass tgtClass = target.getDeclaringClass();\n          SootMethod bridge = tgtClass.getMethodUnsafe(callee.getSubSignature());\n          if (bridge != null && bridge != target) {\n            StringBuilder callerParams = new StringBuilder();\n            List<Type> ptypes = container.getParameterTypes();\n            for (int pi = 0; pi < ptypes.size(); pi++) {\n              if (pi > 0) {\n                callerParams.append(\",\");\n              }\n              callerParams.append(ptypes.get(pi).toString());\n            }\n            System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch\"\n                + \" | caller=\" + container.getDeclaringClass().getName() + \".\" + container.getName()\n                  + \"(\" + callerParams.toString() + \")\"\n                + \" | site=\" + tgtClass.getName() + \".\" + bridge.getSubSignature());\n          }\n        }\n",
+  "h": "fd0b1847",
+  "pat": [
+   "virtual_dispatch",
+   "virtual_dispatch"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b71_Excluder.excludeField__Field.isSynthetic",
+  "tag": "url088e9d87be_/b71",
+  "file": "main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "op": "insert",
+  "i1": 28,
+  "i2": 28,
+  "old": "",
+  "new": "import soot.AbstractJasminClass;\n",
+  "h": "2d6c30c2",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b71_Excluder.excludeField__Field.isSynthetic",
+  "tag": "url088e9d87be_/b71",
+  "file": "main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "op": "replace",
+  "i1": 223,
+  "i2": 224,
+  "old": "      nodeFactory.handleStmt((Stmt) u);\n",
+  "new": "      Stmt s = (Stmt) u;\n      if (s.containsInvokeExpr()) {\n        soot.SootMethodRef invokedRef = s.getInvokeExpr().getMethodRef();\n        String invokedSig = invokedRef.getSubSignature().getString();\n        // The reflective entry point Class.getDeclaredFields() transitively reaches the\n        // JDK8 native allocator getDeclaredFields0(boolean), for which SPARK has no model\n        // in JavaLangClassNative. The returned Field[] therefore has no allocation node in\n        // the PAG, so the points-to set of every Field element stays empty and SPARK can\n        // never resolve the subsequent virtual call to Field.isSynthetic(). Log the\n        // enclosing method that issues this reflective call as the root-cause caller.\n        if (invokedSig.equals(\"java.lang.reflect.Field[] getDeclaredFields()\")) {\n          System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_missing_allocation_site\"\n              + \" | caller=\" + method.getDeclaringClass().getName() + \".\" + method.getName()\n              + \"(\" + method.getBytecodeParms() + \")\"\n              + AbstractJasminClass.jasminDescriptorOf(method.getReturnType())\n              + \" | site=\" + invokedRef.getDeclaringClass().getName() + \".\" + invokedRef.getName());\n        }\n      }\n      nodeFactory.handleStmt(s);\n",
+  "h": "da204975",
+  "pat": [
+   "virtual_dispatch_missing_allocation_site"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b92_HttpPostClient.sendPost__HttpURLConnection.disconnect",
+  "tag": "url088e9d87be_/b92",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 813,
+  "i2": 813,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] virtual_dispatch_empty_points_to_set: the receiver of this virtual\n          // disconnect() call originates from URL.openConnection(), whose concrete connection\n          // type is produced through Class.forName() on a runtime-concatenated string inside\n          // java.net.URL.getURLStreamHandler(). SPARK never resolves that class, so the receiver's\n          // points-to set stays empty and no call-graph edge is ever produced for disconnect().\n          {\n            String __mName = iie.getMethodRef().getName();\n            String __rType = receiver.getType().toString();\n            if (\"disconnect\".equals(__mName)\n                && (__rType.contains(\"URLConnection\") || __rType.contains(\"HttpURLConnection\"))) {\n              StringBuilder __unsoundnessCaller = new StringBuilder();\n              __unsoundnessCaller.append(m.getDeclaringClass().getName()).append('.').append(m.getName()).append('(');\n              for (int __i = 0; __i < m.getParameterCount(); __i++) {\n                if (__i > 0) {\n                  __unsoundnessCaller.append(',');\n                }\n                __unsoundnessCaller.append(m.getParameterType(__i).toString());\n              }\n              __unsoundnessCaller.append(')');\n              System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_empty_points_to_set\" + \" | caller=\"\n                  + __unsoundnessCaller.toString() + \" | site=\" + s);\n            }\n          }\n\n",
+  "h": "572c0df2",
+  "pat": [
+   "virtual_dispatch_empty_points_to_set",
+   "virtual_dispatch_empty_points_to_set"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b115_ReflectiveTypeAdapterFactory.excludeField__Field.getType",
+  "tag": "url088e9d87be_/b115",
+  "file": "main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "op": "insert",
+  "i1": 38,
+  "i2": 38,
+  "old": "",
+  "new": "import soot.SootMethodRef;\n",
+  "h": "71fc455f",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b115_ReflectiveTypeAdapterFactory.excludeField__Field.getType",
+  "tag": "url088e9d87be_/b115",
+  "file": "main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "op": "replace",
+  "i1": 223,
+  "i2": 224,
+  "old": "      nodeFactory.handleStmt((Stmt) u);\n",
+  "new": "      Stmt s = (Stmt) u;\n      // ROOT CAUSE (missing_model): java.lang.Class.getDeclaredFields() returns Field\n      // objects by delegating to the private native getDeclaredFields0(boolean), which is\n      // NOT modeled in SPARK's native simulation (JavaLangClassNative only handles\n      // getFields0(int)/getField0(String,int)). As a result no AllocNode is created for the\n      // returned Field[] elements, the points-to set of any Field receiver that flows from\n      // getDeclaredFields() stays empty, addType is never invoked at the downstream\n      // Field.getType() virtual call site, and that edge is missed. We log here, while\n      // building the PAG for the enclosing application method that contains the call site.\n      if (s.containsInvokeExpr()) {\n        SootMethodRef mref = s.getInvokeExpr().getMethodRef();\n        if (mref != null && \"getDeclaredFields\".equals(mref.name())\n            && \"java.lang.Class\".equals(mref.declaringClass().getName())) {\n          System.out.println(\"[UNSOUNDNESS] \" + \"missing_model\"\n              + \" | caller=\" + method.getDeclaringClass().getName() + \".\" + method.getName()\n                  + soot.AbstractJasminClass.jasminDescriptorOf(method.makeRef())\n              + \" | site=\" + s);\n        }\n      }\n      nodeFactory.handleStmt(s);\n",
+  "h": "ba85c1f3",
+  "pat": [
+   "missing_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b138_ReflectiveTypeAdapterFactory$1.read__Field.set",
+  "tag": "url088e9d87be_/b138",
+  "file": "main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "op": "replace",
+  "i1": 223,
+  "i2": 224,
+  "old": "      nodeFactory.handleStmt((Stmt) u);\n",
+  "new": "      Stmt s = (Stmt) u;\n      // [UNSOUNDNESS] Root-cause annotation for boundary b138 (missing_model):\n      // While analyzing the caller method's body, detect the reflective\n      // Class.getDeclaredFields() call. In JDK 8 this resolves through the native\n      // helper getDeclaredFields0(boolean), which SPARK's JavaLangClassNative does\n      // not model (it only handled the legacy getFields0(int)). No Field[] allocation\n      // node is created, so the points-to set of the Field receiver stays empty and\n      // the downstream invokevirtual Field.set call edge is never added.\n      if (s.containsInvokeExpr()) {\n        soot.SootMethodRef calleeRef = s.getInvokeExpr().getMethodRef();\n        if (\"java.lang.Class\".equals(calleeRef.getDeclaringClass().getName())\n            && \"getDeclaredFields\".equals(calleeRef.getName())) {\n          System.out.println(\"[UNSOUNDNESS] \" + \"missing_model\" + \" | caller=\"\n              + method.getDeclaringClass().getName() + \".\" + method.getName()\n              + soot.AbstractJasminClass.jasminDescriptorOf(method.makeRef())\n              + \" | site=\" + s);\n        }\n      }\n      nodeFactory.handleStmt(s);\n",
+  "h": "81490215",
+  "pat": [
+   "annotation",
+   "missing_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b154_HttpPostClient.parse__CustomMessageParams.getMsgContent",
+  "tag": "url088e9d87be_/b154",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 638,
+  "i2": 638,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] virtual_dispatch_covariant_return_bridge_method:\n          // SPARK resolves the virtual call to the covariant non-bridge override (narrowed return\n          // type) and drops the synthetic ACC_BRIDGE method that carries the call-site descriptor.\n          // The JVM dispatches to the bridge first, so the edge caller -> bridge is missed here.\n          if (type instanceof RefType) {\n            SootClass rcvrClass = ((RefType) type).getSootClass();\n            Type siteRetType = site.subSig().getReturnType();\n            int targetMods = target.getModifiers();\n            boolean targetIsBridge = (targetMods & soot.Modifier.VOLATILE) != 0;\n            // The resolved target is the real override whose return type differs from the call-site\n            // descriptor (covariant narrowing). Look for a sibling ACC_BRIDGE method in the receiver\n            // class with the same name/params but the call-site's exact return type that was skipped.\n            if (!targetIsBridge && !target.getReturnType().equals(siteRetType)) {\n              for (SootMethod m : rcvrClass.getMethodsByNameAndParamCount(target.getName(),\n                  target.getParameterCount())) {\n                if (m != target && (m.getModifiers() & soot.Modifier.VOLATILE) != 0\n                    && m.getParameterTypes().equals(target.getParameterTypes())\n                    && m.getReturnType().equals(siteRetType)) {\n                  SootMethod container = site.getContainer();\n                  String caller = container.getDeclaringClass().getName() + \".\" + container.getName() + \"(\"\n                      + com.google.common.base.Joiner.on(\",\").join(container.getParameterTypes()) + \")\";\n                  System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_covariant_return_bridge_method\"\n                      + \" | caller=\" + caller + \" | site=\" + site.getStmt());\n                  break;\n                }\n              }\n            }\n          }\n",
+  "h": "571e1b61",
+  "pat": [
+   "virtual_dispatch_covariant_return_bridge_method",
+   "virtual_dispatch_covariant_return_bridge_method"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b236_ReflectiveTypeAdapterFactory.getBoundFields__AccessibleObject.setAccessible",
+  "tag": "url088e9d87be_/b236",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] The receiver of this virtual call (e.g. a Field obtained from the\n          // unmodeled native Class.getDeclaredFields0(boolean)) has an empty points-to set, so\n          // addType() is never invoked for it and the dispatch edge to\n          // java.lang.reflect.AccessibleObject.setAccessible(boolean) is never generated.\n          // The call site's static declaring class is java.lang.reflect.Field (which inherits\n          // setAccessible from AccessibleObject), so we match either declaring class.\n          {\n            String calleeName = iie.getMethodRef().getName();\n            String calleeDecl = iie.getMethodRef().getDeclaringClass().getName();\n            if (\"setAccessible\".equals(calleeName)\n                && (\"java.lang.reflect.AccessibleObject\".equals(calleeDecl)\n                    || \"java.lang.reflect.Field\".equals(calleeDecl)\n                    || \"java.lang.reflect.Method\".equals(calleeDecl)\n                    || \"java.lang.reflect.Constructor\".equals(calleeDecl))) {\n              System.out.println(\"[UNSOUNDNESS] \" + \"missing_model\"\n                  + \" | caller=\" + (m.getDeclaringClass().getName() + \".\" + m.getName()\n                      + soot.AbstractJasminClass.jasminDescriptorOf(m.makeRef()))\n                  + \" | site=\" + iie);\n            }\n          }\n",
+  "h": "3c33f22e",
+  "pat": [
+   "receiver",
+   "missing_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b335_FieldNamingPolicy$1.translateName__Field.getName",
+  "tag": "url088e9d87be_/b335",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 813,
+  "i2": 813,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] virtual_dispatch_empty_points_to_set\n          // The receiver `f` of f.getName() is a java.lang.reflect.Field produced by\n          // Class.getDeclaredFields() -> native getDeclaredFields0(boolean), which SPARK's\n          // native-simulation table (JavaLangClassNative) does not model. No allocation node\n          // is created for the returned Field[] elements, so the points-to set of the receiver\n          // is empty and this virtual call site never resolves to Field.getName(). We log here,\n          // in the enclosing application caller method `m`, where the missed call site is known.\n          {\n            SootMethodRef callRef = iie.getMethodRef();\n            if (\"java.lang.reflect.Field\".equals(callRef.getDeclaringClass().getName())\n                && \"getName\".equals(callRef.getName())\n                && callRef.getParameterTypes().isEmpty()) {\n              String callerName = m.getDeclaringClass().getName() + \".\" + m.getName()\n                  + soot.AbstractJasminClass.jasminDescriptorOf(m.makeRef());\n              System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_empty_points_to_set\"\n                  + \" | caller=\" + callerName\n                  + \" | site=\" + iie.getMethodRef().getSignature());\n            }\n          }\n\n",
+  "h": "b72c418c",
+  "pat": [
+   "virtual_dispatch_empty_points_to_set",
+   "virtual_dispatch_empty_points_to_set"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b356_ConstructorConstructor.newDefaultConstructor__AccessibleObject.isAccessible",
+  "tag": "url088e9d87be_/b356",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] virtual_dispatch_empty_points_to: this virtual call site (e.g.\n          // isAccessible() on a Constructor returned by Class.getDeclaredConstructor) is registered\n          // here, but the receiver's points-to set is never populated because the reflective\n          // factory return is not modeled. With an empty PTS, addType() is never invoked for this\n          // site and the dispatch to AccessibleObject.isAccessible() is never generated.\n          if (\"isAccessible\".equals(iie.getMethodRef().getName())\n              && receiver.getType() instanceof RefType\n              && \"java.lang.reflect.Constructor\".equals(((RefType) receiver.getType()).getClassName())) {\n            System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_empty_points_to\"\n                + \" | caller=\" + (m.getDeclaringClass().getName() + \".\" + m.getName() + \"()\")\n                + \" | site=\" + s);\n          }\n",
+  "h": "99d561bf",
+  "pat": [
+   "virtual_dispatch_empty_points_to",
+   "virtual_dispatch_empty_points_to"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b493_ReflectiveTypeAdapterFactory.getFieldName__Field.getAnnotation",
+  "tag": "url088e9d87be_/b493",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 807,
+  "i2": 807,
+  "old": "",
+  "new": "        // Root cause: the enclosing application method m calls Class.getDeclaredFields(), which is\n        // backed at runtime by the private native getDeclaredFields0(boolean). SPARK's native-method\n        // simulation table (JavaLangClassNative) has NO model for getDeclaredFields0, so no\n        // java.lang.reflect.Field allocation node ever flows into the returned Field[] array. As a\n        // result, no Field type reaches the receiver of the subsequent virtual call (field.getAnnotation()),\n        // its points-to set stays empty, and the callee edge from m to Field.getAnnotation is never added.\n        // We log here, in the analysis context of the enclosing caller m, so the caller is the\n        // application method (e.g. com.example.App.inspectFields) rather than the JDK-internal native.\n        {\n          String __unsoundSubSig = ie.getMethodRef().getSubSignature().getString();\n          if (__unsoundSubSig.equals(\"java.lang.reflect.Field[] getDeclaredFields()\")) {\n            StringBuilder __unsoundParams = new StringBuilder();\n            for (int __i = 0; __i < m.getParameterCount(); __i++) {\n              if (__i > 0) {\n                __unsoundParams.append(\",\");\n              }\n              __unsoundParams.append(m.getParameterType(__i).toString());\n            }\n            String __unsoundCaller = m.getDeclaringClass().getName() + \".\" + m.getName()\n                + \"(\" + __unsoundParams + \")\";\n            System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_on_jdk_reflect_type_with_missing_native_model\"\n                + \" | caller=\" + __unsoundCaller\n                + \" | site=\" + ie.getMethodRef().getSignature());\n          }\n        }\n",
+  "h": "7a6e2eba",
+  "pat": [
+   "virtual_dispatch_on_jdk_reflect_type_with_missing_native_model"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b10_oader.getTCL__Class.getMethod",
+  "tag": "url0f7f8f6435_/b10",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 930,
+  "i2": 930,
+  "old": "",
+  "new": "            } else if (\"java.lang.reflect.Method getMethod(java.lang.String,java.lang.Class[])\"\n                .equals(methodRef.getSubSignature().getString())) {\n              StringBuilder paramSb = new StringBuilder();\n              boolean firstParam = true;\n              for (Type paramType : source.getParameterTypes()) {\n                if (!firstParam) {\n                  paramSb.append(\",\");\n                }\n                paramSb.append(paramType.toString());\n                firstParam = false;\n              }\n              System.out.println(\"[UNSOUNDNESS] \" + \"reflection_indirect_instantiation\" + \" | caller=\"\n                  + source.getDeclaringClass().getName() + \".\" + source.getName() + \"(\" + paramSb.toString() + \")\"\n                  + \" | site=\" + s);\n",
+  "h": "cd405485",
+  "pat": [
+   "reflection_indirect_instantiation"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b22_oader.getResource__Class.getClassLoader",
+  "tag": "url0f7f8f6435_/b22",
+  "file": "main/java/soot/jimple/spark/builder/MethodNodeFactory.java",
+  "op": "insert",
+  "i1": 136,
+  "i2": 136,
+  "old": "",
+  "new": "        // Root cause of the missed edge: when types_for_invoke is off, SPARK's\n        // PAG builder returns here for EVERY invoke-containing statement. For the\n        // pre-Java5 class-literal idiom this skips the virtual call\n        // `<class literal>.getClassLoader()`, whose Class receiver was produced\n        // by the synthetic `class$` helper but never modeled as a\n        // ClassConstantNode. The receiver's points-to set stays empty, so the\n        // VirtualCallSite for Class.getClassLoader is never dispatched and the\n        // edge caller -> java.lang.Class.getClassLoader() is dropped. Log at the\n        // exact skipped getClassLoader virtual invoke, in the enclosing caller.\n        InvokeExpr skippedIexpr = s.getInvokeExpr();\n        if (skippedIexpr instanceof VirtualInvokeExpr\n            && skippedIexpr.getMethodRef().name().equals(\"getClassLoader\")\n            && skippedIexpr.getMethodRef().declaringClass().getName().equals(\"java.lang.Class\")) {\n          System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_on_class_literal_via_synthetic_class_dollar\"\n              + \" | caller=\" + method.getDeclaringClass().getName() + \".\" + method.getName()\n              + \"(\" + soot.AbstractJasminClass.jasminDescriptorOf(method.makeRef()) + \")\"\n              + \" | site=\" + s);\n        }\n",
+  "h": "eacb7265",
+  "pat": [
+   "virtual_dispatch_on_class_literal_via_synthetic_class_dollar"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b83_DOMConfigurator.doConfigure__DocumentBuilderImpl.setErrorHandler",
+  "tag": "url0f7f8f6435_/b83",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "\n          // [UNSOUNDNESS] The virtual call site for the missed callee is being registered while\n          // analyzing the caller method `m`. The concrete runtime receiver type\n          // (com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderImpl) lives in the excluded\n          // com.sun.* package, so no AllocNode of that type ever flows into `receiver` and the\n          // virtual dispatch on the declared type javax.xml.parsers.DocumentBuilder produces no\n          // concrete target -- the edge to DocumentBuilderImpl.setErrorHandler is silently omitted.\n          {\n            Type rcvType = receiver.getType();\n            if (\"setErrorHandler\".equals(subSig.methodName) && rcvType instanceof RefType\n                && \"javax.xml.parsers.DocumentBuilder\".equals(((RefType) rcvType).getClassName())) {\n              String callerSig = m.getDeclaringClass().getName() + \".\" + m.getName() + \"(\"\n                  + m.getBytecodeParms() + \")\";\n              System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_jdk_internal_excluded\"\n                  + \" | caller=\" + callerSig\n                  + \" | site=\" + ((RefType) rcvType).getClassName() + \".\" + subSig);\n            }\n          }\n\n",
+  "h": "239b5df2",
+  "pat": [
+   "virtual",
+   "virtual_dispatch_jdk_internal_excluded"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b83_DOMConfigurator.doConfigure__DocumentBuilderImpl.setErrorHandler",
+  "tag": "url0f7f8f6435_/b83",
+  "file": "main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java",
+  "op": "replace",
+  "i1": 164,
+  "i2": 165,
+  "old": "        for (SootMethod dispatch : Scene.v().getOrMakeFastHierarchy().resolveAbstractDispatch(base.getSootClass(), callee)) {\n",
+  "new": "        Set<SootMethod> abstractDispatch\n            = Scene.v().getOrMakeFastHierarchy().resolveAbstractDispatch(base.getSootClass(), callee);\n        for (SootMethod dispatch : abstractDispatch) {\n",
+  "h": "b9aafce4",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "tag": "url0f7f8f6435_/b114",
+  "file": "main/java/soot/jimple/toolkits/callgraph/CallGraphBuilder.java",
+  "op": "insert",
+  "i1": 27,
+  "i2": 27,
+  "old": "",
+  "new": "import java.util.Set;\n",
+  "h": "60e9a53b",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "tag": "url0f7f8f6435_/b114",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1083,
+  "i2": 1083,
+  "old": "",
+  "new": "        boolean addedAnyInit = false;\n",
+  "h": "5269ec4b",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "tag": "url0f7f8f6435_/b114",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1087,
+  "i2": 1087,
+  "old": "",
+  "new": "            addedAnyInit = true;\n",
+  "h": "4d23f10d",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "tag": "url0f7f8f6435_/b114",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1088,
+  "i2": 1088,
+  "old": "",
+  "new": "        }\n\n        if (!addedAnyInit) {\n          System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_empty_points_to_from_reflective_factory\"\n              + \" | caller=\" + source.getDeclaringClass().getName() + \".\" + source.getName()\n              + soot.AbstractJasminClass.jasminDescriptorOf(source.makeRef())\n              + \" | site=\" + s);\n",
+  "h": "44b880b4",
+  "pat": [
+   "virtual_dispatch_empty_points_to_from_reflective_factory"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b116_oader.getResource__ClassLoader.getResource",
+  "tag": "url0f7f8f6435_/b116",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 300,
+  "i2": 300,
+  "old": "",
+  "new": "  }\n\n  /** Returns the virtual call sites whose receiver is the given local, or null if none. */\n  public List<VirtualCallSite> sitesForReceiver(Local receiver) {\n    return receiverToSites.get(receiver);\n",
+  "h": "ef9b6b04",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b116_oader.getResource__ClassLoader.getResource",
+  "tag": "url0f7f8f6435_/b116",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 812,
+  "i2": 812,
+  "old": "",
+  "new": "\n          // [UNSOUNDNESS] Root-cause point for native_call boundary (ClassLoader.getResource).\n          // The receiver of this virtual call is a java.lang.ClassLoader obtained from\n          // Class.getClassLoader(). The Class.classLoader field is written only by the JVM during\n          // class loading (no Java-level putfield), so no AllocNode ever flows into the receiver's\n          // points-to set. When SPARK later resolves this virtual call (see addType/updatedNode),\n          // the receiver's p2set is empty, addType is never called, and the virtual dispatch to\n          // ClassLoader.getResource() is dropped from the call graph. This log fires here, while\n          // the *caller* method m is being analyzed and this exact call instruction is registered.\n          {\n            SootMethodRef calleeRef = iie.getMethodRef();\n            Type rcvType = receiver.getType();\n            boolean rcvIsClassLoader = (rcvType instanceof RefType)\n                && Scene.v().getOrMakeFastHierarchy().canStoreType(rcvType,\n                    RefType.v(\"java.lang.ClassLoader\"));\n            if (rcvIsClassLoader && \"getResource\".equals(calleeRef.getName())) {\n              StringBuilder callerSb = new StringBuilder();\n              callerSb.append(m.getDeclaringClass().getName()).append('.').append(m.getName())\n                  .append('(');\n              for (Type pt : m.getParameterTypes()) {\n                callerSb.append(soot.AbstractJasminClass.jasminDescriptorOf(pt));\n              }\n              callerSb.append(')');\n              callerSb.append(soot.AbstractJasminClass.jasminDescriptorOf(m.getReturnType()));\n              System.out.println(\"[UNSOUNDNESS] \" + \"native_call\" + \" | caller=\" + callerSb.toString()\n                  + \" | site=\" + s);\n            }\n          }\n",
+  "h": "3181e1ca",
+  "pat": [
+   "native_call",
+   "native_call"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b185_DOMConfigurator.doConfigure__Class.getName",
+  "tag": "url0f7f8f6435_/b185",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 813,
+  "i2": 813,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] virtual_dispatch_empty_p2set: SPARK registers a VirtualCallSite for this\n          // instance invoke, but the resolved edge is only emitted later from addType(), which fires\n          // exclusively when an AllocNode reaches the receiver's points-to set. The receiver here is the\n          // result of a chained getClass()/factory call whose underlying object is produced by reflective\n          // (non-constant) class loading, so no AllocNode is ever created and the p2set stays empty -- the\n          // virtual dispatch edge to java.lang.Class.getName() is never built.\n          if (\"getName\".equals(iie.getMethodRef().getName())\n              && \"java.lang.Class\".equals(iie.getMethodRef().getDeclaringClass().getName())) {\n            StringBuilder __unsoundnessCaller = new StringBuilder();\n            __unsoundnessCaller.append(m.getDeclaringClass().getName()).append('.').append(m.getName()).append('(');\n            java.util.List<Type> __unsoundnessParams = m.getParameterTypes();\n            for (int __i = 0; __i < __unsoundnessParams.size(); __i++) {\n              if (__i > 0) {\n                __unsoundnessCaller.append(\", \");\n              }\n              __unsoundnessCaller.append(__unsoundnessParams.get(__i).toString());\n            }\n            __unsoundnessCaller.append(')');\n            System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_empty_p2set\" + \" | caller=\" + __unsoundnessCaller.toString() + \" | site=\" + s);\n          }\n\n",
+  "h": "14e38762",
+  "pat": [
+   "virtual_dispatch_empty_p",
+   "virtual_dispatch_empty_p"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b24_OCPLinkManager.<init>__egacyOCPMessageTypes.getImplementation",
+  "tag": "url1d5e9d990f_/b24",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 813,
+  "i2": 813,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] virtual_dispatch_through_library_reflective_collection\n          // A virtual call is made on a receiver whose declared type is an enum and whose\n          // only allocation source is an EnumSet that is populated via the JDK's reflective\n          // chain (EnumSet.getUniverse -> Class.getEnumConstantsShared -> Method.invoke on\n          // values()). SPARK does not model Method.invoke()'s return value, so no enum\n          // allocation flows into this receiver; its points-to set stays empty and this\n          // virtual call site never gets an outgoing edge. We detect the call site here, in\n          // the analysis of the calling method, where the missed edge should originate.\n          if (receiver.getType() instanceof RefType) {\n            SootClass rcvrCls = ((RefType) receiver.getType()).getSootClass();\n            boolean receiverIsEnum = rcvrCls.hasSuperclass()\n                && \"java.lang.Enum\".equals(rcvrCls.getSuperclass().getName());\n            boolean methodUsesEnumSet = false;\n            if (receiverIsEnum) {\n              for (final Unit eu : b.getUnits()) {\n                Stmt es = (Stmt) eu;\n                if (es.containsInvokeExpr()\n                    && \"java.util.EnumSet\".equals(es.getInvokeExpr().getMethodRef().declaringClass().getName())) {\n                  methodUsesEnumSet = true;\n                  break;\n                }\n              }\n            }\n            if (receiverIsEnum && methodUsesEnumSet) {\n              String callerName = m.getDeclaringClass().getName() + \".\" + m.getName()\n                  + soot.AbstractJasminClass.jasminDescriptorOf(m.makeRef());\n              System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_through_library_reflective_collection\"\n                  + \" | caller=\" + callerName + \" | site=\" + s);\n            }\n          }\n\n",
+  "h": "222844e1",
+  "pat": [
+   "virtual_dispatch_through_library_reflective_collection",
+   "virtual_dispatch_through_library_reflective_collection"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b138_OCPLinkManager$RxThread.run__NullPointerException.<init>",
+  "tag": "url1d5e9d990f_/b138",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] An InstanceInvokeExpr dereferences its receiver at dispatch time. If the\n          // receiver is null at runtime, the JVM implicitly allocates and throws a NullPointerException\n          // (NullPointerException.<init>). Soot/SPARK only registers the explicit virtual-call target\n          // here and has no model for implicit JVM null-dereference exception construction, so the edge\n          // caller -> java.lang.NullPointerException.<init>() is never created.\n          System.out.println(\"[UNSOUNDNESS] \" + \"implicit_jvm_exception_instantiation\"\n              + \" | caller=\" + (m.getDeclaringClass().getName() + \".\" + m.getName() + \"()\")\n              + \" | site=\" + s);\n",
+  "h": "0ff78896",
+  "pat": [
+   "nstance",
+   "implicit_jvm_exception_instantiation"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b156_OCPLinkManager.<init>__RegularEnumSet$EnumSetIterator.next",
+  "tag": "url1d5e9d990f_/b156",
+  "file": "main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java",
+  "op": "insert",
+  "i1": 144,
+  "i2": 144,
+  "old": "",
+  "new": "        // [UNSOUNDNESS] virtual_dispatch_bridge_method_skipped: the call site's callee ref uses the\n        // interface subsignature (e.g. \"java.lang.Object next()\"), but FastHierarchy's\n        // getSignaturePolymorphicMethod narrows the return type to the covariant override and rejects\n        // the synthetic bridge method (Object-returning) via canStoreType. When the resolved target's\n        // subsignature differs from the requested callee subsignature AND a bridge method matching the\n        // requested subsignature exists on the receiver, the bridge (the method the JVM actually\n        // dispatches at runtime) is skipped from the call graph.\n        if (!target.getSubSignature().equals(callee.getSubSignature())\n            && ((RefType) t).getSootClass().getMethodUnsafe(callee.getSubSignature()) != null) {\n          StringBuilder callerSb = new StringBuilder();\n          callerSb.append(container.getDeclaringClass().getName()).append('.').append(container.getName()).append('(');\n          List<Type> cpts = container.getParameterTypes();\n          for (int ci = 0; ci < cpts.size(); ci++) {\n            if (ci > 0) {\n              callerSb.append(\", \");\n            }\n            callerSb.append(cpts.get(ci).toString());\n          }\n          callerSb.append(')');\n          System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_bridge_method_skipped\" + \" | caller=\" + callerSb.toString()\n              + \" | site=\" + ((RefType) t).getSootClass().getName() + \".\" + callee.getName() + \" resolved=\"\n              + target.getSubSignature() + \" requested=\" + callee.getSubSignature());\n        }\n",
+  "h": "33abda29",
+  "pat": [
+   "virtual_dispatch_bridge_method_skipped",
+   "virtual_dispatch_bridge_method_skipped"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b246_OCPLinkManager.loadConfig__InetAddress.getCanonicalHostName",
+  "tag": "url1d5e9d990f_/b246",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] virtual_dispatch_on_library_return_value:\n          // This virtual call site (e.g. getCanonicalHostName()) is registered on a receiver\n          // local whose declared type is a JDK base class (InetAddress) returned by a static\n          // factory (InetAddress.getLocalHost()). The concrete Inet4Address/Inet6Address\n          // allocation lives inside native lookupAllHostAddr(), which SPARK does not model\n          // (it falls through to defaultMethod() with no return binding). Therefore no\n          // AllocNode ever flows into this receiver's points-to set, addType()/resolve() are\n          // never triggered for this site, and the call-graph edge to the callee is missed.\n          if (\"getCanonicalHostName\".equals(iie.getMethodRef().getName())\n              && receiver.getType() instanceof RefType\n              && \"java.net.InetAddress\".equals(((RefType) receiver.getType()).getClassName())) {\n            String callerFmt = m.getDeclaringClass().getName() + \".\" + m.getName()\n                + soot.AbstractJasminClass.jasminDescriptorOf(m.makeRef());\n            System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_on_library_return_value\"\n                + \" | caller=\" + callerFmt + \" | site=\" + s);\n          }\n",
+  "h": "d82c2dd6",
+  "pat": [
+   "virtual_dispatch_on_library_return_value",
+   "virtual_dispatch_on_library_return_value"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b247_OCPLinkManager.<init>__Class.getSimpleName",
+  "tag": "url1d5e9d990f_/b247",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] missing_model_library_collection_iterator:\n          // The virtual-call receiver gets its value from the return of an unmodeled JDK\n          // collection/iterator method (e.g. Iterator.next() / EnumSet.allOf().iterator()).\n          // SPARK has no model for those return types, so no AllocNode ever flows into the\n          // receiver's points-to set, OnFlyCallGraph.updatedNode never calls addType for it,\n          // and this virtual call site is never resolved -> the callee edge is missed.\n          if (receiverFromUnmodeledLibraryIterator(b, receiver)) {\n            StringBuilder paramsSb = new StringBuilder();\n            for (int pi = 0; pi < m.getParameterTypes().size(); pi++) {\n              if (pi > 0) {\n                paramsSb.append(\", \");\n              }\n              paramsSb.append(m.getParameterTypes().get(pi).toString());\n            }\n            String callerDesc = m.getDeclaringClass().getName() + \".\" + m.getName() + \"(\"\n                + paramsSb.toString() + \")\";\n            System.out.println(\"[UNSOUNDNESS] \" + \"missing_model_library_collection_iterator\"\n                + \" | caller=\" + callerDesc + \" | site=\" + s);\n          }\n",
+  "h": "277b3e1b",
+  "pat": [
+   "missing_model_library_collection_iterator",
+   "missing_model_library_collection_iterator"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b247_OCPLinkManager.<init>__Class.getSimpleName",
+  "tag": "url1d5e9d990f_/b247",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 851,
+  "i2": 851,
+  "old": "",
+  "new": "  }\n\n  /**\n   * [UNSOUNDNESS] missing_model_library_collection_iterator helper.\n   *\n   * Returns true when the given virtual-call receiver local obtains its value (possibly through a\n   * cast) from the return value of an unmodeled JDK collection/iterator method -- e.g. the loop\n   * variable produced by {@code EnumSet.allOf(..).iterator().next()}. SPARK does not model the\n   * return types of such {@code java.util.*} library methods, so no AllocNode ever flows into the\n   * receiver's points-to set. As a result {@link soot.jimple.spark.solver.OnFlyCallGraph#updatedNode}\n   * never invokes {@link #addType} for this receiver and the virtual call is left unresolved,\n   * producing a missed call edge.\n   */\n  private boolean receiverFromUnmodeledLibraryIterator(Body b, Local receiver) {\n    Local current = receiver;\n    // Follow at most a couple of assignment hops (cast chains) back to the defining invoke.\n    for (int hop = 0; hop < 4 && current != null; hop++) {\n      Value rhs = null;\n      for (final Unit u : b.getUnits()) {\n        if (u instanceof AssignStmt) {\n          AssignStmt as = (AssignStmt) u;\n          if (as.getLeftOp() == current) {\n            rhs = as.getRightOp();\n            break;\n          }\n        }\n      }\n      if (rhs == null) {\n        return false;\n      }\n      // Unwrap a cast (Iterator.next() returns Object, then it is cast to the element type).\n      if (rhs instanceof soot.jimple.CastExpr) {\n        Value inner = ((soot.jimple.CastExpr) rhs).getOp();\n        if (inner instanceof Local) {\n          current = (Local) inner;\n          continue;\n        }\n        return false;\n      }\n      if (rhs instanceof InvokeExpr) {\n        SootMethodRef mref = ((InvokeExpr) rhs).getMethodRef();\n        String declClass = mref.getDeclaringClass().getName();\n        String mName = mref.getName();\n        // Iterator.next() or any java.util collection/iterator accessor whose return type is not\n        // modeled by SPARK (allocation never materialized).\n        boolean isIteratorNext = \"java.util.Iterator\".equals(declClass) && \"next\".equals(mName);\n        boolean isJdkCollection = declClass.startsWith(\"java.util.\");\n        return isIteratorNext || isJdkCollection;\n      }\n      return false;\n    }\n    return false;\n",
+  "h": "1b118103",
+  "pat": [
+   "missing_model_library_collection_iterator"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b29_AbstractDNSClient.query__ogger.log",
+  "tag": "url3426a97ee4_/b29",
+  "file": "main/java/soot/jimple/spark/builder/MethodNodeFactory.java",
+  "op": "insert",
+  "i1": 136,
+  "i2": 136,
+  "old": "",
+  "new": "        // Root cause: any statement containing an invoke expression is dropped\n        // from PAG construction here. In Jimple's 3-address form the\n        // initializer 'LOGGER = Logger.getLogger(...)' in a <clinit> is split\n        // into 'tmp = staticinvoke Logger.getLogger(...)' (an AssignStmt whose\n        // left op is a *local*, not a StaticFieldRef) followed by a separate\n        // 'LOGGER = tmp'. The invoke-bearing assignment that produces the only\n        // allocation source is silently dropped here, so the static field's\n        // points-to set is left permanently empty and on-fly virtual dispatch\n        // never resolves later virtual calls on that field's value.\n        if (method.isStaticInitializer() && s instanceof AssignStmt\n            && ((AssignStmt) s).getRightOp() instanceof InvokeExpr\n            && ((AssignStmt) s).getLeftOp().getType() instanceof RefLikeType) {\n          System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_empty_points_to_library_field\"\n              + \" | caller=\" + method.getDeclaringClass().getName() + \".\" + method.getName()\n              + soot.AbstractJasminClass.jasminDescriptorOf(method.makeRef())\n              + \" | site=\" + s);\n        }\n",
+  "h": "fd09ccfb",
+  "pat": [
+   "virtual_dispatch_empty_points_to_library_field"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b187_MiniDnsJul.<clinit>__ogManager.readConfiguration",
+  "tag": "url3426a97ee4_/b187",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] virtual_dispatch root cause: the receiver of this virtual call to\n          // LogManager.readConfiguration is a local whose only source is the return of the\n          // doPrivileged-backed JDK factory getLogManager(). Under library:disabled SPARK never\n          // propagates a LogManager AllocNode to this receiver (the doPrivileged->run() edge is\n          // registered as GENERIC_FAKE, not PRIVILEGED), so the receiver's points-to set stays\n          // empty and the virtual dispatch is missed. Logged here in the caller's analysis context.\n          if (\"java.util.logging.LogManager\".equals(iie.getMethodRef().getDeclaringClass().getName())\n              && \"readConfiguration\".equals(iie.getMethodRef().getName())) {\n            StringBuilder unsoundCaller = new StringBuilder();\n            unsoundCaller.append(m.getDeclaringClass().getName()).append('.').append(m.getName()).append('(');\n            for (int pi = 0; pi < m.getParameterCount(); pi++) {\n              if (pi > 0) {\n                unsoundCaller.append(',');\n              }\n              unsoundCaller.append(m.getParameterType(pi).toString());\n            }\n            unsoundCaller.append(')');\n            System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch\" + \" | caller=\" + unsoundCaller.toString()\n                + \" | site=\" + s);\n          }\n",
+  "h": "2822e38a",
+  "pat": [
+   "virtual_dispatch",
+   "virtual_dispatch"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b434_MiniDnsRepl.<clinit>__AccessibleObject.setAccessible",
+  "tag": "url3426a97ee4_/b434",
+  "file": "main/java/soot/jimple/spark/builder/MethodNodeFactory.java",
+  "op": "insert",
+  "i1": 135,
+  "i2": 135,
+  "old": "",
+  "new": "      // Root cause of the missed edge: when an assignment statement's RHS is a\n      // (non-newInstance) virtual invoke into a library object (e.g.\n      // Class.getDeclaredField returning a java.lang.reflect.Field), SPARK drops\n      // the invoke result. With types_for_invoke disabled (the SPARK default) we\n      // return immediately below; with it enabled the non-newInstance virtual\n      // invoke is also skipped further down. Either way no PAG edge connects the\n      // invoke result to the LHS local, so the local's points-to set stays empty\n      // and any later virtual dispatch on it (here setAccessible) is unresolved.\n",
+  "h": "8240dec2",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b434_MiniDnsRepl.<clinit>__AccessibleObject.setAccessible",
+  "tag": "url3426a97ee4_/b434",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 813,
+  "i2": 813,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] Root-cause trace: the receiver of this virtual call site\n          // (e.g. a java.lang.reflect.Field obtained from a non-newInstance library\n          // method such as Class.getDeclaredField) has no allocation flowing into its\n          // points-to set, because SPARK's MethodNodeFactory drops PAG edges for the\n          // library-returning virtual invoke. The call site is registered here while\n          // analyzing the caller method `m`, but addType() never fires for the\n          // receiver, so the virtual dispatch to AccessibleObject.setAccessible is\n          // never resolved and the edge is missed.\n          {\n            Type rcvrType = receiver.getType();\n            boolean rcvrIsAccessibleObject = false;\n            if (rcvrType instanceof RefType) {\n              SootClass rcvrClass = ((RefType) rcvrType).getSootClass();\n              for (SootClass c = rcvrClass; c != null;) {\n                if (\"java.lang.reflect.AccessibleObject\".equals(c.getName())) {\n                  rcvrIsAccessibleObject = true;\n                  break;\n                }\n                c = c.hasSuperclass() ? c.getSuperclass() : null;\n              }\n            }\n            if (rcvrIsAccessibleObject && \"setAccessible\".equals(iie.getMethodRef().getName())) {\n              StringBuilder cgSig = new StringBuilder();\n              cgSig.append(m.getDeclaringClass().getName()).append('.').append(m.getName()).append('(');\n              for (int pi = 0; pi < m.getParameterCount(); pi++) {\n                if (pi > 0) {\n                  cgSig.append(',');\n                }\n                cgSig.append(m.getParameterType(pi).toString());\n              }\n              cgSig.append(')');\n              System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_on_library_returned_object\"\n                  + \" | caller=\" + cgSig.toString() + \" | site=\" + s);\n            }\n          }\n\n",
+  "h": "cf192ff5",
+  "pat": [
+   "receiver",
+   "virtual_dispatch_on_library_returned_object"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b498_AlgorithmMap.<init>__ogger.log",
+  "tag": "url3426a97ee4_/b498",
+  "file": "main/java/soot/jimple/spark/pag/MethodPAG.java",
+  "op": "replace",
+  "i1": 223,
+  "i2": 224,
+  "old": "      nodeFactory.handleStmt((Stmt) u);\n",
+  "new": "      Stmt ucgStmt = (Stmt) u;\n      nodeFactory.handleStmt(ucgStmt);\n",
+  "h": "595c3d70",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b498_AlgorithmMap.<init>__ogger.log",
+  "tag": "url3426a97ee4_/b498",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "replace",
+  "i1": 812,
+  "i2": 813,
+  "old": "\n",
+  "new": "          // [UNSOUNDNESS] virtual_dispatch_on_jdk_factory_return:\n          // findReceivers() runs on SPARK's live reachability worklist for every reachable, concrete\n          // method `m` (the CALLER, e.g. com.example.Crypto.<init>). Here we register the virtual call\n          // site `s` for the receiver local without any points-to information. The receiver's declared\n          // type is a JDK library class (e.g. java.util.logging.Logger) and its value originates from a\n          // JDK static factory (Logger.getLogger). SPARK's 0-CFA never assigns an AllocNode to that\n          // factory return because the factory chain routes through native\n          // sun.reflect.Reflection.getCallerClass(), which has no model in SPARK's NativeMethodDriver.\n          // The receiver's points-to set therefore stays empty, so OnFlyCallGraph.updatedNode()/addType()\n          // is never invoked for this call site and NO dispatch target is produced: the virtual edge to\n          // the library method (e.g. Logger.log) is MISSED. We log here, in the caller's analysis\n          // context, at the point the unresolvable virtual call site is first registered.\n          if (receiver.getType() instanceof RefType) {\n            SootClass ucgRecvClass = ((RefType) receiver.getType()).getSootClass();\n            String ucgRecvName = ucgRecvClass.getName();\n            boolean ucgRecvIsJdkLib = ucgRecvName.startsWith(\"java.\") || ucgRecvName.startsWith(\"javax.\")\n                || ucgRecvName.startsWith(\"sun.\") || ucgRecvName.startsWith(\"jdk.\")\n                || ucgRecvName.startsWith(\"com.sun.\");\n            String ucgCallerName = m.getDeclaringClass().getName();\n            boolean ucgCallerIsApp = !(ucgCallerName.startsWith(\"java.\") || ucgCallerName.startsWith(\"javax.\")\n                || ucgCallerName.startsWith(\"sun.\") || ucgCallerName.startsWith(\"jdk.\")\n                || ucgCallerName.startsWith(\"com.sun.\") || ucgCallerName.startsWith(\"org.slf4j.\"));\n            if (ucgCallerIsApp && ucgRecvIsJdkLib) {\n              String ucgCaller = ucgCallerName + \".\" + m.getName()\n                  + soot.AbstractJasminClass.jasminDescriptorOf(m.makeRef());\n              System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_on_jdk_factory_return\"\n                  + \" | caller=\" + ucgCaller + \" | site=\" + s);\n            }\n          }\n",
+  "h": "796f6bc1",
+  "pat": [
+   "virtual_dispatch_on_jdk_factory_return",
+   "virtual_dispatch_on_jdk_factory_return"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/Soot/SPARK/b28_$Gson$Types.resolve__Class.isArray",
+  "tag": "url400631cdd0_/b28",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 941,
+  "i2": 941,
+  "old": "",
+  "new": "        // [UNSOUNDNESS] The enclosing method `source` invokes a native reflection method\n        // (java.lang.reflect.Field.getGenericType() / java.lang.Class.getGenericSuperclass())\n        // whose result is assigned to a Local. SPARK has NO model for these natives: they are\n        // not handled by reflectionModel above and the native simulation falls through to\n        // defaultMethod, so no allocation flows into the result Local. The result then carries\n        // an EMPTY points-to set downstream; when it is later used as the receiver of a virtual\n        // call (Class.isArray()), addType()/addVirtualEdge() never fire and the virtual edge is\n        // omitted. The root cause originates here, in the analysis of `source`.\n        {\n          String mrcName = methodRef.getDeclaringClass().getName();\n          String mrcSub = methodRef.getSubSignature().getString();\n          if ((\"java.lang.reflect.Field\".equals(mrcName)\n                  && \"java.lang.reflect.Type getGenericType()\".equals(mrcSub))\n              || (\"java.lang.Class\".equals(mrcName)\n                  && \"java.lang.reflect.Type getGenericSuperclass()\".equals(mrcSub))) {\n            String callerFullName = source.getBytecodeSignature();\n            int colon = callerFullName.indexOf(\": \");\n            if (callerFullName.startsWith(\"<\") && colon >= 0 && callerFullName.endsWith(\">\")) {\n              callerFullName = callerFullName.substring(1, colon) + \".\"\n                  + callerFullName.substring(colon + 2, callerFullName.length() - 1);\n            }\n            System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_on_unmodeled_native_reflection_result\"\n                + \" | caller=\" + callerFullName\n                + \" | site=\" + s);\n          }\n        }\n",
+  "h": "f911164c",
+  "pat": [
+   "enclosing",
+   "virtual_dispatch_on_unmodeled_native_reflection_result"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/Soot/SPARK/b89_StringUtil.isEmpty__String.equals",
+  "tag": "url400631cdd0_/b89",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] Root cause for the missed StrUtil.isEmpty -> String.equals edge.\n          // The receiver of this instance call is an annotation interface (a JDK dynamic\n          // proxy / $Proxy that SPARK does not model). Its String-returning accessor (e.g.\n          // Named.value()) therefore yields a value with an EMPTY points-to set (no AllocNode).\n          // That value flows into StrUtil.isEmpty's parameter, whose receiver p2set stays empty,\n          // so OnFlyCallGraph.updatedNode never calls addType and the String.equals edge is\n          // omitted. We log here, while analyzing the caller (App.main) that invokes the\n          // unmodeled accessor.\n          {\n            SootMethodRef accessorRef = iie.getMethodRef();\n            SootClass rcvrCls = accessorRef.getDeclaringClass();\n            if (rcvrCls.isInterface()\n                && soot.Modifier.isAnnotation(rcvrCls.getModifiers())\n                && \"java.lang.String\".equals(accessorRef.getReturnType().toString())) {\n              StringBuilder caller = new StringBuilder();\n              caller.append(m.getDeclaringClass().getName()).append('.').append(m.getName()).append('(');\n              for (int pi = 0; pi < m.getParameterCount(); pi++) {\n                if (pi > 0) {\n                  caller.append(',');\n                }\n                caller.append(m.getParameterType(pi).toString());\n              }\n              caller.append(')').append(m.getReturnType().toString());\n              System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_empty_points_to_set\"\n                  + \" | caller=\" + caller.toString() + \" | site=\" + s);\n            }\n          }\n",
+  "h": "991cd509",
+  "pat": [
+   "missed",
+   "virtual_dispatch_empty_points_to_set"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b53_TestClass.addToAnnotationLists__$Proxy5.annotationType",
+  "tag": "url4df616fce9_/b53",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] An invokeinterface Annotation.annotationType() is processed while analyzing the caller method\n          // m. The receiver is a JDK dynamic-proxy annotation instance (com.sun.proxy.$ProxyN) produced by\n          // Class.getAnnotation -> Proxy.newProxyInstance. SPARK has no model that allocates the synthetic proxy type\n          // implementing the annotation interface, so no AllocNode of type $ProxyN ever flows into the receiver's\n          // points-to set, addType/VirtualCalls.resolve never runs for it, and the interface-dispatch edge from m to\n          // com.sun.proxy.$ProxyN.annotationType() is never added even though it is exercised at runtime.\n          if (\"annotationType\".equals(iie.getMethodRef().getName())\n              && iie.getMethodRef().getParameterTypes().isEmpty()\n              && iie.getBase().getType() instanceof RefType\n              && Scene.v().getSootClass(\"java.lang.annotation.Annotation\")\n                  .equals(((RefType) iie.getBase().getType()).getSootClass())) {\n            StringBuilder unsoundCaller = new StringBuilder();\n            unsoundCaller.append(m.getDeclaringClass().getName()).append('.').append(m.getName()).append('(');\n            List<Type> unsoundPTypes = m.getParameterTypes();\n            for (int unsoundI = 0; unsoundI < unsoundPTypes.size(); unsoundI++) {\n              if (unsoundI > 0) {\n                unsoundCaller.append(\", \");\n              }\n              unsoundCaller.append(unsoundPTypes.get(unsoundI).toString());\n            }\n            unsoundCaller.append(')');\n            System.out.println(\"[UNSOUNDNESS] \" + \"dynamic_proxy_annotation_instance\" + \" | caller=\"\n                + unsoundCaller.toString() + \" | site=\" + s);\n          }\n",
+  "h": "6987766b",
+  "pat": [
+   "invokeinterface",
+   "dynamic_proxy_annotation_instance"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b421_Assert.isEquals__String.equals",
+  "tag": "url4df616fce9_/b421",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1120,
+  "i2": 1120,
+  "old": "",
+  "new": "      // [UNSOUNDNESS] virtual_dispatch_incomplete_pointsto_via_unmodeled_reflection\n      // Root cause manifests HERE while analyzing the caller `container` (e.g. com.example.App.main):\n      // the reflective dispatch java.lang.reflect.Method.invoke() is reached, but the\n      // DefaultReflectionModel adds NO call edge for it. Consequently the reflectively invoked\n      // method body (Util.run -> Util.check) is never analyzed, the constant String argument never\n      // flows into the polymorphic receiver `expected`/`a`'s points-to set, and the virtual edge to\n      // java.lang.String.equals(Object) is silently omitted (VirtualCalls.resolve never fires with\n      // type=java.lang.String at that Object.equals site).\n      {\n        StringBuilder __params = new StringBuilder();\n        java.util.List<Type> __pts = container.getParameterTypes();\n        for (int __i = 0; __i < __pts.size(); __i++) {\n          if (__i > 0) {\n            __params.append(\",\");\n          }\n          __params.append(__pts.get(__i).toString());\n        }\n        String __caller = container.getDeclaringClass().getName() + \".\" + container.getName() + \"(\"\n            + __params.toString() + \")\";\n        System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_incomplete_pointsto_via_unmodeled_reflection\"\n            + \" | caller=\" + __caller + \" | site=\" + invokeStmt);\n      }\n",
+  "h": "bffeca9e",
+  "pat": [
+   "virtual_dispatch_incomplete_pointsto_via_unmodeled_reflection",
+   "virtual_dispatch_incomplete_pointsto_via_unmodeled_reflection"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b424_RunnerBuilder.safeRunnerForClass__AllDefaultPossibilitiesBuilder.runnerForClass",
+  "tag": "url4df616fce9_/b424",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1104,
+  "i2": 1104,
+  "old": "",
+  "new": "        boolean linkedAnyCtor = false;\n",
+  "h": "471e1ddf",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b424_RunnerBuilder.safeRunnerForClass__AllDefaultPossibilitiesBuilder.runnerForClass",
+  "tag": "url4df616fce9_/b424",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1108,
+  "i2": 1108,
+  "old": "",
+  "new": "              linkedAnyCtor = true;\n",
+  "h": "e03362fc",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b424_RunnerBuilder.safeRunnerForClass__AllDefaultPossibilitiesBuilder.runnerForClass",
+  "tag": "url4df616fce9_/b424",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1110,
+  "i2": 1110,
+  "old": "",
+  "new": "        }\n        if (!linkedAnyCtor && source != null\n            && !source.getDeclaringClass().isJavaLibraryClass()) {\n          // No constructor edge is linked for this Constructor.newInstance call site\n          // (safe_newinstance=false and dynamicClasses empty). The reflectively\n          // constructed object's <init> (e.g. Suite.<init> / Holder.<init>) is never\n          // analyzed, so the receiver it would propagate (ADPB / Sub) never reaches the\n          // formal `this`/parameter of the virtual-dispatch method, and that virtual\n          // edge is missed. `source` is the application method making the reflective\n          // Constructor.newInstance call (e.g. com.example.App.main), so it is the\n          // correct enclosing caller of the root-cause site.\n          String callerName = source.getDeclaringClass().getName() + \".\" + source.getName()\n              + \"(\" + source.getBytecodeParms() + \")\"\n              + soot.AbstractJasminClass.jasminDescriptorOf(source.getReturnType());\n          System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_receiver_propagated_through_reflective_constructor\"\n              + \" | caller=\" + callerName\n              + \" | site=\" + s);\n",
+  "h": "1c3fcbb5",
+  "pat": [
+   "virtual_dispatch_receiver_propagated_through_reflective_constructor"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b14_JARClasspathLocation.listToplevelClassNamesForURI__ZipEntry.getName",
+  "tag": "url5a01f2c1d9_/b14",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 41,
+  "i2": 41,
+  "old": "",
+  "new": "import soot.AbstractJasminClass;\n",
+  "h": "2d6c30c2",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b14_JARClasspathLocation.listToplevelClassNamesForURI__ZipEntry.getName",
+  "tag": "url5a01f2c1d9_/b14",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 813,
+  "i2": 813,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] Root-cause trace for:\n          //   virtual_dispatch_empty_points_to_via_reflective_library_chain\n          // While analyzing the caller method `m`, SPARK registers the virtual call\n          // site `receiver.getName()` whose runtime receiver is a JarFile$JarFileEntry\n          // (a subtype of java.util.zip.ZipEntry). The concrete type only enters the\n          // abstract heap through a JDK chain rooted at URL.openConnection(), which\n          // dispatches on a URLStreamHandler created via Class.forName(<non-constant>)\n          // .newInstance(). DefaultReflectionModel cannot model the non-constant\n          // reflective instantiation, so the points-to set of `receiver` stays empty,\n          // addType()->VirtualCalls.resolve() never fires for it, and the\n          // receiver.getName() -> java.util.zip.ZipEntry.getName() edge is omitted.\n          {\n            Type rt = receiver.getType();\n            if (rt instanceof RefType && \"getName\".equals(iie.getMethodRef().getName())\n                && iie.getMethodRef().getParameterTypes().isEmpty()) {\n              FastHierarchy fhier = Scene.v().getOrMakeFastHierarchy();\n              RefType zipEntryType = RefType.v(\"java.util.zip.ZipEntry\");\n              if (fhier.canStoreType(rt, zipEntryType)) {\n                String retDesc = AbstractJasminClass.jasminDescriptorOf(iie.getMethodRef().getReturnType());\n                String callerFq = m.getDeclaringClass().getName() + \".\" + m.getName() + \"()\" + retDesc;\n                System.out.println(\"[UNSOUNDNESS] \"\n                    + \"virtual_dispatch_empty_points_to_via_reflective_library_chain\"\n                    + \" | caller=\" + callerFq\n                    + \" | site=\" + s);\n              }\n            }\n          }\n\n",
+  "h": "ef0de298",
+  "pat": [
+   "virtual_dispatch_empty_points_to_via_reflective_library_chain",
+   "virtual_dispatch_empty_points_to_via_reflective_library_chain"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b33_ClassPathManager$1.run__ClassWorld.newRealm",
+  "tag": "url5a01f2c1d9_/b33",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 838,
+  "i2": 838,
+  "old": "",
+  "new": "                      // [UNSOUNDNESS] privileged_action_anonymous_class_callback: fires while analyzing\n                      // the APPLICATION method (m, e.g. App.<init>) that calls\n                      // AccessController.doPrivileged(new PrivilegedAction(){...}). SPARK models the\n                      // static doPrivileged via its PRIVILEGED virtual-edge summary here and only wires\n                      // up arg0.run() as a GENERIC_FAKE callback. But the receiver of the in-body\n                      // virtual call inside that anonymous run() body is allocated and then stored into\n                      // / re-read from the enclosing instance's private field through a javac synthetic\n                      // accessor (access$NNN). The freshly allocated receiver's points-to does not\n                      // survive that round trip, so addType is never invoked for the in-body call site\n                      // and the deeper virtual edge (e.g. App$1.run() -> Helper.work(), or\n                      // ClassPathManager$1.run() -> ClassWorld.newRealm) is never built.\n                      if (virtualEdge.edgeType == Kind.PRIVILEGED\n                          && \"run\".equals(directTarget.targetMethod.methodName)\n                          && directTarget.targetMethod.parameterTypes.isEmpty()) {\n                        StringBuilder paramSb = new StringBuilder();\n                        for (int pi = 0; pi < m.getParameterCount(); pi++) {\n                          if (pi > 0) {\n                            paramSb.append(',');\n                          }\n                          paramSb.append(m.getParameterType(pi).toString());\n                        }\n                        String callerDesc = m.getDeclaringClass().getName() + \".\"\n                            + m.getName() + \"(\" + paramSb + \")\";\n                        System.out.println(\"[UNSOUNDNESS] \" + \"privileged_action_anonymous_class_callback\"\n                            + \" | caller=\" + callerDesc + \" | site=\" + s);\n                      }\n",
+  "h": "ca722dba",
+  "pat": [
+   "privileged_action_anonymous_class_callback",
+   "privileged_action_anonymous_class_callback"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b33_ClassPathManager$1.run__ClassWorld.newRealm",
+  "tag": "url5a01f2c1d9_/b33",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 879,
+  "i2": 879,
+  "old": "",
+  "new": "\n",
+  "h": "68b329da",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b49_Spawner.callInitMethods__Object.getClass",
+  "tag": "url5a01f2c1d9_/b49",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] reflection_indirect_instantiation: the receiver of this virtual call\n          // (e.g. java.lang.Object.getClass()) was produced by Class.newInstance(), whose result\n          // SPARK does not model when cg.spark types-for-invoke is disabled (default). The receiver\n          // local therefore has an EMPTY points-to set, so OnFlyCallGraphBuilder.addType() is never\n          // invoked for it and VirtualCalls.resolve() never runs for this site, dropping the edge.\n          if (iie instanceof VirtualInvokeExpr\n              && \"getClass\".equals(iie.getMethodRef().name())\n              && \"java.lang.Object\".equals(iie.getMethodRef().declaringClass().getName())) {\n            StringBuilder __caller = new StringBuilder(m.getDeclaringClass().getName()).append('.')\n                .append(m.getName()).append('(');\n            for (int __i = 0; __i < m.getParameterCount(); __i++) {\n              if (__i > 0) {\n                __caller.append(',');\n              }\n              __caller.append(m.getParameterType(__i).toString());\n            }\n            __caller.append(')');\n            System.out.println(\"[UNSOUNDNESS] \" + \"reflection_indirect_instantiation\" + \" | caller=\" + __caller\n                + \" | site=\" + s);\n          }\n",
+  "h": "c5d5eda9",
+  "pat": [
+   "reflection_indirect_instantiation",
+   "reflection_indirect_instantiation"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b50_ClassPathLocator.findInCurrentClassPath__ogger.fine",
+  "tag": "url5a01f2c1d9_/b50",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 82,
+  "i2": 82,
+  "old": "",
+  "new": "import soot.jimple.InstanceFieldRef;\n",
+  "h": "953803c7",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b50_ClassPathLocator.findInCurrentClassPath__ogger.fine",
+  "tag": "url5a01f2c1d9_/b50",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 300,
+  "i2": 300,
+  "old": "",
+  "new": "  }\n\n  // [UNSOUNDNESS] accessor: expose the virtual call sites registered for a receiver\n  // so the on-fly solver can report receivers whose points-to set never yields an\n  // AllocNode (e.g. fields initialized via unmodeled JDK factories).\n  public List<VirtualCallSite> virtualSitesForReceiver(Local receiver) {\n    return receiverToSites.get(receiver);\n",
+  "h": "20de4289",
+  "pat": [
+   "accessor"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b50_ClassPathLocator.findInCurrentClassPath__ogger.fine",
+  "tag": "url5a01f2c1d9_/b50",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 826,
+  "i2": 826,
+  "old": "",
+  "new": "            // [UNSOUNDNESS] virtual_dispatch_empty_points_to_via_jdk_factory:\n            // While analyzing the caller method `m` (the method that initializes the\n            // heap-typed receiver field), we process a static factory call\n            // `localTmp = Factory.make(...)` (e.g. java.util.logging.Logger.getLogger)\n            // whose returned reference is the ONLY value ever stored into an instance\n            // field of m's own class. The factory's concrete `new ...` allocation lives\n            // inside an internal JDK registry (e.g. java.util.logging.LogManager) that\n            // SPARK does not model: no AllocNode flows back through the factory's return\n            // into the field. The field's points-to set therefore stays empty, so when a\n            // later virtual call uses that field as its receiver, addType ->\n            // addVirtualEdge never fires and the virtual edge (e.g. Logger.fine) is\n            // silently missed. We emit here, keyed on the field-initializing method, so\n            // the caller is the enclosing <init> where the empty-points-to field is born.\n            if (ie instanceof StaticInvokeExpr\n                && s instanceof AssignStmt\n                && tgt.getReturnType() instanceof RefType) {\n              Value factoryTmp = ((AssignStmt) s).getLeftOp();\n              InstanceFieldRef storedField = null;\n              for (Unit u2 : b.getUnits()) {\n                Stmt s2 = (Stmt) u2;\n                if (s2 instanceof AssignStmt) {\n                  AssignStmt as2 = (AssignStmt) s2;\n                  if (as2.getLeftOp() instanceof InstanceFieldRef\n                      && as2.getRightOp().equivTo(factoryTmp)) {\n                    storedField = (InstanceFieldRef) as2.getLeftOp();\n                    break;\n                  }\n                }\n              }\n              // Only the field's declaring/initializing method (typically <init>) is the\n              // true root-cause site: that is where the empty-points-to receiver field is\n              // produced from the unmodeled JDK factory return value.\n              if (storedField != null\n                  && storedField.getField().getDeclaringClass() == m.getDeclaringClass()) {\n                StringBuilder callerSb = new StringBuilder();\n                callerSb.append(m.getDeclaringClass().getName()).append('.')\n                    .append(m.getName()).append('(');\n                List<Type> ptys = m.getParameterTypes();\n                for (int pi = 0; pi < ptys.size(); pi++) {\n                  if (pi > 0) {\n                    callerSb.append(',');\n                  }\n                  callerSb.append(ptys.get(pi).toString());\n                }\n                callerSb.append(')');\n                System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_empty_points_to_via_jdk_factory\"\n                    + \" | caller=\" + callerSb.toString()\n                    + \" | site=\" + s);\n              }\n            }\n",
+  "h": "af104fb9",
+  "pat": [
+   "virtual_dispatch_empty_points_to_via_jdk_factory",
+   "virtual_dispatch_empty_points_to_via_jdk_factory"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b281_PluginManagerImpl.addPluginsFrom__DiagnosisChannelDummyImpl.status",
+  "tag": "url5a01f2c1d9_/b281",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1083,
+  "i2": 1083,
+  "old": "",
+  "new": "        boolean addedNewInstanceEdge = false;\n",
+  "h": "cb2937cb",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b281_PluginManagerImpl.addPluginsFrom__DiagnosisChannelDummyImpl.status",
+  "tag": "url5a01f2c1d9_/b281",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1087,
+  "i2": 1087,
+  "old": "",
+  "new": "            addedNewInstanceEdge = true;\n",
+  "h": "ff7fa584",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b281_PluginManagerImpl.addPluginsFrom__DiagnosisChannelDummyImpl.status",
+  "tag": "url5a01f2c1d9_/b281",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1088,
+  "i2": 1088,
+  "old": "",
+  "new": "        }\n\n        if (!addedNewInstanceEdge) {\n          StringBuilder callerParams = new StringBuilder();\n          for (java.util.Iterator<soot.Type> it = source.getParameterTypes().iterator(); it.hasNext();) {\n            callerParams.append(it.next().toString());\n            if (it.hasNext()) {\n              callerParams.append(\", \");\n            }\n          }\n          String callerDesc = source.getDeclaringClass().getName() + \".\" + source.getName()\n              + \"(\" + callerParams.toString() + \")\";\n          System.out.println(\"[UNSOUNDNESS] \" + \"reflection_indirect_instantiation\" + \" | caller=\" + callerDesc\n              + \" | site=\" + s);\n",
+  "h": "ec0b0afb",
+  "pat": [
+   "reflection_indirect_instantiation"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b305_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "tag": "url5a01f2c1d9_/b305",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1083,
+  "i2": 1083,
+  "old": "",
+  "new": "        boolean boundConcreteType = false;\n",
+  "h": "b54996c5",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b305_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "tag": "url5a01f2c1d9_/b305",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1087,
+  "i2": 1087,
+  "old": "",
+  "new": "            boundConcreteType = true;\n",
+  "h": "b7b87390",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b305_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "tag": "url5a01f2c1d9_/b305",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1088,
+  "i2": 1088,
+  "old": "",
+  "new": "        }\n\n        // [UNSOUNDNESS] virtual_dispatch_empty_pointsto_via_reflective_object_flow:\n        // SPARK's DefaultReflectionModel has no way to resolve the concrete type returned by a\n        // Class.newInstance() reflective call unless the target class was registered as a dynamic\n        // class. Here `source` (the method making the reflective call) gets NO concrete allocation\n        // edge for the object returned by newInstance(), so that returned object -- and any object\n        // it flows into (e.g. the ArrayList field reached through a later virtual dispatch) -- has an\n        // EMPTY points-to set. Consequently OnFlyCallGraphBuilder.addType() is never invoked with the\n        // concrete type for the downstream receiver, VirtualCalls.resolve() never binds the missed\n        // callee, and the virtual/interface edge is omitted. This is the root-cause point of the\n        // reflective object-flow unsoundness.\n        if (!boundConcreteType) {\n          String caller = source.getDeclaringClass().getName() + \".\" + source.getName()\n              + soot.AbstractJasminClass.jasminDescriptorOf(source.makeRef());\n          System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_empty_pointsto_via_reflective_object_flow\"\n              + \" | caller=\" + caller + \" | site=\" + s);\n",
+  "h": "ffb3709c",
+  "pat": [
+   "virtual_dispatch_empty_pointsto_via_reflective_object_flow",
+   "virtual_dispatch_empty_pointsto_via_reflective_object_flow"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8/Soot/SPARK/b129_OrderbookTestRunner.run__NoSuchMethodError.<init>",
+  "tag": "url708d477f92_/b129",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 920,
+  "i2": 920,
+  "old": "",
+  "new": "        // [UNSOUNDNESS] SPARK derives edges only from explicit invoke/NewExpr Jimple in the caller's body.\n        // When an invokevirtual/invokespecial/invokeinterface references a method that does not actually\n        // resolve in the receiver class (stale/mismatched .class on the classpath), the JVM synthesizes and\n        // constructs a java.lang.NoSuchMethodError at link time. No NewExpr / invokespecial <init> for the\n        // error exists in this body, so SPARK never models the VM-synthesized linkage-error construction and\n        // misses the caller -> NoSuchMethodError.<init> edge.\n        if (ie instanceof InstanceInvokeExpr) {\n          boolean resolvesInReceiver = false;\n          SootClass recvCls = methodRef.getDeclaringClass();\n          if (recvCls != null) {\n            resolvesInReceiver = recvCls.declaresMethod(methodRef.getSubSignature().getString());\n            SootClass sc = recvCls;\n            while (!resolvesInReceiver && sc != null && sc.hasSuperclass()) {\n              sc = sc.getSuperclass();\n              if (sc.declaresMethod(methodRef.getSubSignature().getString())) {\n                resolvesInReceiver = true;\n              }\n            }\n          }\n          if (!resolvesInReceiver) {\n            String callerSig = source.getDeclaringClass().getName() + \".\" + source.getName() + \"()\";\n            System.out.println(\"[UNSOUNDNESS] \" + \"jvm_synthesized_linkage_error_implicit_construction\"\n                + \" | caller=\" + callerSig + \" | site=\" + s);\n          }\n        }\n",
+  "h": "d3685f74",
+  "pat": [
+   "derives",
+   "jvm_synthesized_linkage_error_implicit_construction"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/Soot/SPARK/b7_EMFPlugin.<clinit>__NoClassDefFoundError.<init>",
+  "tag": "url70997c83aa_/b7",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 943,
+  "i2": 943,
+  "old": "",
+  "new": "          // For a static invoke the ONLY implicit edges synthesized are CLINIT edges. When the\n          // declaring class of the static target is a phantom (unresolved on the classpath), the JVM\n          // would raise an implicit LinkageError (NoClassDefFoundError) and construct it during\n          // failed resolution at this site. There is no Kind/branch in Soot that models that\n          // VM-constructed error, so the edge to NoClassDefFoundError.<init> is never synthesized.\n          if (cl.isPhantom()) {\n            System.out.println(\"[UNSOUNDNESS] \" + \"implicit_jvm_linkage_error_no_invoke_bytecode\"\n                + \" | caller=\" + source.getDeclaringClass().getName() + \".\" + source.getName() + \"()\"\n                + \" | site=\" + s);\n          }\n",
+  "h": "269d3ed6",
+  "pat": [
+   "implicit_jvm_linkage_error_no_invoke_bytecode"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/Soot/SPARK/b386_EMFPlugin.<clinit>__Throwable.initCause",
+  "tag": "url70997c83aa_/b386",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 827,
+  "i2": 827,
+  "old": "",
+  "new": "            if (ie instanceof StaticInvokeExpr) {\n              // Static invoke: only the declared target reference is resolved here. If the\n              // declared class fails to link at runtime (e.g. absent from the classpath), the\n              // JVM constructs a NoClassDefFoundError and implicitly chains its cause via\n              // java.lang.Throwable.initCause. Soot/SPARK has no model for such JVM-internal\n              // exception cause-chaining edges, so that implicit edge from this call site is missed.\n              StringBuilder unsoundnessParams = new StringBuilder();\n              for (int pi = 0; pi < m.getParameterCount(); pi++) {\n                if (pi > 0) {\n                  unsoundnessParams.append(\",\");\n                }\n                unsoundnessParams.append(m.getParameterType(pi).toString());\n              }\n              String unsoundnessCaller =\n                  m.getDeclaringClass().getName() + \".\" + m.getName() + \"(\" + unsoundnessParams.toString() + \")\";\n              System.out.println(\"[UNSOUNDNESS] \" + \"native_jvm_implicit_exception_chaining\" + \" | caller=\" + unsoundnessCaller + \" | site=\" + s);\n            }\n",
+  "h": "64c61176",
+  "pat": [
+   "native_jvm_implicit_exception_chaining"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/Soot/SPARK/b216_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.enumClass",
+  "tag": "urlac20d257ff_/b216",
+  "file": "main/java/soot/jimple/spark/solver/OnFlyCallGraph.java",
+  "op": "insert",
+  "i1": 166,
+  "i2": 166,
+  "old": "",
+  "new": "      final boolean[] sawAllocNode = { false };\n",
+  "h": "8a586ecf",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/Soot/SPARK/b216_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.enumClass",
+  "tag": "urlac20d257ff_/b216",
+  "file": "main/java/soot/jimple/spark/solver/OnFlyCallGraph.java",
+  "op": "insert",
+  "i1": 169,
+  "i2": 169,
+  "old": "",
+  "new": "            sawAllocNode[0] = true;\n",
+  "h": "ea4ed96a",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/Soot/SPARK/b216_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.enumClass",
+  "tag": "urlac20d257ff_/b216",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 813,
+  "i2": 813,
+  "old": "",
+  "new": "          // [UNSOUNDNESS] dynamic_proxy_annotation_accessor.\n          // While analyzing the caller method `m`, this interface-invoke has a receiver whose\n          // static type is a RUNTIME-retained annotation interface. At runtime such a receiver is\n          // a JDK-synthesized dynamic proxy (com.sun.proxy.$ProxyN) produced by\n          // Proxy.newProxyInstance inside sun.reflect.annotation.AnnotationParser when the\n          // annotation element is materialized. SPARK only derives virtual-call targets from\n          // concrete AllocNodes in the receiver's points-to set and has NO model that allocates\n          // such a proxy AllocNode (nor models annotation-element reads). Therefore the points-to\n          // set of `receiver` stays empty for the proxy type, addType is never invoked for\n          // com.sun.proxy.$ProxyN, the accessor invoke is never resolved, and the edge\n          // (m -> $ProxyN.<accessor>) is omitted from the static call graph.\n          if (receiver.getType() instanceof RefType) {\n            SootClass rcvrClass = ((RefType) receiver.getType()).getSootClass();\n            if (rcvrClass.isInterface() && soot.Modifier.isAnnotation(rcvrClass.getModifiers())) {\n              String caller = m.getDeclaringClass().getName() + \".\" + m.getName()\n                  + soot.AbstractJasminClass.jasminDescriptorOf(m.makeRef());\n              System.out.println(\"[UNSOUNDNESS] \" + \"dynamic_proxy_annotation_accessor\"\n                  + \" | caller=\" + caller\n                  + \" | site=\" + s);\n            }\n          }\n\n",
+  "h": "6b52cc43",
+  "pat": [
+   "dynamic_proxy_annotation_accessor",
+   "dynamic_proxy_annotation_accessor"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b35_ocalCache$Segment.clear__ocalCache$StrongValueReference.isActive",
+  "tag": "urlbf4fd38f68_/b35",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "\n          // [UNSOUNDNESS] virtual_dispatch_through_unmodeled_native_container\n          // The receiver of this virtual/interface call was read straight out of an\n          // Unsafe-backed container (e.g. AtomicReferenceArray.get / ConcurrentHashMap):\n          // those element get/set natives (sun.misc.Unsafe.getObjectVolatile /\n          // putObjectVolatile) are not modeled by SPARK -- only Unsafe.allocateInstance is.\n          // Consequently the concrete object stored into the container never flows back to\n          // this receiver local, its points-to set stays empty, addType() is never invoked\n          // for it, and no virtual edge is built at this site (staticCalleesAtSite == []).\n          // We log here, while analysing the *caller* method m, at the exact missed call site.\n          if (iie.getMethodRef() != null) {\n            // Does the *caller* method m read a reference out of an Unsafe-backed\n            // container? The element get/set of these containers is implemented via the\n            // unmodeled sun.misc.Unsafe.getObjectVolatile/putObjectVolatile natives, so\n            // the object stored into the container never flows to the receiver read out of\n            // it. The receiver local of this interface/virtual call therefore has an empty\n            // points-to set and the edge is missed.\n            boolean readsFromUnmodeledContainer = false;\n            for (final Unit du : b.getUnits()) {\n              if (du instanceof AssignStmt) {\n                Value rhsVal = ((AssignStmt) du).getRightOp();\n                if (rhsVal instanceof InstanceInvokeExpr) {\n                  InstanceInvokeExpr rhs = (InstanceInvokeExpr) rhsVal;\n                  if (rhs.getMethodRef() != null) {\n                    String container = rhs.getMethodRef().getDeclaringClass().getName();\n                    String getter = rhs.getMethodRef().getName();\n                    if ((container.equals(\"java.util.concurrent.atomic.AtomicReferenceArray\")\n                        || container.equals(\"java.util.concurrent.atomic.AtomicReference\")\n                        || container.equals(\"java.util.concurrent.ConcurrentHashMap\"))\n                        && (getter.equals(\"get\") || getter.equals(\"getPlain\")\n                            || getter.equals(\"getAcquire\") || getter.equals(\"getOpaque\"))) {\n                      readsFromUnmodeledContainer = true;\n                      break;\n                    }\n                  }\n                }\n              }\n            }\n            if (readsFromUnmodeledContainer\n                && receiver.getType() instanceof RefType\n                && ((RefType) receiver.getType()).getSootClass() != null\n                && (((RefType) receiver.getType()).getSootClass().isInterface()\n                    || ((RefType) receiver.getType()).getSootClass().isAbstract())) {\n              String callerDesc = m.getDeclaringClass().getName() + \".\" + m.getName() + \"()\";\n              System.out.println(\"[UNSOUNDNESS] \"\n                  + \"virtual_dispatch_through_unmodeled_native_container\"\n                  + \" | caller=\" + callerDesc + \" | site=\" + s);\n            }\n          }\n\n",
+  "h": "20f63eaf",
+  "pat": [
+   "virtual_dispatch_through_unmodeled_native_container",
+   "virtual_dispatch_through_unmodeled_native_container"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b95_Striped64$1.run__Field.get",
+  "tag": "urlbf4fd38f68_/b95",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 782,
+  "i2": 782,
+  "old": "",
+  "new": "    // ROOT CAUSE (reflection via unmodeled native getDeclaredFields): while analyzing the\n    // application caller method `m`, SPARK records this virtual call site whose receiver is an\n    // element of the Field[] returned by Class.getDeclaredFields(). That array is produced by the\n    // native getDeclaredFields0(boolean), for which SPARK has NO model, so the elements receive no\n    // abstract object and the receiver's points-to set stays empty. Because handleVarNode() skips\n    // VarNodes with an empty new-p2set, OnFlyCallGraph.updatedNode -> addType -> VirtualCalls.resolve\n    // is never driven for this site, and no java.lang.reflect.Field.get edge is ever added from the\n    // caller. We emit the report here, in the caller's analysis context, restricted to reflective\n    // Field call sites so it only fires for this pattern.\n    if (iie != null && \"java.lang.reflect.Field\".equals(iie.getMethodRef().getDeclaringClass().getName())) {\n      System.out.println(\"[UNSOUNDNESS] \" + \"reflection_via_unmodeled_native_getDeclaredFields\"\n          + \" | caller=\" + m.getDeclaringClass().getName() + \".\" + m.getName() + \"()\"\n          + \" | site=\" + s);\n    }\n",
+  "h": "41c116be",
+  "pat": [
+   "reflection_via_unmodeled_native_get"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b191_JFactory.or_rec__JFactory.LEVEL",
+  "tag": "urlbf4fd38f68_/b191",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 811,
+  "i2": 811,
+  "old": "",
+  "new": "          if (iie instanceof SpecialInvokeExpr) {\n            StringBuilder uns_params = new StringBuilder();\n            for (java.util.Iterator<Type> uns_pIt = m.getParameterTypes().iterator(); uns_pIt.hasNext();) {\n              uns_params.append(uns_pIt.next().toString());\n              if (uns_pIt.hasNext()) {\n                uns_params.append(\",\");\n              }\n            }\n            String uns_caller = m.getDeclaringClass().getName() + \".\" + m.getName() + \"(\" + uns_params + \")\";\n            System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_special_invoke_pointsto_driven\" + \" | caller=\" + uns_caller + \" | site=\" + s);\n          }\n",
+  "h": "6ec41430",
+  "pat": [
+   "virtual_dispatch_special_invoke_pointsto_driven"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b252_ocalCache.<init>__CacheBuilder$2.get",
+  "tag": "urlbf4fd38f68_/b252",
+  "file": "main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java",
+  "op": "insert",
+  "i1": 145,
+  "i2": 145,
+  "old": "",
+  "new": "        // [UNSOUNDNESS] virtual_dispatch_synthetic_bridge_method: SPARK collapses a covariant\n        // method and its synthetic bridge into the single most-specific concrete target. When the\n        // receiver type declares a synthetic bridge method whose return type equals the callee's\n        // declared return type, but resolveNonSpecial picked a DIFFERENT (covariant) method, the\n        // synthetic bridge target the JVM actually dispatches to first is silently dropped.\n        if (container != null && !target.getReturnType().equals(callee.getReturnType())) {\n          SootClass recvClass = ((RefType) t).getSootClass();\n          for (SootMethod m : recvClass.getMethodsByNameAndParamCount(callee.getName(),\n              callee.getParameterTypes().size())) {\n            if (m != target && (m.getModifiers() & soot.Modifier.VOLATILE) != 0\n                && m.getParameterTypes().equals(callee.getParameterTypes())\n                && m.getReturnType().equals(callee.getReturnType())) {\n              StringBuilder callerSb = new StringBuilder();\n              callerSb.append(container.getDeclaringClass().getName()).append('.')\n                  .append(container.getName()).append('(');\n              List<Type> cps = container.getParameterTypes();\n              for (int i = 0; i < cps.size(); i++) {\n                if (i > 0) {\n                  callerSb.append(',');\n                }\n                callerSb.append(cps.get(i).toString());\n              }\n              callerSb.append(')');\n              System.out.println(\"[UNSOUNDNESS] \" + \"virtual_dispatch_synthetic_bridge_method\"\n                  + \" | caller=\" + callerSb.toString() + \" | site=\" + callee.toString());\n              break;\n            }\n          }\n        }\n",
+  "h": "ea7b02cd",
+  "pat": [
+   "virtual_dispatch_synthetic_bridge_method",
+   "virtual_dispatch_synthetic_bridge_method"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b324_BddCacheHavannah$1.onRemoval__RemovalNotification.getValue",
+  "tag": "urlbf4fd38f68_/b324",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 41,
+  "i2": 41,
+  "old": "",
+  "new": "import soot.AbstractJasminClass;\n",
+  "h": "2d6c30c2",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b324_BddCacheHavannah$1.onRemoval__RemovalNotification.getValue",
+  "tag": "urlbf4fd38f68_/b324",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 924,
+  "i2": 924,
+  "old": "",
+  "new": "              // [UNSOUNDNESS] The reflective java.lang.reflect.Method.invoke() site inside this\n              // application method (e.g. Box.put, which publishes its payload ONLY via the\n              // reflectively-resolved sun.misc.Unsafe.compareAndSwapObject/putObject) is the point\n              // where the points-to flow is severed: SPARK's reflection model adds NO points-to\n              // edge from the invoked Unsafe op's argument to the destination field, so the element\n              // stored by the producer never reaches the consumer's read. The downstream effect is\n              // an EMPTY points-to set for the receiver flowing into the listener, so the monomorphic\n              // virtual call (Event.getValue / RemovalNotification.getValue) resolves to ZERO callees.\n              if (!source.getDeclaringClass().isJavaLibraryClass()) {\n                System.out.println(\"[UNSOUNDNESS] \" + \"empty_points_to_receiver_via_unmodeled_unsafe_concurrent_queue\"\n                    + \" | caller=\" + source.getDeclaringClass().getName() + \".\" + source.getName()\n                        + AbstractJasminClass.jasminDescriptorOf(source.makeRef())\n                    + \" | site=\" + s);\n              }\n",
+  "h": "118e6a3e",
+  "pat": [
+   "reflective",
+   "empty_points_to_receiver_via_unmodeled_unsafe_concurrent_queue"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/javacc-5.0/Soot/SPARK/b37_NfaState.DumpMoveNfa__ArrayIndexOutOfBoundsException.<init>",
+  "tag": "javacc-5.0/b37",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 978,
+  "i2": 978,
+  "old": "",
+  "new": "      // [UNSOUNDNESS] An array store/load (ArrayRef) inside an AssignStmt can implicitly throw\n      // ArrayIndexOutOfBoundsException at runtime, whose <init> the JVM invokes. There is no\n      // invokespecial / NewExpr for it in Jimple, so this caller-analysis loop never synthesizes\n      // an edge to ArrayIndexOutOfBoundsException.<init> -> the implicit-exception edge is omitted.\n      if (s.containsArrayRef()) {\n        StringBuilder __unsoundCaller = new StringBuilder();\n        __unsoundCaller.append(source.getDeclaringClass().getName()).append('.').append(source.getName()).append('(');\n        List<Type> __unsoundParams = source.getParameterTypes();\n        for (int __i = 0; __i < __unsoundParams.size(); __i++) {\n          if (__i > 0) {\n            __unsoundCaller.append(',');\n          }\n          __unsoundCaller.append(__unsoundParams.get(__i).toString());\n        }\n        __unsoundCaller.append(')');\n        System.out.println(\"[UNSOUNDNESS] \" + \"implicit_jvm_exception_constructor\" + \" | caller=\" + __unsoundCaller.toString() + \" | site=\" + s);\n      }\n",
+  "h": "2cc6ba3b",
+  "pat": [
+   "inside",
+   "implicit_jvm_exception_constructor"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b187_ObjectFactory.findClassLoader__Class.getClassLoader",
+  "tag": "nekohtml-1.9.1/b187",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 931,
+  "i2": 931,
+  "old": "",
+  "new": "            // Class.forName(...) whose argument is a Local (a method parameter/variable, not a\n            // direct StringConstant) -- exactly the shape of javac's synthetic class$() helper.\n            // SPARK's reflection model materialises NO concrete java.lang.Class allocation node\n            // for this Local-argument case, so the returned java.lang.Class value has an EMPTY\n            // points-to set. Consequently OnFlyCallGraphBuilder.addType never fires for any\n            // virtual call whose receiver is that Class value (e.g. getClassLoader()), and the\n            // virtual edge is omitted -- while we are analysing this enclosing caller `source`\n            // (the method that owns this forName call site).\n            if (\"java.lang.Class forName(java.lang.String)\".equals(methodRef.getSubSignature().getString())\n                && ie.getArgCount() == 1 && (ie.getArg(0) instanceof Local)) {\n              System.out.println(\"[UNSOUNDNESS] \" + \"reflection_empty_pts_receiver_virtual_dispatch_missed\"\n                  + \" | caller=\" + source.getDeclaringClass().getName() + \".\" + source.getName()\n                  + soot.AbstractJasminClass.jasminDescriptorOf(source.makeRef())\n                  + \" | site=\" + s.toString());\n            }\n",
+  "h": "beff3196",
+  "pat": [
+   "reflection_empty_pts_receiver_virtual_dispatch_missed"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b266_HTMLDocumentImpl.createElement__Constructor.newInstance",
+  "tag": "nekohtml-1.9.1/b266",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1104,
+  "i2": 1104,
+  "old": "",
+  "new": "        if (Scene.v().dynamicClasses().isEmpty()) {\n          StringBuilder __unsoundParams = new StringBuilder();\n          for (int __i = 0; __i < source.getParameterCount(); __i++) {\n            if (__i > 0) {\n              __unsoundParams.append(\",\");\n            }\n            __unsoundParams.append(source.getParameterType(__i).toString());\n          }\n          String __unsoundCaller = source.getDeclaringClass().getName() + \".\" + source.getName()\n              + \"(\" + __unsoundParams.toString() + \")\";\n          System.out.println(\"[UNSOUNDNESS] \" + \"reflection_constructor_newInstance\" + \" | caller=\" + __unsoundCaller\n              + \" | site=\" + s);\n        }\n",
+  "h": "3ae2721e",
+  "pat": [
+   "reflection_constructor_new"
+  ]
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b323_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString",
+  "tag": "nekohtml-1.9.1/b323",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1083,
+  "i2": 1083,
+  "old": "",
+  "new": "        boolean addedNewInstanceEdge = false;\n",
+  "h": "cb2937cb",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b323_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString",
+  "tag": "nekohtml-1.9.1/b323",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1087,
+  "i2": 1087,
+  "old": "",
+  "new": "            addedNewInstanceEdge = true;\n",
+  "h": "ff7fa584",
+  "pat": []
+ },
+ {
+  "rep": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b323_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString",
+  "tag": "nekohtml-1.9.1/b323",
+  "file": "main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java",
+  "op": "insert",
+  "i1": 1088,
+  "i2": 1088,
+  "old": "",
+  "new": "        }\n\n        if (!addedNewInstanceEdge) {\n          String __callerDesc = source.getDeclaringClass().getName() + \".\" + source.getName() + \"(\"\n              + source.getParameterTypes().toString().replace(\"[\", \"\").replace(\"]\", \"\") + \")\";\n          System.out.println(\"[UNSOUNDNESS] \" + \"reflection_service_provider_indirect_instantiation\"\n              + \" | caller=\" + __callerDesc + \" | site=\" + s);\n",
+  "h": "63e28957",
+  "pat": [
+   "reflection_service_provider_indirect_instantiation"
+  ]
+ }
+]

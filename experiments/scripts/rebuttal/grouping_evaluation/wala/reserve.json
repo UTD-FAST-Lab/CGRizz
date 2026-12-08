@@ -1,0 +1,985 @@
+{
+ "b11_Excluder.excludeField__Field.getModifiers": [
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b475_StreamerFieldInfo.write__Field.get",
+   "boundary_index": 475,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b122_ReflectiveTypeAdapterFactory$BoundField.get__AccessibleObject.setAccessible",
+   "boundary_index": 122,
+   "cross_program": false
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b59_ReflectiveTypeAdapterFactory$BoundField.get__Field.get",
+   "boundary_index": 59,
+   "cross_program": false
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b446_StreamerFieldInfo.getName__Field.getName",
+   "boundary_index": 446,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b255_ReflectiveTypeAdapterFactory$Adapter.getBoundFields__AccessibleObject.setAccessible",
+   "boundary_index": 255,
+   "cross_program": false
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b82_StreamerFieldInfo.write__Field.getFloat",
+   "boundary_index": 82,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b222_StreamerFieldInfo.<init>__AccessibleObject.isAnnotationPresent",
+   "boundary_index": 222,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b79_ReflectiveTypeAdapterFactory$Adapter.getBoundFields__Field.getGenericType",
+   "boundary_index": 79,
+   "cross_program": false
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b457_StreamerFieldInfo.<init>__Field.getAnnotation",
+   "boundary_index": 457,
+   "cross_program": true
+  },
+  {
+   "program": "nekohtml-1.9.14",
+   "bench": "xcorpus",
+   "boundary_id": "b221_HTMLConfiguration.<clinit>__Field.get",
+   "boundary_index": 221,
+   "cross_program": true
+  },
+  {
+   "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "bench": "njr",
+   "boundary_id": "b482_Excluder.excludeField__Field.getModifiers",
+   "boundary_index": 482,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b352_StreamerFieldInfo.write__Field.getInt",
+   "boundary_index": 352,
+   "cross_program": true
+  },
+  {
+   "program": "fitjava-1.1",
+   "bench": "xcorpus",
+   "boundary_id": "b99_TypeAdapter$FloatAdapter.set__Field.setFloat",
+   "boundary_index": 99,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b316_StreamerFieldInfo.<init>__Field.getAnnotation",
+   "boundary_index": 316,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b264_ReflectiveTypeAdapterFactory.checkFieldSerialialbe__Field.getType",
+   "boundary_index": 264,
+   "cross_program": false
+  },
+  {
+   "program": "nekohtml-1.9.14",
+   "bench": "xcorpus",
+   "boundary_id": "b294_DOMSerializerImpl._getXmlVersion__Method.invoke",
+   "boundary_index": 294,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b336_StreamerFieldInfo.write__Field.get",
+   "boundary_index": 336,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b264_StreamerClassInfo.resolveDependencies__Field.getModifiers",
+   "boundary_index": 264,
+   "cross_program": true
+  },
+  {
+   "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "bench": "njr",
+   "boundary_id": "b71_Excluder.excludeField__Field.getType",
+   "boundary_index": 71,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b184_StreamerFieldInfo.<init>__Field.getType",
+   "boundary_index": 184,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b163_ReflectUtil.extractNamespaces__Field.getAnnotation",
+   "boundary_index": 163,
+   "cross_program": false
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b168_Test$2.translateName__Field.getName",
+   "boundary_index": 168,
+   "cross_program": false
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b368_StreamerFieldInfo.write__Field.getDouble",
+   "boundary_index": 368,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b464_StreamerFieldInfo.write__Field.getBoolean",
+   "boundary_index": 464,
+   "cross_program": true
+  },
+  {
+   "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "bench": "njr",
+   "boundary_id": "b399_ReflectiveTypeAdapterFactory$1.read__Field.set",
+   "boundary_index": 399,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b67_ReflectiveTypeAdapterFactory$BoundField.<init>__Field.getAnnotation",
+   "boundary_index": 67,
+   "cross_program": false
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b84_Test$2.translateName__Field.getAnnotation",
+   "boundary_index": 84,
+   "cross_program": false
+  },
+  {
+   "program": "fitjava-1.1",
+   "bench": "xcorpus",
+   "boundary_id": "b311_TypeAdapter$IntAdapter.set__Field.setInt",
+   "boundary_index": 311,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b348_ReflectiveTypeAdapterFactory$BoundField.<init>__Field.getAnnotation",
+   "boundary_index": 348,
+   "cross_program": false
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b220_Excluder.excludeField__Field.getType",
+   "boundary_index": 220,
+   "cross_program": false
+  },
+  {
+   "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "bench": "njr",
+   "boundary_id": "b430_ReflectiveTypeAdapterFactory$1.write__Field.get",
+   "boundary_index": 430,
+   "cross_program": true
+  },
+  {
+   "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "bench": "njr",
+   "boundary_id": "b366_FieldNamingPolicy$1.translateName__Field.getName",
+   "boundary_index": 366,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b74_ReflectiveTypeAdapterFactory$BoundField.<init>__Field.getAnnotation",
+   "boundary_index": 74,
+   "cross_program": false
+  },
+  {
+   "program": "fitjava-1.1",
+   "bench": "xcorpus",
+   "boundary_id": "b328_TypeAdapter.on__Field.getType",
+   "boundary_index": 328,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b24_Excluder.excludeField__Field.getAnnotation",
+   "boundary_index": 24,
+   "cross_program": false
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b77_Test$2.translateName__Field.getName",
+   "boundary_index": 77,
+   "cross_program": false
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b408_StreamerFieldInfo.write__Field.get",
+   "boundary_index": 408,
+   "cross_program": true
+  },
+  {
+   "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "bench": "njr",
+   "boundary_id": "b183_Excluder.excludeField__Field.isSynthetic",
+   "boundary_index": 183,
+   "cross_program": true
+  },
+  {
+   "program": "fitjava-1.1",
+   "bench": "xcorpus",
+   "boundary_id": "b169_TypeAdapter.set__Field.set",
+   "boundary_index": 169,
+   "cross_program": true
+  }
+ ],
+ "b317_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator": [
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b132_Excluder.excludeClass__Class.getAnnotation",
+   "boundary_index": 132,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b353_StreamerFieldInfo.<init>__Class.getComponentType",
+   "boundary_index": 353,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b387_StreamerFieldInfo.write__Enum.ordinal",
+   "boundary_index": 387,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b151_StreamerClassInfo.getVersion__$Proxy1.version",
+   "boundary_index": 151,
+   "cross_program": true
+  },
+  {
+   "program": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+   "bench": "njr",
+   "boundary_id": "b98_DOMConfigurator.doConfigure__Class.getName",
+   "boundary_index": 98,
+   "cross_program": true
+  },
+  {
+   "program": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+   "bench": "njr",
+   "boundary_id": "b167_DOMConfigurator$1.parse__DocumentBuilder.parse",
+   "boundary_index": 167,
+   "cross_program": true
+  },
+  {
+   "program": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+   "bench": "njr",
+   "boundary_id": "b128_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+   "boundary_index": 128,
+   "cross_program": true
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b370_StandardLevel.getStandardLevel__StandardLevel.intLevel",
+   "boundary_index": 370,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b68_Test$2.translateName__String.substring",
+   "boundary_index": 68,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b365_Excluder.isAnonymousOrLocal__Class.isLocalClass",
+   "boundary_index": 365,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b125_Excluder.isAnonymousOrLocal__Class.isAnonymousClass",
+   "boundary_index": 125,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b303_CollectionTypeAdapterFactory$Adapter.write__ArrayList$Itr.hasNext",
+   "boundary_index": 303,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b158_StreamerClassInfo.getName__String.length",
+   "boundary_index": 158,
+   "cross_program": true
+  },
+  {
+   "program": "javacc-5.0",
+   "bench": "xcorpus",
+   "boundary_id": "b92_Options.getGrammarEncoding__Properties.getProperty",
+   "boundary_index": 92,
+   "cross_program": true
+  },
+  {
+   "program": "url8af84d296f_mrcosta_gantt_generator_tgz-pJ8-org_gantt_generator_mrcpsp_RunJ8",
+   "bench": "njr",
+   "boundary_id": "b52_TaskTreeView.adjustmentValueChanged__TaskTreeUI.setHorizonScrollOffset",
+   "boundary_index": 52,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b246_TObject.write__$Proxy1.version",
+   "boundary_index": 246,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b147_Test$2.translateName__String.substring",
+   "boundary_index": 147,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b199_StreamerFieldInfo.<init>__Class.isArray",
+   "boundary_index": 199,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b60_StreamerClassInfo.getName__$Proxy1.className",
+   "boundary_index": 60,
+   "cross_program": true
+  }
+ ],
+ "b0_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents": [
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b206_AbstractLogger.logIfEnabled__SimpleLogger.isEnabled",
+   "boundary_index": 206,
+   "cross_program": false
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b300_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents",
+   "boundary_index": 300,
+   "cross_program": false
+  },
+  {
+   "program": "javacc-5.0",
+   "bench": "xcorpus",
+   "boundary_id": "b156_Assert.assertEquals__String.equals",
+   "boundary_index": 156,
+   "cross_program": true
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b375_ConfigFile.write__MarshallerImpl.setProperty",
+   "boundary_index": 375,
+   "cross_program": false
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b235_ConfigBassReal4.initMapMidiToPhaseShift__AbstractLogger.info",
+   "boundary_index": 235,
+   "cross_program": false
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b205_ConfigDrums.initMapPhaseShiftToEof__AbstractLogger.info",
+   "boundary_index": 205,
+   "cross_program": false
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b82_ConfigBassReal5.initMapMidiToPhaseShift__AbstractLogger.info",
+   "boundary_index": 82,
+   "cross_program": false
+  },
+  {
+   "program": "url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8",
+   "bench": "njr",
+   "boundary_id": "b15_StaticImport.exportItems__JAXBContextImpl.createMarshaller",
+   "boundary_index": 15,
+   "cross_program": true
+  },
+  {
+   "program": "url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8",
+   "bench": "njr",
+   "boundary_id": "b171_StaticImport.exportItems__MarshallerImpl.setProperty",
+   "boundary_index": 171,
+   "cross_program": true
+  },
+  {
+   "program": "url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8",
+   "bench": "njr",
+   "boundary_id": "b32_StaticImport.staticExportSets__JAXBContextImpl.createMarshaller",
+   "boundary_index": 32,
+   "cross_program": true
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b229_ConfigStrings.initMapPhaseShiftToEof__AbstractLogger.info",
+   "boundary_index": 229,
+   "cross_program": false
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b389_ConfigGuitarReal6.initMapMidiToPhaseShift__AbstractLogger.info",
+   "boundary_index": 389,
+   "cross_program": false
+  },
+  {
+   "program": "url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8",
+   "bench": "njr",
+   "boundary_id": "b315_StaticImport.staticExportSets__MarshallerImpl.setProperty",
+   "boundary_index": 315,
+   "cross_program": true
+  },
+  {
+   "program": "url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8",
+   "bench": "njr",
+   "boundary_id": "b332_StaticImport.staticExportSets__AbstractMarshallerImpl.marshal",
+   "boundary_index": 332,
+   "cross_program": true
+  },
+  {
+   "program": "url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8",
+   "bench": "njr",
+   "boundary_id": "b4_CalendarParser.parse__SAXParserFactoryImpl.newSAXParser",
+   "boundary_index": 4,
+   "cross_program": true
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b186_ConfigFile.write__AbstractMarshallerImpl.marshal",
+   "boundary_index": 186,
+   "cross_program": false
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b326_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents",
+   "boundary_index": 326,
+   "cross_program": false
+  },
+  {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b333_ConfigDrums.initMapMidiToPhaseShift__AbstractLogger.info",
+   "boundary_index": 333,
+   "cross_program": false
+  },
+  {
+   "program": "javacc-5.0",
+   "bench": "xcorpus",
+   "boundary_id": "b157_OptionsTest.testDefaults__Hashtable.get",
+   "boundary_index": 157,
+   "cross_program": true
+  }
+ ],
+ "b25_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey": [
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b171_ocalCache$Segment.expand__ocalCache$StrongEntry.getHash",
+   "boundary_index": 171,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b243_ocalCache$Segment.enqueueNotification__ocalCache$StrongEntry.getValueReference",
+   "boundary_index": 243,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b77_ocalCache$Segment.expand__ocalCache$StrongEntry.getNext",
+   "boundary_index": 77,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b283_ocalCache$Segment.expand__ocalCache$StrongEntry.getNext",
+   "boundary_index": 283,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b50_ocalCache$Segment.put__ocalCache$StrongEntry.getHash",
+   "boundary_index": 50,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b228_ocalCache$Segment.get__ocalCache$StrongEntry.getKey",
+   "boundary_index": 228,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b237_ocalCache$Segment.clear__ocalCache$StrongEntry.getNext",
+   "boundary_index": 237,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b404_ocalCache$EntryFactory.copyEntry__ocalCache$StrongEntry.getHash",
+   "boundary_index": 404,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b416_ocalCache$Segment.enqueueNotification__ocalCache$StrongEntry.getKey",
+   "boundary_index": 416,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b334_ocalCache$Segment.enqueueNotification__ocalCache$StrongEntry.getHash",
+   "boundary_index": 334,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b76_ocalCache$Segment.getEntry__ocalCache$StrongEntry.getNext",
+   "boundary_index": 76,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b277_ocalCache$Segment.put__ocalCache$StrongEntry.getKey",
+   "boundary_index": 277,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b366_ocalCache$Segment.get__ocalCache$StrongEntry.getValueReference",
+   "boundary_index": 366,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b343_ocalCache$Segment.clear__ocalCache$StrongEntry.getValueReference",
+   "boundary_index": 343,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b417_ocalCache$Segment.getEntry__ocalCache$StrongEntry.getKey",
+   "boundary_index": 417,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b110_ocalCache$Segment.put__ocalCache$StrongEntry.getNext",
+   "boundary_index": 110,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b348_ocalCache$Segment.getEntry__ocalCache$StrongEntry.getHash",
+   "boundary_index": 348,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b235_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getValueReference",
+   "boundary_index": 235,
+   "cross_program": false
+  }
+ ],
+ "b16_AbsScriptEngine.executeScript__$Proxy4.annotationType": [
+  {
+   "program": "url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b471_TestClass.addToAnnotationLists__$Proxy6.annotationType",
+   "boundary_index": 471,
+   "cross_program": true
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b361_DynamicCaseProcessor.doCleanup__$Proxy2.annotationType",
+   "boundary_index": 361,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b48_GlobalDimensionBasedDynamicCase.constraints__$Proxy2.constraints",
+   "boundary_index": 48,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b485_GlobalDimensionBasedDynamicCase.maxCombinations__$Proxy2.maxCombinations",
+   "boundary_index": 485,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b520_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.alias",
+   "boundary_index": 520,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b210_GlobalDimensionBasedDynamicCase.detector__$Proxy2.detector",
+   "boundary_index": 210,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b525_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.priority",
+   "boundary_index": 525,
+   "cross_program": false
+  },
+  {
+   "program": "url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b378_TestClass.addToAnnotationLists__$Proxy4.annotationType",
+   "boundary_index": 378,
+   "cross_program": true
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b61_AbsScriptEngine.executeScript__$Proxy6.toString",
+   "boundary_index": 61,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b427_AbsScriptEngine.executeScript__$Proxy5.value",
+   "boundary_index": 427,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b123_GlobalDimensionBasedDynamicCase.getDimensions__$Proxy2.dimensions",
+   "boundary_index": 123,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b376_GlobalDimensionBasedDynamicCase.filters__$Proxy2.filters",
+   "boundary_index": 376,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b95_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.dimensionClass",
+   "boundary_index": 95,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b342_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.enumClass",
+   "boundary_index": 342,
+   "cross_program": false
+  }
+ ],
+ "b8_Conn.<init>__NestedDB.shared_cache": [
+  {
+   "program": "urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8",
+   "bench": "njr",
+   "boundary_id": "b74_Conn.<init>__NestedDB.enable_load_extension",
+   "boundary_index": 74,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b105_DynamicCaseProcessor.doProcess__ExhaustiveExploreStrategy.doExplore",
+   "boundary_index": 105,
+   "cross_program": true
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b704_DynamicCaseProcessor.summerizeConstraints__DefaultGlobalDimension.getDottedName",
+   "boundary_index": 704,
+   "cross_program": true
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b497_GlobalDimensionBasedDynamicCase.newDimension__DefaultDimension.setAlias",
+   "boundary_index": 497,
+   "cross_program": true
+  },
+  {
+   "program": "urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8",
+   "bench": "njr",
+   "boundary_id": "b538_Conn.open__DB.open",
+   "boundary_index": 538,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b713_DynamicCaseProcessor.doProcess__ExhaustiveExploreStrategy.doExplore",
+   "boundary_index": 713,
+   "cross_program": true
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b707_DynamicCaseProcessor.summerizeConstraints__DefaultGlobalDimension.getDottedName",
+   "boundary_index": 707,
+   "cross_program": true
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b402_GlobalDimensionBasedDynamicCase.newDimension__DefaultDimension.setEnumType",
+   "boundary_index": 402,
+   "cross_program": true
+  },
+  {
+   "program": "urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8",
+   "bench": "njr",
+   "boundary_id": "b714_Conn.setTimeout__NestedDB.busy_timeout",
+   "boundary_index": 714,
+   "cross_program": false
+  },
+  {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b573_DynamicCaseProcessor.doProcess__ExhaustiveExploreStrategy.setCombinationHandler",
+   "boundary_index": 573,
+   "cross_program": true
+  }
+ ],
+ "b62_ReflectiveTypeAdapterFactory$BoundField.<init>__$Proxy2.name": [
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b173_ReflectUtil.namespaceAnnotatino2Namespace__$Proxy1.prefix",
+   "boundary_index": 173,
+   "cross_program": false
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b366_StreamerFieldInfo.<init>__$Proxy2.value",
+   "boundary_index": 366,
+   "cross_program": true
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b460_StreamerClassInfo.<init>__$Proxy2.value",
+   "boundary_index": 460,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b64_ReflectUtil.namespaceAnnotatino2Namespace__$Proxy1.reference",
+   "boundary_index": 64,
+   "cross_program": false
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b302_TUUID.write__$Proxy1.version",
+   "boundary_index": 302,
+   "cross_program": true
+  },
+  {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b340_ReflectiveTypeAdapterFactory$BoundField.<init>__$Proxy2.prefix",
+   "boundary_index": 340,
+   "cross_program": false
+  },
+  {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b99_StreamerFieldInfo.<init>__$Proxy5.value",
+   "boundary_index": 99,
+   "cross_program": true
+  }
+ ],
+ "b489_myDatabase.closeDatabase__NullPointerException.<init>": [
+  {
+   "program": "url28dfd00382_byang223_TurnBAPI_tgz-pJ8-units_upgrades_UpgradeTestJ8",
+   "bench": "njr",
+   "boundary_id": "b100_Tile.setUnit__NullPointerException.<init>",
+   "boundary_index": 100,
+   "cross_program": true
+  },
+  {
+   "program": "url542ae48576_tonyheadford_m68k_tgz-pJ8-m68k_MonitorJ8",
+   "bench": "njr",
+   "boundary_id": "b81_Monitor.handleCommand__NullPointerException.<init>",
+   "boundary_index": 81,
+   "cross_program": true
+  },
+  {
+   "program": "urlc58b5c5b73_emiliano_fiuba_2013_2c_7510_tgz-pJ8-test_java_FrameworkTestsJ8",
+   "bench": "njr",
+   "boundary_id": "b79_ResultPrinter.addTestResults__NullPointerException.<init>",
+   "boundary_index": 79,
+   "cross_program": true
+  },
+  {
+   "program": "url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b680_myDatabase.deleteAllTables__NullPointerException.<init>",
+   "boundary_index": 680,
+   "cross_program": false
+  }
+ ],
+ "b56_ocalCache$Segment.enqueueNotification__ocalCache$StrongValueReference.getWeight": [
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b213_BddCacheHavannah$1.onRemoval__JFactory$bdd.free",
+   "boundary_index": 213,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b413_ocalCache$Segment.copyEntry__ocalCache$StrongValueReference.copyFor",
+   "boundary_index": 413,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b189_ocalCache$Segment.put__ocalCache$StrongValueReference.get",
+   "boundary_index": 189,
+   "cross_program": false
+  },
+  {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b262_ocalCache$Segment.containsKey__ocalCache$StrongValueReference.get",
+   "boundary_index": 262,
+   "cross_program": false
+  }
+ ],
+ "b22_Demo.main__Field.get": [
+  {
+   "program": "TR8",
+   "bench": "cats",
+   "boundary_id": "b49_Demo.main__Field.get",
+   "boundary_index": 49,
+   "cross_program": true
+  }
+ ],
+ "b81_DOMConfigurator.doConfigure__DocumentBuilderImpl.setErrorHandler": [
+  {
+   "program": "nekohtml-1.9.14",
+   "bench": "xcorpus",
+   "boundary_id": "b76_HTMLConfiguration.<clinit>__Object.getClass",
+   "boundary_index": 76,
+   "cross_program": true
+  }
+ ],
+ "b271_DOMConfigurator.doConfigure__Object.getClass": [
+  {
+   "program": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+   "bench": "njr",
+   "boundary_id": "b21_DOMConfigurator.doConfigure__Object.getClass",
+   "boundary_index": 21,
+   "cross_program": true
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+Data license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Mohammad Rafieian, Michael Hicks, Shiyi Wei
+
+The code in this repository is licensed under the MIT License (see LICENSE).
+The data are licensed under CC BY 4.0. Data means:
+
+- the pipeline configurations (experiments/configs/),
+- the samples, verdicts, reviews, coverage tables and write-ups of the
+  experiments (experiments/scripts/, files other than source code),
+- the figure and video in docs/,
+- the results published with the paper (the Zenodo record).
+
+You may share and adapt the data for any purpose, provided you give
+appropriate credit, link to the license, and indicate if changes were made.
+Please cite the paper:
+
+  Mohammad Rafieian, Michael Hicks, Shiyi Wei. Agentic Root Cause Reasoning and
+  Localization of Unsoundness in Static Call Graph Analysis. arXiv:2611.29745, 2026.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Excerpts of third-party programs and static analysis tools quoted in the data
+(e.g., code locations in reports) remain under their original licenses.

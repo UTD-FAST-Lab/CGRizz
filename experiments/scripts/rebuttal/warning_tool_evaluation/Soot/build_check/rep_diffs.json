@@ -1,0 +1,492 @@
+[
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CFNE1/Soot/SPARK/b32_Demo.main__ClassCastException.<init>",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CFNE1/Soot/SPARK/b32_Demo.main__ClassCastException.<init>/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CFNE1/Soot/SPARK/b34_Demo.main__Class.newInstance",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CFNE1/Soot/SPARK/b34_Demo.main__Class.newInstance/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CL4/Soot/SPARK/b88_Demo.main__IntComparator.compare",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CL4/Soot/SPARK/b88_Demo.main__IntComparator.compare/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CSR2/Soot/SPARK/b37_Demo.main__ArrayIndexOutOfBoundsException.<init>",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/CSR2/Soot/SPARK/b37_Demo.main__ArrayIndexOutOfBoundsException.<init>/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/DP1/Soot/SPARK/b47_Main.main__$Proxy0.bar",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/DP1/Soot/SPARK/b47_Main.main__$Proxy0.bar/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TMR4/Soot/SPARK/b145_Demo.main__Demo.toString",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TMR4/Soot/SPARK/b145_Demo.main__Demo.toString/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR2/Soot/SPARK/b24_Demo.caller__Method.invoke",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR2/Soot/SPARK/b24_Demo.caller__Method.invoke/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR6/Soot/SPARK/b24_Demo.main__Constructor.newInstance",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR6/Soot/SPARK/b24_Demo.main__Constructor.newInstance/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b2_Demo.main__CallTarget.target",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b2_Demo.main__CallTarget.target/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b59_Demo.main__Field.get",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/TR7/Soot/SPARK/b59_Demo.main__Field.get/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b3_Demo.main__Unsafe.compareAndSwapObject",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b3_Demo.main__Unsafe.compareAndSwapObject/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b32_Demo.main__UnsafeTarget.targetMethod",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b32_Demo.main__UnsafeTarget.targetMethod/annotated_sa_tool/src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b110_Demo.main__AccessibleObject.setAccessible",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe1/Soot/SPARK/b110_Demo.main__AccessibleObject.setAccessible/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe2/Soot/SPARK/b137_Demo.main__UnsafeTarget.targetMethod",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe2/Soot/SPARK/b137_Demo.main__UnsafeTarget.targetMethod/annotated_sa_tool/src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe3/Soot/SPARK/b52_Demo.main__UnsafeTarget.targetMethod",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe3/Soot/SPARK/b52_Demo.main__UnsafeTarget.targetMethod/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b19_Demo.main__SafeTarget.targetMethod",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b19_Demo.main__SafeTarget.targetMethod/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b111_Demo.main__UnsafeTarget.targetMethod",
+  "2 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/pag/MethodPAG.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b111_Demo.main__UnsafeTarget.targetMethod/annotated_sa_tool/src/main/java/soot/jimple/spark/pag/MethodPAG.java differ",
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/pointer/nativemethods/SunMiscUnsafeNative.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe4/Soot/SPARK/b111_Demo.main__UnsafeTarget.targetMethod/annotated_sa_tool/src/main/java/soot/jimple/toolkits/pointer/nativemethods/SunMiscUnsafeNative.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe5/Soot/SPARK/b108_Demo.main__UnsafeTarget.targetMethod",
+  "2 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/builder/ContextInsensitiveBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe5/Soot/SPARK/b108_Demo.main__UnsafeTarget.targetMethod/annotated_sa_tool/src/main/java/soot/jimple/spark/builder/ContextInsensitiveBuilder.java differ",
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/pointer/nativemethods/SunMiscUnsafeNative.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe5/Soot/SPARK/b108_Demo.main__UnsafeTarget.targetMethod/annotated_sa_tool/src/main/java/soot/jimple/toolkits/pointer/nativemethods/SunMiscUnsafeNative.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe6/Soot/SPARK/b37_Demo.main__SafeTarget.targetMethod",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_cats/Unsafe6/Soot/SPARK/b37_Demo.main__SafeTarget.targetMethod/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b27_ReflectiveTypeAdapterFactory$1.write__Field.get",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b27_ReflectiveTypeAdapterFactory$1.write__Field.get/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b29_HttpPostClient.mapWithParms__HashMap$EntryIterator.next",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b29_HttpPostClient.mapWithParms__HashMap$EntryIterator.next/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b71_Excluder.excludeField__Field.isSynthetic",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/pag/MethodPAG.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b71_Excluder.excludeField__Field.isSynthetic/annotated_sa_tool/src/main/java/soot/jimple/spark/pag/MethodPAG.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b92_HttpPostClient.sendPost__HttpURLConnection.disconnect",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b92_HttpPostClient.sendPost__HttpURLConnection.disconnect/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b115_ReflectiveTypeAdapterFactory.excludeField__Field.getType",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/pag/MethodPAG.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b115_ReflectiveTypeAdapterFactory.excludeField__Field.getType/annotated_sa_tool/src/main/java/soot/jimple/spark/pag/MethodPAG.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b138_ReflectiveTypeAdapterFactory$1.read__Field.set",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/pag/MethodPAG.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b138_ReflectiveTypeAdapterFactory$1.read__Field.set/annotated_sa_tool/src/main/java/soot/jimple/spark/pag/MethodPAG.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b154_HttpPostClient.parse__CustomMessageParams.getMsgContent",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b154_HttpPostClient.parse__CustomMessageParams.getMsgContent/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b236_ReflectiveTypeAdapterFactory.getBoundFields__AccessibleObject.setAccessible",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b236_ReflectiveTypeAdapterFactory.getBoundFields__AccessibleObject.setAccessible/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b335_FieldNamingPolicy$1.translateName__Field.getName",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b335_FieldNamingPolicy$1.translateName__Field.getName/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b356_ConstructorConstructor.newDefaultConstructor__AccessibleObject.isAccessible",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b356_ConstructorConstructor.newDefaultConstructor__AccessibleObject.isAccessible/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b493_ReflectiveTypeAdapterFactory.getFieldName__Field.getAnnotation",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/Soot/SPARK/b493_ReflectiveTypeAdapterFactory.getFieldName__Field.getAnnotation/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b10_oader.getTCL__Class.getMethod",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b10_oader.getTCL__Class.getMethod/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b22_oader.getResource__Class.getClassLoader",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b22_oader.getResource__Class.getClassLoader/annotated_sa_tool/src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b83_DOMConfigurator.doConfigure__DocumentBuilderImpl.setErrorHandler",
+  "2 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b83_DOMConfigurator.doConfigure__DocumentBuilderImpl.setErrorHandler/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ",
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b83_DOMConfigurator.doConfigure__DocumentBuilderImpl.setErrorHandler/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating",
+  "2 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/CallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/CallGraphBuilder.java differ",
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b114_DOMConfigurator.doConfigure__DocumentBuilderFactory.setValidating/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b116_oader.getResource__ClassLoader.getResource",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b116_oader.getResource__ClassLoader.getResource/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b185_DOMConfigurator.doConfigure__Class.getName",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/Soot/SPARK/b185_DOMConfigurator.doConfigure__Class.getName/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b24_OCPLinkManager.<init>__egacyOCPMessageTypes.getImplementation",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b24_OCPLinkManager.<init>__egacyOCPMessageTypes.getImplementation/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b138_OCPLinkManager$RxThread.run__NullPointerException.<init>",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b138_OCPLinkManager$RxThread.run__NullPointerException.<init>/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b156_OCPLinkManager.<init>__RegularEnumSet$EnumSetIterator.next",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b156_OCPLinkManager.<init>__RegularEnumSet$EnumSetIterator.next/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b246_OCPLinkManager.loadConfig__InetAddress.getCanonicalHostName",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b246_OCPLinkManager.loadConfig__InetAddress.getCanonicalHostName/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b247_OCPLinkManager.<init>__Class.getSimpleName",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url1d5e9d990f_Telsis_jOCP_tgz-pJ8-com_telsis_jocp_sampleApp_BasicOCPAppJ8/Soot/SPARK/b247_OCPLinkManager.<init>__Class.getSimpleName/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b29_AbstractDNSClient.query__ogger.log",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b29_AbstractDNSClient.query__ogger.log/annotated_sa_tool/src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b187_MiniDnsJul.<clinit>__ogManager.readConfiguration",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b187_MiniDnsJul.<clinit>__ogManager.readConfiguration/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b434_MiniDnsRepl.<clinit>__AccessibleObject.setAccessible",
+  "2 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b434_MiniDnsRepl.<clinit>__AccessibleObject.setAccessible/annotated_sa_tool/src/main/java/soot/jimple/spark/builder/MethodNodeFactory.java differ",
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b434_MiniDnsRepl.<clinit>__AccessibleObject.setAccessible/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b498_AlgorithmMap.<init>__ogger.log",
+  "2 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/pag/MethodPAG.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b498_AlgorithmMap.<init>__ogger.log/annotated_sa_tool/src/main/java/soot/jimple/spark/pag/MethodPAG.java differ",
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/Soot/SPARK/b498_AlgorithmMap.<init>__ogger.log/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/Soot/SPARK/b28_$Gson$Types.resolve__Class.isArray",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/Soot/SPARK/b28_$Gson$Types.resolve__Class.isArray/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/Soot/SPARK/b89_StringUtil.isEmpty__String.equals",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/Soot/SPARK/b89_StringUtil.isEmpty__String.equals/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b53_TestClass.addToAnnotationLists__$Proxy5.annotationType",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b53_TestClass.addToAnnotationLists__$Proxy5.annotationType/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b421_Assert.isEquals__String.equals",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b421_Assert.isEquals__String.equals/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b424_RunnerBuilder.safeRunnerForClass__AllDefaultPossibilitiesBuilder.runnerForClass",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/Soot/SPARK/b424_RunnerBuilder.safeRunnerForClass__AllDefaultPossibilitiesBuilder.runnerForClass/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b14_JARClasspathLocation.listToplevelClassNamesForURI__ZipEntry.getName",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b14_JARClasspathLocation.listToplevelClassNamesForURI__ZipEntry.getName/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b33_ClassPathManager$1.run__ClassWorld.newRealm",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b33_ClassPathManager$1.run__ClassWorld.newRealm/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b49_Spawner.callInitMethods__Object.getClass",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b49_Spawner.callInitMethods__Object.getClass/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b50_ClassPathLocator.findInCurrentClassPath__ogger.fine",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b50_ClassPathLocator.findInCurrentClassPath__ogger.fine/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b281_PluginManagerImpl.addPluginsFrom__DiagnosisChannelDummyImpl.status",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b281_PluginManagerImpl.addPluginsFrom__DiagnosisChannelDummyImpl.status/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b305_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/Soot/SPARK/b305_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8/Soot/SPARK/b129_OrderbookTestRunner.run__NoSuchMethodError.<init>",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url708d477f92_zSakare_SENG3011_tgz-pJ8-test_runner_TestRunnerJ8/Soot/SPARK/b129_OrderbookTestRunner.run__NoSuchMethodError.<init>/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/Soot/SPARK/b7_EMFPlugin.<clinit>__NoClassDefFoundError.<init>",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/Soot/SPARK/b7_EMFPlugin.<clinit>__NoClassDefFoundError.<init>/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/Soot/SPARK/b386_EMFPlugin.<clinit>__Throwable.initCause",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/url70997c83aa_Xilaew_risiko_tgz-pJ8-risiko_XMI2XMLtransformerJ8/Soot/SPARK/b386_EMFPlugin.<clinit>__Throwable.initCause/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/Soot/SPARK/b216_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.enumClass",
+  "2 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/spark/solver/OnFlyCallGraph.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/Soot/SPARK/b216_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.enumClass/annotated_sa_tool/src/main/java/soot/jimple/spark/solver/OnFlyCallGraph.java differ",
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/Soot/SPARK/b216_GlobalDimensionBasedDynamicCase.newDimension__$Proxy1.enumClass/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b35_ocalCache$Segment.clear__ocalCache$StrongValueReference.isActive",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b35_ocalCache$Segment.clear__ocalCache$StrongValueReference.isActive/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b95_Striped64$1.run__Field.get",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b95_Striped64$1.run__Field.get/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b191_JFactory.or_rec__JFactory.LEVEL",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b191_JFactory.or_rec__JFactory.LEVEL/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b252_ocalCache.<init>__CacheBuilder$2.get",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b252_ocalCache.<init>__CacheBuilder$2.get/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/VirtualCalls.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b324_BddCacheHavannah$1.onRemoval__RemovalNotification.getValue",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/Soot/SPARK/b324_BddCacheHavannah$1.onRemoval__RemovalNotification.getValue/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/javacc-5.0/Soot/SPARK/b37_NfaState.DumpMoveNfa__ArrayIndexOutOfBoundsException.<init>",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/javacc-5.0/Soot/SPARK/b37_NfaState.DumpMoveNfa__ArrayIndexOutOfBoundsException.<init>/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b187_ObjectFactory.findClassLoader__Class.getClassLoader",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b187_ObjectFactory.findClassLoader__Class.getClassLoader/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b266_HTMLDocumentImpl.createElement__Constructor.newInstance",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b266_HTMLDocumentImpl.createElement__Constructor.newInstance/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ],
+ [
+  "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b323_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString",
+  "1 diffs",
+  [
+   "Files /home/mohammad/projects/AgenticCGEval/tools/soot/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java and /20TB/mohammad/agentic_cg_unsoundness_icse27/results_soot_xcorpus/nekohtml-1.9.14/Soot/SPARK/b323_DOMFragmentParserTest.doTest__DOMSerializerImpl.writeToString/annotated_sa_tool/src/main/java/soot/jimple/toolkits/callgraph/OnFlyCallGraphBuilder.java differ"
+  ]
+ ]
+]

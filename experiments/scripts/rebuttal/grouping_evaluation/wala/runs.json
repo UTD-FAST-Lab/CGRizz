@@ -1,0 +1,1202 @@
+[
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b309_StreamerFieldInfo.<init>__Field.getAnnotation",
+   "boundary_index": 309,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "target_program": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "hep.io.root.output.demo.HistogramDemo",
+   "program_jar_path": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 1,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b59_StreamerFieldInfo.<init>__AccessibleObject.setAccessible",
+   "boundary_index": 59,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "target_program": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "hep.io.root.output.demo.HistogramDemo",
+   "program_jar_path": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 2,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "fitjava-1.1",
+   "bench": "xcorpus",
+   "boundary_id": "b124_TypeAdapter$ByteAdapter.set__Field.setByte",
+   "boundary_index": 124,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "fitjava-1.1",
+   "target_program": "../programs/xcorpus/fitjava-1.1",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/xcorpus/fitjava-1.1/WALA/0-CFA/boundaries.json",
+   "main_class": "EntryPoint_builtinTest",
+   "program_jar_path": "../programs/xcorpus/fitjava-1.1/temp"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 3,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b365_StreamerFieldInfo.write__Field.getShort",
+   "boundary_index": 365,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "target_program": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "hep.io.root.output.demo.HistogramDemo",
+   "program_jar_path": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 4,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "fitjava-1.1",
+   "bench": "xcorpus",
+   "boundary_id": "b259_TypeAdapter$ShortAdapter.set__Field.setShort",
+   "boundary_index": 259,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "fitjava-1.1",
+   "target_program": "../programs/xcorpus/fitjava-1.1",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/xcorpus/fitjava-1.1/WALA/0-CFA/boundaries.json",
+   "main_class": "EntryPoint_builtinTest",
+   "program_jar_path": "../programs/xcorpus/fitjava-1.1/temp"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 5,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b87_ReflectUtil.extractNamespaces__Field.getAnnotation",
+   "boundary_index": 87,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "target_program": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "test.simples.Test",
+   "program_jar_path": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 6,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b114_ReflectiveTypeAdapterFactory$BoundField.<init>__Field.getAnnotation",
+   "boundary_index": 114,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "target_program": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "test.simples.Test",
+   "program_jar_path": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 7,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b116_ReflectiveTypeAdapterFactory$BoundField.<init>__Field.getAnnotation",
+   "boundary_index": 116,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "target_program": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "test.simples.Test",
+   "program_jar_path": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 8,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b86_Test$2.translateName__Field.getName",
+   "boundary_index": 86,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "target_program": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "test.simples.Test",
+   "program_jar_path": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 9,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "bench": "njr",
+   "boundary_id": "b511_ReflectiveTypeAdapterFactory.getFieldName__Field.getAnnotation",
+   "boundary_index": 511,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "target_program": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "cn.jpush.example.JPushClientExample",
+   "program_jar_path": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 10,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "bench": "njr",
+   "boundary_id": "b186_ReflectiveTypeAdapterFactory.getBoundFields__Field.getGenericType",
+   "boundary_index": 186,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "target_program": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "cn.jpush.example.JPushClientExample",
+   "program_jar_path": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 11,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "bench": "njr",
+   "boundary_id": "b388_ReflectiveTypeAdapterFactory.excludeField__Field.getType",
+   "boundary_index": 388,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "target_program": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "cn.jpush.example.JPushClientExample",
+   "program_jar_path": "../programs/njr/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8/url088e9d87be_jpush_jpush_java_library_tgz-pJ8-cn_jpush_example_JPushClientExampleJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 12,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "fitjava-1.1",
+   "bench": "xcorpus",
+   "boundary_id": "b268_TypeAdapter$CharAdapter.set__Field.setChar",
+   "boundary_index": 268,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "fitjava-1.1",
+   "target_program": "../programs/xcorpus/fitjava-1.1",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/xcorpus/fitjava-1.1/WALA/0-CFA/boundaries.json",
+   "main_class": "EntryPoint_builtinTest",
+   "program_jar_path": "../programs/xcorpus/fitjava-1.1/temp"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 53,
+  "sample_rank": 13,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b11_Excluder.excludeField__Field.getModifiers",
+  "member": {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b343_Excluder.excludeField__Field.isSynthetic",
+   "boundary_index": 343,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "target_program": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "test.simples.Test",
+   "program_jar_path": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 26,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/WALA/0-CFA/b317_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "member": {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b420_StreamerClassInfo.hasStandardHeader__$Proxy1.hasStandardHeader",
+   "boundary_index": 420,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "target_program": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "hep.io.root.output.demo.HistogramDemo",
+   "program_jar_path": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 26,
+  "sample_rank": 1,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/WALA/0-CFA/b317_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "member": {
+   "program": "url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8",
+   "bench": "njr",
+   "boundary_id": "b466_Spawner.processOtherPluginLoadedAnnotation__ArrayList$Itr.hasNext",
+   "boundary_index": 466,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8",
+   "target_program": "../programs/njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "io.core9.core.boot.BootstrapFramework",
+   "program_jar_path": "../programs/njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 26,
+  "sample_rank": 2,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/WALA/0-CFA/b317_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "member": {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b243_StreamerClassInfo.<init>__$Proxy1.checkSum",
+   "boundary_index": 243,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "target_program": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "hep.io.root.output.demo.HistogramDemo",
+   "program_jar_path": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 26,
+  "sample_rank": 3,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/WALA/0-CFA/b317_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "member": {
+   "program": "urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8",
+   "bench": "njr",
+   "boundary_id": "b660_Stmt.executeQuery__DB.prepare",
+   "boundary_index": 660,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8",
+   "target_program": "../programs/njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "MazeGame.Maze",
+   "program_jar_path": "../programs/njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 26,
+  "sample_rank": 4,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/WALA/0-CFA/b317_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "member": {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b161_CollectionTypeAdapterFactory$Adapter.write__ArrayList$Itr.next",
+   "boundary_index": 161,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "target_program": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "test.simples.Test",
+   "program_jar_path": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 26,
+  "sample_rank": 5,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/WALA/0-CFA/b317_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "member": {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b90_XmlWriter.isEmpty__String.length",
+   "boundary_index": 90,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "target_program": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "test.simples.Test",
+   "program_jar_path": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 26,
+  "sample_rank": 6,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url5a01f2c1d9_core9_core_tgz-pJ8-io_core9_core_boot_BootstrapFrameworkJ8/WALA/0-CFA/b317_Spawner.processOtherPluginLoadedAnnotation__ArrayList.iterator",
+  "member": {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b104_StreamerClassInfo.suppressStreamerInfo__$Proxy1.suppressTStreamerInfo",
+   "boundary_index": 104,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "target_program": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "hep.io.root.output.demo.HistogramDemo",
+   "program_jar_path": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 25,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/WALA/0-CFA/b0_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents",
+  "member": {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b179_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents",
+   "boundary_index": 179,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "target_program": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.my.main.Main",
+   "program_jar_path": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 25,
+  "sample_rank": 1,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/WALA/0-CFA/b0_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents",
+  "member": {
+   "program": "url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8",
+   "bench": "njr",
+   "boundary_id": "b166_StaticImport.exportItems__AbstractMarshallerImpl.marshal",
+   "boundary_index": 166,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8",
+   "target_program": "../programs/njr/url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "net.nexon.vindictus.itemcomparer.inport.StaticImport",
+   "program_jar_path": "../programs/njr/url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8/url78eec0e0b6_Orikuro_vic_tgz-pJ8-net_nexon_vindictus_itemcomparer_inport_StaticImportJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 25,
+  "sample_rank": 2,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/WALA/0-CFA/b0_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents",
+  "member": {
+   "program": "fitjava-1.1",
+   "bench": "xcorpus",
+   "boundary_id": "b232_FrameworkTest.testTypeAdapter__Integer.toString",
+   "boundary_index": 232,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "fitjava-1.1",
+   "target_program": "../programs/xcorpus/fitjava-1.1",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/xcorpus/fitjava-1.1/WALA/0-CFA/boundaries.json",
+   "main_class": "EntryPoint_builtinTest",
+   "program_jar_path": "../programs/xcorpus/fitjava-1.1/temp"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 25,
+  "sample_rank": 3,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/WALA/0-CFA/b0_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents",
+  "member": {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b71_ConfigBassReal6.initMapMidiToPhaseShift__AbstractLogger.info",
+   "boundary_index": 71,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "target_program": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.my.main.Main",
+   "program_jar_path": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 25,
+  "sample_rank": 4,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/WALA/0-CFA/b0_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents",
+  "member": {
+   "program": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b119_ConfigFile.write__JAXBContextImpl.createMarshaller",
+   "boundary_index": 119,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "target_program": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.my.main.Main",
+   "program_jar_path": "../programs/njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 25,
+  "sample_rank": 5,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url9e7e48285f_nalbachk_MidiToPhaseShift_tgz-pJ8-com_my_main_MainJ8/WALA/0-CFA/b0_AbstractLogger.<clinit>__MarkerManager$Log4jMarker.setParents",
+  "member": {
+   "program": "url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8",
+   "bench": "njr",
+   "boundary_id": "b158_CalendarParser.parse__SAXParserImpl.reset",
+   "boundary_index": 158,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8",
+   "target_program": "../programs/njr/url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "Main",
+   "program_jar_path": "../programs/njr/url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8/url4e79c36700_JacenLakiir_Tivoo_tgz-pJ8-MainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 24,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/b25_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+  "member": {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b207_ocalCache$Segment.expand__ocalCache$StrongEntry.getHash",
+   "boundary_index": 207,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "target_program": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.strategy.util.TestMain",
+   "program_jar_path": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 24,
+  "sample_rank": 1,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/b25_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+  "member": {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b381_ocalCache$EntryFactory.copyEntry__ocalCache$StrongEntry.getKey",
+   "boundary_index": 381,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "target_program": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.strategy.util.TestMain",
+   "program_jar_path": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 24,
+  "sample_rank": 2,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/b25_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+  "member": {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b286_ocalCache$Segment.put__ocalCache$StrongEntry.getValueReference",
+   "boundary_index": 286,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "target_program": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.strategy.util.TestMain",
+   "program_jar_path": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 24,
+  "sample_rank": 3,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/b25_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+  "member": {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b350_ocalCache$Segment.containsKey__ocalCache$StrongEntry.getValueReference",
+   "boundary_index": 350,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "target_program": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.strategy.util.TestMain",
+   "program_jar_path": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 24,
+  "sample_rank": 4,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/b25_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+  "member": {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b365_ocalCache$Segment.expand__ocalCache$StrongEntry.getHash",
+   "boundary_index": 365,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "target_program": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.strategy.util.TestMain",
+   "program_jar_path": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "large",
+  "group_size": 24,
+  "sample_rank": 5,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/b25_ocalCache$Segment.copyEntry__ocalCache$StrongEntry.getKey",
+  "member": {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b224_ocalCache$Segment.expand__ocalCache$StrongEntry.getNext",
+   "boundary_index": 224,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "target_program": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.strategy.util.TestMain",
+   "program_jar_path": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 19,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/b16_AbsScriptEngine.executeScript__$Proxy4.annotationType",
+  "member": {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b571_AbsScriptEngine.executeScript__$Proxy4.toString",
+   "boundary_index": 571,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+   "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 19,
+  "sample_rank": 1,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/b16_AbsScriptEngine.executeScript__$Proxy4.annotationType",
+  "member": {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b687_GlobalDimensionBasedDynamicCase.getDimensions__$Proxy1.dimensionClass",
+   "boundary_index": 687,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+   "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 19,
+  "sample_rank": 2,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/b16_AbsScriptEngine.executeScript__$Proxy4.annotationType",
+  "member": {
+   "program": "url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b488_AnnotatedBuilder.runnerForClass__$Proxy2.value",
+   "boundary_index": 488,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+   "target_program": "../programs/njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "Trading_Engine.Main",
+   "program_jar_path": "../programs/njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 19,
+  "sample_rank": 3,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/b16_AbsScriptEngine.executeScript__$Proxy4.annotationType",
+  "member": {
+   "program": "url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+   "bench": "njr",
+   "boundary_id": "b563_TestClass.addToAnnotationLists__$Proxy5.annotationType",
+   "boundary_index": 563,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+   "target_program": "../programs/njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "Trading_Engine.Main",
+   "program_jar_path": "../programs/njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 19,
+  "sample_rank": 4,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/b16_AbsScriptEngine.executeScript__$Proxy4.annotationType",
+  "member": {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b227_AbsScriptEngine.executeScript__$Proxy6.annotationType",
+   "boundary_index": 227,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+   "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 14,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/WALA/0-CFA/b8_Conn.<init>__NestedDB.shared_cache",
+  "member": {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b599_DynamicCaseProcessor.doProcess__ExhaustiveExploreStrategy.setCombinationHandler",
+   "boundary_index": 599,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+   "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 14,
+  "sample_rank": 1,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/WALA/0-CFA/b8_Conn.<init>__NestedDB.shared_cache",
+  "member": {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b186_AbsScriptEngine.executeScript__SayHelloProcessor.doProcess",
+   "boundary_index": 186,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+   "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 14,
+  "sample_rank": 2,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/WALA/0-CFA/b8_Conn.<init>__NestedDB.shared_cache",
+  "member": {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b530_GlobalDimensionBasedDynamicCase.newDimension__DefaultDimension.setPriority",
+   "boundary_index": 530,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+   "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 14,
+  "sample_rank": 3,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlcf7851e92b_Triploblastic_CSCD350_FinalProject_tgz-pJ8-MazeGame_MazeJ8/WALA/0-CFA/b8_Conn.<init>__NestedDB.shared_cache",
+  "member": {
+   "program": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b208_AbsScriptEngine.executeScript__ActionProcessor.doProcess",
+   "boundary_index": 208,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "target_program": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "net.madz.test.stochastic.core.impl.DynamicDemo",
+   "program_jar_path": "../programs/njr/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8/urlac20d257ff_zhongdj_Madz_Stochastic_tgz-pJ8-net_madz_test_stochastic_core_impl_DynamicDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 10,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b62_ReflectiveTypeAdapterFactory$BoundField.<init>__$Proxy2.name",
+  "member": {
+   "program": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "bench": "njr",
+   "boundary_id": "b108_ReflectiveTypeAdapterFactory$BoundField.<init>__$Proxy2.required",
+   "boundary_index": 108,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "target_program": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "test.simples.Test",
+   "program_jar_path": "../programs/njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 10,
+  "sample_rank": 1,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b62_ReflectiveTypeAdapterFactory$BoundField.<init>__$Proxy2.name",
+  "member": {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b469_TDirectory.streamer__$Proxy1.version",
+   "boundary_index": 469,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "target_program": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "hep.io.root.output.demo.HistogramDemo",
+   "program_jar_path": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "medium",
+  "group_size": 10,
+  "sample_rank": 2,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url400631cdd0_ludaiqian_appliedxml_tgz-pJ8-test_simples_TestJ8/WALA/0-CFA/b62_ReflectiveTypeAdapterFactory$BoundField.<init>__$Proxy2.name",
+  "member": {
+   "program": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "bench": "njr",
+   "boundary_id": "b218_StreamerFieldInfo.<init>__$Proxy3.value",
+   "boundary_index": 218,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "target_program": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "hep.io.root.output.demo.HistogramDemo",
+   "program_jar_path": "../programs/njr/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8/urldf54784279_tonyj321_Root_Play_tgz-pJ8-hep_io_root_output_demo_HistogramDemoJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "small",
+  "group_size": 5,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url4df616fce9_s3e0n1g1_prototype3_tgz-pJ8-Trading_Engine_MainJ8/WALA/0-CFA/b489_myDatabase.closeDatabase__NullPointerException.<init>",
+  "member": {
+   "program": "url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+   "bench": "njr",
+   "boundary_id": "b39_ArgPattern.matchUsage__NullPointerException.<init>",
+   "boundary_index": 39,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+   "target_program": "../programs/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.fidelis.argface.ArgSample",
+   "program_jar_path": "../programs/njr/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8/url27db8982cd_leohinterlang_argFace_tgz-pJ8-com_fidelis_argface_ArgSampleJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "small",
+  "group_size": 5,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/b56_ocalCache$Segment.enqueueNotification__ocalCache$StrongValueReference.getWeight",
+  "member": {
+   "program": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "bench": "njr",
+   "boundary_id": "b66_ocalCache$Segment.copyEntry__ocalCache$StrongValueReference.get",
+   "boundary_index": 66,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "target_program": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.strategy.util.TestMain",
+   "program_jar_path": "../programs/njr/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8/urlbf4fd38f68_rduerig_StrategyBDD_tgz-pJ8-com_strategy_util_TestMainJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "small",
+  "group_size": 2,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_cats/TR7/WALA/0-CFA/b22_Demo.main__Field.get",
+  "member": {
+   "program": "url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8",
+   "bench": "njr",
+   "boundary_id": "b372_MiniDnsRepl.<clinit>__Field.get",
+   "boundary_index": 372,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8",
+   "target_program": "../programs/njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "de.measite.minidns.minidnsrepl.MiniDnsRepl",
+   "program_jar_path": "../programs/njr/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8/url3426a97ee4_rtreffer_minidns_tgz-pJ8-de_measite_minidns_minidnsrepl_MiniDnsReplJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "small",
+  "group_size": 2,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/WALA/0-CFA/b81_DOMConfigurator.doConfigure__DocumentBuilderImpl.setErrorHandler",
+  "member": {
+   "program": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+   "bench": "njr",
+   "boundary_id": "b205_DOMConfigurator.doConfigure__DocumentBuilderImpl.setEntityResolver",
+   "boundary_index": 205,
+   "cross_program": false
+  },
+  "analysis": {
+   "program_name": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+   "target_program": "../programs/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.epam.electricalappliance.Runner",
+   "program_jar_path": "../programs/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8.jar"
+  }
+ },
+ {
+  "tool": "wala",
+  "tier": "small",
+  "group_size": 2,
+  "sample_rank": 0,
+  "representative": "/20TB/mohammad/agentic_cg_unsoundness_icse27/results_wala_njr/urlb879d9e865_ogotalski_elevator_tgz-pJ8-ElevatorTaskJ8/WALA/0-CFA/b271_DOMConfigurator.doConfigure__Object.getClass",
+  "member": {
+   "program": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+   "bench": "njr",
+   "boundary_id": "b258_DOMConfigurator.doConfigure__DocumentBuilderFactoryImpl.newDocumentBuilder",
+   "boundary_index": 258,
+   "cross_program": true
+  },
+  "analysis": {
+   "program_name": "url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+   "target_program": "../programs/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8",
+   "sa_tool_name": "WALA",
+   "sa_algorithm": "0-CFA",
+   "sa_tool": "../tools/wala",
+   "boundaries_file": "../input_data/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/WALA/0-CFA/boundaries.json",
+   "main_class": "com.epam.electricalappliance.Runner",
+   "program_jar_path": "../programs/njr/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8/url0f7f8f6435_TimmiTBy_Epam_tgz-pJ8-com_epam_electricalappliance_RunnerJ8.jar"
+  }
+ }
+]
