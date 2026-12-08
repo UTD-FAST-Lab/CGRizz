@@ -40,19 +40,20 @@ def static_callgraph(framework: str, algo: str, project: str, reproducing_test_c
             (str(staticcg_path / "log.txt"), "/log.txt", False),
         ]
 
-        # mount the annotated SA tool for the given framework and mount the original tools for other frameworks. all tools are (wala, opal, soot)
+        # mount the annotated SA tool for the given framework, and the original checkouts of the
+        # other frameworks if they exist. Only the annotated one is built (TC_entrypoint.sh); the
+        # image already contains the pristine tools, so the others are optional.
+        others = []
         if framework == "WALA":
             mounts.append((annotated_sa_tool_path, "/WALA", False))
-            mounts.append((config["OPAL_ORG_PATH"], "/OPAL", False))
-            mounts.append((config["SOOT_ORG_PATH"], "/SOOT", False))
+            others = [(config["OPAL_ORG_PATH"], "/OPAL"), (config["SOOT_ORG_PATH"], "/SOOT")]
         elif framework == "OPAL":
             mounts.append((annotated_sa_tool_path, "/OPAL", False))
-            mounts.append((config["WALA_ORG_PATH"], "/WALA", False))
-            mounts.append((config["SOOT_ORG_PATH"], "/SOOT", False))
+            others = [(config["WALA_ORG_PATH"], "/WALA"), (config["SOOT_ORG_PATH"], "/SOOT")]
         elif framework.upper() == "SOOT":
             mounts.append((annotated_sa_tool_path, "/SOOT", False))
-            mounts.append((config["WALA_ORG_PATH"], "/WALA", False))
-            mounts.append((config["OPAL_ORG_PATH"], "/OPAL", False))
+            others = [(config["WALA_ORG_PATH"], "/WALA"), (config["OPAL_ORG_PATH"], "/OPAL")]
+        mounts += [(str(src), dst, False) for src, dst in others if Path(src).is_dir()]
 
         
 

@@ -22,7 +22,10 @@ pip install -r requirements.txt     # CGRizz's requirements plus numpy, scikit-l
 python replicate.py check
 ```
 
-The [main README](../README.md#requirements) lists the system requirements. Besides those,
+The [main README](../README.md#requirements) lists the system requirements. To skip installing
+them, use the container in [docker/](docker/README.md): `experiments/docker/run.sh` gives a
+shell in the repository root with Java 8, Maven, Python and the Docker CLI; `cd experiments`
+and every command below works in it. Besides those,
 `callgraphs` runs JCG with a 400 GB heap as in our runs; lower it with `--memory`.
 
 `callgraphs`, `configs` and `setup` also work on programs of your own: put each one in
@@ -155,6 +158,7 @@ and run the merged tool on the hold-out programs. See
 
 ```
 replicate.py            the driver
+docker/                 container with the host-side requirements (Java, Maven, Python, Docker CLI)
 replication/            its implementation (settings.py: pinned versions; benchmarks.py: benchmark layouts)
 configs/paper/          exact configs of the paper; configs/all_programs/: every program
 scripts/paper/          the paper's tables and charts
