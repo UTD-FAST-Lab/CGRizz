@@ -79,6 +79,7 @@ Each boundary's results are described in [Outputs](#outputs).
   `ANTHROPIC_API_KEY`). The models are set in [CGRizz/config.py](CGRizz/config.py).
 - Disk: the tool's source (WALA: about 90 MB), plus up to about 1.3 GB per *successful*
   boundary, which keeps an annotated, built copy of the tool.
+- A Dockerfile is provided in the [experiments](experiments/docker) directory. 
 
 ```bash
 pip install -r CGRizz/requirements.txt
