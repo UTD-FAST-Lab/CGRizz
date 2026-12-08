@@ -15,7 +15,10 @@ missed edges, explains them, and turns each explanation into a warning built int
 - **Deployment.** The accepted warnings, merged into one build of the tool, flag likely
   unsoundness on new programs without running them.
 
-> 📹 **Video walkthrough (1 min):** [docs/cgrizz-video.mp4](docs/cgrizz-video.mp4)
+📹 **Video walkthrough (1 min)**
+
+https://github.com/user-attachments/assets/2d169efb-53e7-44ec-b76c-75bdd297fac7
+
 
 **Paper:** *Agentic Root Cause Reasoning and Localization of Unsoundness in Static Call
 Graph Analysis.* Mohammad Rafieian, Michael Hicks, Shiyi Wei. [arXiv:2611.29745](https://arxiv.org/abs/2611.29745)
